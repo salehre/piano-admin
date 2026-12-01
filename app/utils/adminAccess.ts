@@ -17,16 +17,15 @@ export interface AuthUser {
 export interface AdminNavItem {
   /** مسیر صفحه (pages/users.vue → '/users') */
   path: string
-  /** کلید متن توی utils/adminMessages.ts */
-  label: 'nav.dashboard'
+  /** کلید i18n (nav.*) */
+  label: string
   /** محتوای <svg> (فقط رشته‌ی ثابت، نه ورودی کاربر) */
   icon: string
   /** کدوم نقش‌ها این آیتم رو توی منو می‌بینن */
   roles: readonly ('support' | 'admin')[]
 }
 
-// بخش جدید = یک آیتم این‌جا + یک فایل توی app/pages + کلیدهای متنش توی adminMessages.ts
-// (وقتی بخش اضافه شد، نوع label رو به union کلیدهای nav.* گسترش بده)
+// بخش جدید = یک آیتم این‌جا + یک پوشه توی app/pages + کلیدهای متنش توی i18n/locales (جزئیات: ARCHITECTURE.md)
 export const ADMIN_NAV: readonly AdminNavItem[] = [
   {
     path: '/',
