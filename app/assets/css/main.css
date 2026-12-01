@@ -26,6 +26,11 @@ html {
   overflow-y: auto;
 }
 
+/* المان آنبوردینگ Nuxt DevTools (فقط توی dev) توی جریان صفحه می‌افتاد و ~۲۴px اسکرول الکی می‌ساخت */
+devframes-onboard {
+  position: fixed;
+}
+
 * {
   scrollbar-color: var(--color-primary-500) #1c1917;
   scrollbar-width: thin;
