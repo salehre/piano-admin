@@ -50,7 +50,7 @@ const cards = computed(() => {
 
 <template>
   <div>
-    <div v-if="error" class="rounded-2xl bg-red-950/30 p-5 shadow-lg shadow-black/10" role="alert">
+    <div v-if="error" class="rounded-2xl border border-red-900/40 bg-red-950/30 p-5 shadow-lg shadow-black/10" role="alert">
       <p class="text-sm text-red-200">{{ error }}</p>
       <button type="button" class="mt-3 rounded-xl border border-red-800 px-3 py-1.5 text-sm text-red-100 hover:bg-red-950" @click="load">
         {{ at('common.retry') }}
@@ -58,15 +58,15 @@ const cards = computed(() => {
     </div>
 
     <div v-else-if="loading && !stats" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12" :aria-label="at('common.loading')" aria-busy="true">
-      <div v-for="i in 6" :key="i" class="h-40 animate-pulse rounded-3xl bg-stone-950 lg:col-span-2" />
+      <div v-for="i in 6" :key="i" class="h-40 animate-pulse rounded-[28px] border border-stone-700/30 bg-stone-950/40 lg:col-span-2" />
     </div>
 
     <div v-else>
       <div class="mb-5 flex flex-wrap items-center justify-end gap-3">
-        <span v-if="stats" class="text-xs text-stone-500">{{ at('dashboard.updatedAt', { time: dateTime(stats.generatedAt) }) }}</span>
+        <span v-if="stats" class="text-xs text-stone-400">{{ at('dashboard.updatedAt', { time: dateTime(stats.generatedAt) }) }}</span>
         <button
           type="button"
-          class="rounded-xl border border-stone-700 px-4 py-2 text-sm text-stone-200 hover:bg-stone-800 disabled:opacity-50"
+          class="rounded-xl border border-stone-700/60 px-4 py-2 text-sm text-stone-200 transition-colors hover:bg-stone-800/60 disabled:opacity-50"
           :disabled="loading"
           @click="load"
         >

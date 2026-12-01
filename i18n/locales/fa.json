@@ -7,7 +7,14 @@
     "menu": "منو",
     "backToSite": "بازگشت به سایت",
     "logout": "خروج",
-    "language": "زبان"
+    "language": "زبان",
+    "theme": "تم"
+  },
+  "themes": {
+    "navy": "سرمه‌ای",
+    "dark": "قهوه‌ای",
+    "wine": "شرابی",
+    "light": "روشن"
   },
   "status": {
     "user": "کاربر",

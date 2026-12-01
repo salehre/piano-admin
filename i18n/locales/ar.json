@@ -7,7 +7,14 @@
     "menu": "القائمة",
     "backToSite": "العودة إلى الموقع",
     "logout": "تسجيل الخروج",
-    "language": "اللغة"
+    "language": "اللغة",
+    "theme": "المظهر"
+  },
+  "themes": {
+    "navy": "كحلي",
+    "dark": "بني",
+    "wine": "نبيذي",
+    "light": "فاتح"
   },
   "status": {
     "user": "مستخدم",

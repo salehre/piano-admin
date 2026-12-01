@@ -7,7 +7,14 @@
     "menu": "Menu",
     "backToSite": "Back to site",
     "logout": "Log out",
-    "language": "Language"
+    "language": "Language",
+    "theme": "Theme"
+  },
+  "themes": {
+    "navy": "Navy",
+    "dark": "Brown",
+    "wine": "Wine",
+    "light": "Light"
   },
   "status": {
     "user": "User",

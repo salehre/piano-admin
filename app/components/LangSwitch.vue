@@ -21,10 +21,10 @@ const selectedLang = computed({
     <span class="sr-only">{{ at('nav.language') }}</span>
     <select
       v-model="selectedLang"
-      class="min-w-28 cursor-pointer appearance-none rounded-xl border border-stone-800 bg-stone-900 py-2 ps-3 pe-9 text-sm text-stone-200 outline-none transition hover:bg-stone-800 focus-visible:ring-2 focus-visible:ring-primary-400"
+      class="min-w-28 cursor-pointer appearance-none rounded-xl border border-stone-700/60 bg-stone-950/40 py-2 ps-3 pe-9 text-sm text-stone-200 outline-none transition hover:bg-stone-800/60 focus-visible:ring-2 focus-visible:ring-key-active/60"
       :aria-label="at('nav.language')"
     >
-      <option v-for="language in languages" :key="language.code" :value="language.code">
+      <option v-for="language in languages" :key="language.code" :value="language.code" class="bg-stone-900">
         {{ language.label }}
       </option>
     </select>
