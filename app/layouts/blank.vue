@@ -9,7 +9,7 @@
       class="pointer-events-none absolute top-47.5 -left-12 -z-10 h-10 w-[18rem] rotate-50 bg-linear-to-br from-primary-400/25 via-primary-400/8 to-transparent blur-lg"
     />
 
-    <div class="absolute end-6 top-6 z-10">
+    <div class="absolute inset-e-6 top-6 z-10">
       <LayoutLangSwitch />
     </div>
 

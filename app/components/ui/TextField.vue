@@ -41,7 +41,7 @@ const passwordVisible = ref(false)
       <button
         v-if="revealable"
         type="button"
-        class="absolute end-2 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-lg text-stone-400 transition-colors hover:bg-key-active/15 hover:text-key-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-active"
+        class="absolute inset-e-2 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-lg text-stone-400 transition-colors hover:bg-key-active/15 hover:text-key-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-key-active"
         :aria-label="passwordVisible ? hidePasswordLabel : showPasswordLabel"
         :aria-pressed="passwordVisible"
         @click="passwordVisible = !passwordVisible"
