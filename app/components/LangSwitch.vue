@@ -1,27 +1,35 @@
 <script setup lang="ts">
-// تغییر زبان پنل بین فارسی و انگلیسی
+import type { AdminLang } from '~/composables/useAdminLocale'
+
 const { lang, setLang } = useAdminLocale()
 const { at } = useAdminT()
 
 const languages = [
   { code: 'fa', label: 'فارسی' },
   { code: 'en', label: 'English' },
+  { code: 'ar', label: 'العربية' },
 ] as const
+
+const selectedLang = computed({
+  get: () => lang.value,
+  set: (value: AdminLang) => setLang(value),
+})
 </script>
 
 <template>
-  <div class="flex items-center gap-2 text-xs text-stone-500">
-    <span>{{ at('nav.language') }}</span>
-    <button
-      v-for="l in languages"
-      :key="l.code"
-      type="button"
-      class="rounded-lg px-2 py-1 text-sm"
-      :class="lang === l.code ? 'bg-stone-800 text-stone-50' : 'text-stone-400 hover:text-stone-100'"
-      :aria-pressed="lang === l.code"
-      @click="setLang(l.code)"
+  <label class="relative inline-flex items-center">
+    <span class="sr-only">{{ at('nav.language') }}</span>
+    <select
+      v-model="selectedLang"
+      class="min-w-28 cursor-pointer appearance-none rounded-xl border border-stone-800 bg-stone-900 py-2 ps-3 pe-9 text-sm text-stone-200 outline-none transition hover:bg-stone-800 focus-visible:ring-2 focus-visible:ring-primary-400"
+      :aria-label="at('nav.language')"
     >
-      {{ l.label }}
-    </button>
-  </div>
+      <option v-for="language in languages" :key="language.code" :value="language.code">
+        {{ language.label }}
+      </option>
+    </select>
+    <svg class="pointer-events-none absolute end-3 size-4 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m7 10 5 5 5-5" />
+    </svg>
+  </label>
 </template>

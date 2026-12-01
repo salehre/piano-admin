@@ -1,0 +1,72 @@
+{
+  "app": {
+    "name": "Piano admin"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "menu": "Menu",
+    "backToSite": "Back to site",
+    "logout": "Log out",
+    "language": "Language"
+  },
+  "status": {
+    "user": "User",
+    "support": "Support",
+    "admin": "Admin"
+  },
+  "login": {
+    "title": "Sign in to the admin panel",
+    "subtitle": "Use your account phone number and password.",
+    "phone": "Phone number",
+    "phonePlaceholder": "09123456789",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…"
+  },
+  "forbidden": {
+    "title": "No access to the panel",
+    "text": "This account is not an admin or support account. Log out and sign in with another account."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome to the admin panel",
+    "subtitle": "A quick look at how the site is doing.",
+    "updatedAt": "Updated {time}",
+    "refresh": "Refresh",
+    "stats": {
+      "users": "Total users",
+      "newUsers": "New users (7 days)",
+      "premium": "Active premium",
+      "staff": "Staff accounts",
+      "contact": "Contact messages",
+      "club": "Club members",
+      "clubConfirmed": "{count} confirmed"
+    }
+  },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again"
+  },
+  "admin": {
+    "errors": {
+      "forbidden": "You do not have access to this section.",
+      "unauthenticated": "Please sign in again."
+    }
+  },
+  "auth": {
+    "errors": {
+      "incorrectPassword": "Phone number or password is incorrect.",
+      "login": "Sign-in failed. Please try again."
+    },
+    "validation": {
+      "phoneRequired": "Enter your phone number.",
+      "phoneInvalid": "Enter a valid phone number (like 09123456789).",
+      "passwordRequired": "Enter your password."
+    }
+  },
+  "errors": {
+    "network": "Could not reach the server. Check your connection and try again.",
+    "tooMany": "Too many requests. Please wait a moment.",
+    "generic": "Something went wrong. Please try again."
+  }
+}

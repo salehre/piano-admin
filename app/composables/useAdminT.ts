@@ -1,15 +1,12 @@
-import { ADMIN_MESSAGES, type AdminMessageKey } from '~/utils/adminMessages'
 import type { MessageRef } from '~/utils/apiClient'
 
-/** ترجمه‌ی پنل (fa/en)، به‌همراه فرمت عدد و تاریخ و ترجمه‌ی خطای API */
+/** ابزارهای مشترک i18n، فرمت عدد و تاریخ و ترجمه‌ی خطای API */
 export function useAdminT() {
-  const { lang } = useAdminLocale()
-  const intlLocale = computed(() => (lang.value === 'fa' ? 'fa-IR' : 'en-US'))
+  const { locale, t, te, n, d: formatDate } = useI18n()
+  const lang = computed(() => locale.value)
 
-  function at(key: AdminMessageKey, params?: Record<string, string | number>): string {
-    const text = ADMIN_MESSAGES[lang.value][key] ?? ADMIN_MESSAGES.en[key] ?? key
-    if (!params) return text
-    return text.replace(/\{(\w+)\}/g, (_m, name: string) => String(params[name] ?? ''))
+  function at(key: string, params?: Record<string, string | number>): string {
+    return params ? t(key, params) : t(key)
   }
 
   /** متن خطا از روی پاسخ API؛ کلید ناشناخته → پیام عمومی */
@@ -17,17 +14,24 @@ export function useAdminT() {
     if (res.networkError) return at('errors.network')
     if (res.status === 429) return at('errors.tooMany')
     const key = res.error?.key
-    if (key && key in ADMIN_MESSAGES.en) return at(key as AdminMessageKey)
+    if (key && te(key)) {
+      const params = Object.fromEntries(
+        Object.entries(res.error?.params ?? {}).filter((entry): entry is [string, string | number] =>
+          typeof entry[1] === 'string' || typeof entry[1] === 'number',
+        ),
+      )
+      return at(key, params)
+    }
     return at('errors.generic')
   }
 
-  const num = (value: number) => new Intl.NumberFormat(intlLocale.value).format(value)
+  const num = (value: number) => n(value)
 
   /** تاریخ و ساعت کوتاه؛ برای fa تقویم شمسی */
   function dateTime(iso: string): string {
-    const d = new Date(iso)
-    if (Number.isNaN(d.getTime())) return ''
-    return new Intl.DateTimeFormat(intlLocale.value, { dateStyle: 'medium', timeStyle: 'short' }).format(d)
+    const date = new Date(iso)
+    if (Number.isNaN(date.getTime())) return ''
+    return formatDate(date, 'short')
   }
 
   return { lang, at, num, errorText, dateTime }

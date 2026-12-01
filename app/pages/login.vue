@@ -48,11 +48,11 @@ async function submit() {
       <LangSwitch />
     </div>
 
-    <div class="rounded-2xl border border-stone-800 bg-stone-900/60 p-6">
+    <div class="rounded-2xl bg-stone-900/60 p-6 shadow-xl shadow-black/10">
       <h1 class="text-xl font-bold text-stone-50">{{ at('login.title') }}</h1>
       <p class="mt-1 text-sm text-stone-400">{{ at('login.subtitle') }}</p>
 
-      <p v-if="auth.loadError.value && !error" class="mt-4 rounded-xl border border-amber-900/60 bg-amber-950/30 p-3 text-sm text-amber-200" role="alert">
+      <p v-if="auth.loadError.value && !error" class="mt-4 rounded-xl bg-amber-950/30 p-3 text-sm text-amber-200" role="alert">
         {{ at('errors.network') }}
       </p>
 

@@ -1,13 +1,13 @@
-import type { AdminLang } from '~/utils/adminMessages'
+export type AdminLang = 'fa' | 'en' | 'ar'
 
-/** زبان پنل (fa | en) توی کوکی admin-locale ذخیره می‌شه؛ پیش‌فرض فارسی */
+/** زبان و کوکی فعال توسط ماژول Nuxt i18n مدیریت می‌شود. */
 export function useAdminLocale() {
-  const cookie = useCookie<AdminLang>('admin-locale', { maxAge: 60 * 60 * 24 * 365, sameSite: 'lax', default: () => 'fa' })
-  const lang = computed<AdminLang>(() => (cookie.value === 'en' ? 'en' : 'fa'))
-  const dir = computed(() => (lang.value === 'fa' ? 'rtl' : 'ltr'))
+  const { locale, setLocale } = useI18n()
+  const lang = computed<AdminLang>(() => locale.value as AdminLang)
+  const dir = computed(() => (lang.value === 'en' ? 'ltr' : 'rtl'))
 
-  function setLang(next: AdminLang) {
-    cookie.value = next
+  async function setLang(next: AdminLang) {
+    await setLocale(next)
   }
 
   return { lang, dir, setLang }

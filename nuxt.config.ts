@@ -6,8 +6,27 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   ssr: false,
   css: ['@fontsource-variable/vazirmatn', '~/assets/css/main.css'],
+  modules: ['@nuxtjs/i18n'],
   vite: {
     plugins: [tailwindcss()],
+  },
+
+  i18n: {
+    defaultLocale: 'fa',
+    strategy: 'no_prefix',
+    langDir: 'locales',
+    locales: [
+      { code: 'fa', language: 'fa-IR', file: 'fa.json' },
+      { code: 'en', language: 'en-US', file: 'en.json' },
+      { code: 'ar', language: 'ar', file: 'ar.json' },
+    ],
+    vueI18n: './i18n.config.ts',
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'admin-locale',
+      redirectOn: 'all',
+      alwaysRedirect: false,
+    },
   },
 
   runtimeConfig: {
