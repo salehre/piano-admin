@@ -27,12 +27,18 @@
     "phone": "شماره موبایل",
     "phonePlaceholder": "09123456789",
     "password": "رمز عبور",
+    "showPassword": "نمایش رمز عبور",
+    "hidePassword": "پنهان کردن رمز عبور",
     "submit": "ورود",
     "submitting": "در حال ورود…"
   },
   "forbidden": {
     "title": "دسترسی به پنل ندارید",
     "text": "این حساب ادمین یا پشتیبان نیست. خارج شوید و با حساب دیگری وارد شوید."
+  },
+  "logout": {
+    "confirmTitle": "مطمئن هستید؟",
+    "confirmMessage": "آیا می‌خواهید از پنل مدیریت خارج شوید؟"
   },
   "dashboard": {
     "title": "داشبورد",
@@ -50,7 +56,8 @@
   },
   "common": {
     "loading": "در حال بارگذاری…",
-    "retry": "تلاش دوباره"
+    "retry": "تلاش دوباره",
+    "cancel": "انصراف"
   },
   "admin": {
     "errors": {

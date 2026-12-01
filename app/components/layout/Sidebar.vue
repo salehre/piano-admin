@@ -11,6 +11,7 @@ const { statusLabel } = useCurrentAdmin()
 
 const nav = computed(() => navFor(auth.user.value?.status))
 const isActive = (path: string) => (path === '/' ? route.path === '/' : route.path === path || route.path.startsWith(`${path}/`))
+const logoutConfirmOpen = ref(false)
 
 async function logout() {
   await auth.logout()
@@ -41,11 +42,11 @@ async function logout() {
         v-for="item in nav"
         :key="item.path"
         :to="item.path"
-        class="relative flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors"
+        class="flex items-center gap-3 border-s px-3 py-3 text-sm transition-colors"
         :class="
           isActive(item.path)
-            ? 'bg-stone-800/70 text-key-active before:absolute before:inset-y-2.5 before:inset-s-0 before:w-0.5 before:rounded-full before:bg-key-active before:shadow-[0_0_10px_var(--color-key-active)]'
-            : 'text-stone-300 hover:bg-stone-800/50 hover:text-stone-50'
+            ? 'border-key-active rounded-s-none rounded-e-4xl bg-stone-800/70 text-key-active'
+            : 'border-transparent rounded-xl text-stone-300 hover:bg-stone-800/50 hover:text-stone-50'
         "
         :aria-current="isActive(item.path) ? 'page' : undefined"
         @click="open = false"
@@ -56,7 +57,15 @@ async function logout() {
     </nav>
 
     <div class="mt-auto pt-4">
-      <UiButton size="lg" block @click="logout">{{ at('nav.logout') }}</UiButton>
+      <UiButton size="lg" block @click="logoutConfirmOpen = true">{{ at('nav.logout') }}</UiButton>
     </div>
   </UiCard>
+  <UiConfirmDialog
+    v-model:open="logoutConfirmOpen"
+    :title="at('logout.confirmTitle')"
+    :message="at('logout.confirmMessage')"
+    :cancel-label="at('common.cancel')"
+    :confirm-label="at('nav.logout')"
+    @confirm="logout"
+  />
 </template>

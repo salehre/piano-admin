@@ -27,12 +27,18 @@
     "phone": "Phone number",
     "phonePlaceholder": "09123456789",
     "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "submit": "Sign in",
     "submitting": "Signing in…"
   },
   "forbidden": {
     "title": "No access to the panel",
     "text": "This account is not an admin or support account. Log out and sign in with another account."
+  },
+  "logout": {
+    "confirmTitle": "Are you sure?",
+    "confirmMessage": "Do you want to log out of the admin panel?"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -50,7 +56,8 @@
   },
   "common": {
     "loading": "Loading…",
-    "retry": "Try again"
+    "retry": "Try again",
+    "cancel": "Cancel"
   },
   "admin": {
     "errors": {

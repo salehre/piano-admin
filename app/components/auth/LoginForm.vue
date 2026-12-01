@@ -54,7 +54,16 @@ async function submit() {
         ltr
         :placeholder="at('login.phonePlaceholder')"
       />
-      <UiTextField v-model="password" :label="at('login.password')" type="password" autocomplete="current-password" ltr />
+      <UiTextField
+        v-model="password"
+        :label="at('login.password')"
+        type="password"
+        autocomplete="current-password"
+        ltr
+        revealable
+        :show-password-label="at('login.showPassword')"
+        :hide-password-label="at('login.hidePassword')"
+      />
 
       <p v-if="error" class="text-sm text-red-400" role="alert">{{ error }}</p>
 

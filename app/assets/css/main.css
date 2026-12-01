@@ -67,6 +67,22 @@ body {
   background-attachment: fixed;
 }
 
+.logout-confirm-dialog {
+  width: min(28rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+}
+
+.logout-confirm-dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+  backdrop-filter: blur(4px);
+}
+
 :root {
   scrollbar-color: #6f523c #170c07;
   scrollbar-width: thin;

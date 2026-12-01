@@ -14,8 +14,8 @@ onMounted(load)
       <UiButton variant="danger" size="sm" class="mt-3" @click="load">{{ at('common.retry') }}</UiButton>
     </UiAlert>
 
-    <div v-else-if="loading && !stats" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12" :aria-label="at('common.loading')" aria-busy="true">
-      <div v-for="i in 6" :key="i" class="h-40 animate-pulse rounded-[28px] border border-stone-700/30 bg-stone-950/40 lg:col-span-2" />
+    <div v-else-if="loading && !stats" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5" :aria-label="at('common.loading')" aria-busy="true">
+      <div v-for="i in 6" :key="i" class="h-40 animate-pulse rounded-[28px] border border-stone-700/30 bg-stone-950/40" />
     </div>
 
     <div v-else>
@@ -24,8 +24,8 @@ onMounted(load)
         <UiButton :disabled="loading" @click="load">{{ at('dashboard.refresh') }}</UiButton>
       </div>
 
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
-        <DashboardStatCard v-for="c in cardItems" :key="c.key" class="lg:col-span-2" v-bind="c.props" />
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+        <DashboardStatCard v-for="c in cardItems" :key="c.key" v-bind="c.props" />
       </div>
     </div>
   </div>
