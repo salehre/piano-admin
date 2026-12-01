@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { at, dateTime } = useAdminT()
 const { stats, cards, loading, error, load } = useDashboardStats()
+const cardItems = computed(() => cards.value.map(({ key, ...props }) => ({ key, props })))
 
 useHead({ title: () => at('dashboard.title') })
 onMounted(load)
@@ -24,7 +25,7 @@ onMounted(load)
       </div>
 
       <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
-        <DashboardStatCard v-for="c in cards" :key="c.key" class="lg:col-span-2" v-bind="c" />
+        <DashboardStatCard v-for="c in cardItems" :key="c.key" class="lg:col-span-2" v-bind="c.props" />
       </div>
     </div>
   </div>

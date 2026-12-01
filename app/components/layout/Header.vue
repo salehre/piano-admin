@@ -13,7 +13,7 @@ const { who, statusLabel, initial } = useCurrentAdmin()
     as="header"
     surface="panel"
     radius="1rem"
-    class="sticky top-3 z-20 mx-3 flex min-h-16 items-center justify-between gap-4 px-4 shadow-lg shadow-black/10 sm:mx-4 sm:px-6 lg:mx-5 lg:px-8"
+    class="sticky top-3 z-20 mx-3 flex min-h-20 items-center justify-between gap-4 px-4 shadow-lg shadow-black/10 sm:mx-4 sm:px-6 lg:mx-5 lg:px-8"
   >
     <div class="flex min-w-0 items-center gap-3">
       <button

@@ -16,7 +16,7 @@ watch(() => route.fullPath, () => (menuOpen.value = false))
     <div v-if="menuOpen" class="fixed inset-0 z-30 bg-black/60 lg:hidden" aria-hidden="true" @click="menuOpen = false" />
     <LayoutSidebar v-model:open="menuOpen" />
 
-    <main class="flex min-h-dvh min-w-0 flex-col gap-3 pt-3 lg:ms-68">
+    <main class="flex min-h-dvh min-w-0 flex-col gap-3 pt-3 lg:ms-76">
       <LayoutHeader :menu-open="menuOpen" @toggle-menu="menuOpen = !menuOpen" />
       <div class="flex-1 px-3 pb-3 sm:px-4 sm:pb-4 lg:px-5 lg:pb-5">
         <slot />
