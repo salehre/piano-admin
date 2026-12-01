@@ -26,7 +26,7 @@ async function logout() {
 </script>
 
 <template>
-  <div class="min-h-screen bg-stone-900 text-stone-100">
+  <div class="min-h-dvh bg-stone-900 text-stone-100">
     <div v-if="menuOpen" class="fixed inset-0 z-30 bg-black/60 lg:hidden" aria-hidden="true" @click="menuOpen = false" />
 
     <aside
@@ -64,8 +64,8 @@ async function logout() {
       </div>
     </aside>
 
-    <main class="min-h-screen min-w-0 lg:ms-68">
-      <header class="sticky top-3 z-20 mx-3 mt-3 flex min-h-20 items-center justify-between gap-4 rounded-2xl bg-stone-950 px-4 shadow-lg shadow-black/10 backdrop-blur sm:mx-4 sm:px-6 lg:mx-5 lg:px-8">
+    <main class="flex min-h-dvh min-w-0 flex-col pt-3 lg:ms-68">
+      <header class="sticky top-3 z-20 mx-3 flex min-h-20 items-center justify-between gap-4 rounded-2xl bg-stone-950 px-4 shadow-lg shadow-black/10 backdrop-blur sm:mx-4 sm:px-6 lg:mx-5 lg:px-8">
         <div class="flex min-w-0 items-center gap-3">
           <button
             type="button"
@@ -96,7 +96,7 @@ async function logout() {
           </a>
         </div>
       </header>
-      <div class="p-3 sm:p-4 lg:p-5">
+      <div class="flex-1 p-3 sm:p-4 lg:p-5">
         <slot />
       </div>
     </main>
