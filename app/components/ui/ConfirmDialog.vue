@@ -9,6 +9,7 @@ defineProps<{
 const open = defineModel<boolean>('open', { default: false })
 const emit = defineEmits<{ confirm: [] }>()
 const dialog = ref<HTMLDialogElement | null>(null)
+const uid = useId()
 
 watch(open, (isOpen) => {
   const element = dialog.value
@@ -36,15 +37,15 @@ function confirm() {
   <dialog
     ref="dialog"
     class="logout-confirm-dialog"
-    aria-labelledby="logout-confirm-title"
-    aria-describedby="logout-confirm-message"
+    :aria-labelledby="`${uid}-title`"
+    :aria-describedby="`${uid}-message`"
     @cancel="cancel"
     @close="cancel"
     @click.self="cancel"
   >
     <UiCard surface="panel" radius="1.5rem" class="p-6 shadow-2xl shadow-black/40 sm:p-7">
-      <h2 id="logout-confirm-title" class="text-lg font-semibold text-stone-50">{{ title }}</h2>
-      <p id="logout-confirm-message" class="mt-2 text-sm leading-6 text-stone-300">{{ message }}</p>
+      <h2 :id="`${uid}-title`" class="text-lg font-semibold text-stone-50">{{ title }}</h2>
+      <p :id="`${uid}-message`" class="mt-2 text-sm leading-6 text-stone-300">{{ message }}</p>
       <div class="mt-6 flex justify-end gap-3">
         <UiButton autofocus @click="cancel()">{{ cancelLabel }}</UiButton>
         <UiButton variant="danger" @click="confirm">{{ confirmLabel }}</UiButton>

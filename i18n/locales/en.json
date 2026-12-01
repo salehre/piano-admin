@@ -8,7 +8,8 @@
     "backToSite": "Back to site",
     "logout": "Log out",
     "language": "Language",
-    "theme": "Theme"
+    "theme": "Theme",
+    "users": "Users"
   },
   "themes": {
     "navy": "Navy",
@@ -57,12 +58,23 @@
   "common": {
     "loading": "Loading…",
     "retry": "Try again",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "save": "Save changes",
+    "saving": "Saving…",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {last}"
   },
   "admin": {
     "errors": {
       "forbidden": "You do not have access to this section.",
-      "unauthenticated": "Please sign in again."
+      "unauthenticated": "Please sign in again.",
+      "userNotFound": "This user does not exist.",
+      "invalid": "The submitted data is not valid.",
+      "cannotChangeOwnStatus": "You cannot change your own role.",
+      "cannotDeleteAdmin": "Admin accounts cannot be deleted. Change the role first.",
+      "invalidDays": "Enter a whole number of days between {min} and {max}.",
+      "conflict": "Another change was made at the same time. Please try again."
     }
   },
   "auth": {
@@ -73,12 +85,87 @@
     "validation": {
       "phoneRequired": "Enter your phone number.",
       "phoneInvalid": "Enter a valid phone number (like 09123456789).",
-      "passwordRequired": "Enter your password."
+      "passwordRequired": "Enter your password.",
+      "nameRequired": "Enter a name.",
+      "nameMin": "The name needs at least {min} letters.",
+      "nameMax": "The name can be at most {max} characters.",
+      "emailMax": "The email can be at most {max} characters.",
+      "emailInvalid": "Enter a valid email address."
     }
   },
   "errors": {
     "network": "Could not reach the server. Check your connection and try again.",
     "tooMany": "Too many requests. Please wait a moment.",
     "generic": "Something went wrong. Please try again."
+  },
+  "users": {
+    "title": "Users",
+    "total": "{count} users in total",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Name, phone or email",
+    "filters": {
+      "status": "Role",
+      "plan": "Plan",
+      "allStatuses": "All roles",
+      "allPlans": "All plans",
+      "clear": "Clear filters"
+    },
+    "plan": {
+      "premium": "Premium",
+      "free": "Free",
+      "until": "Until {date}",
+      "trial": "Free trial",
+      "purchase": "Purchased"
+    },
+    "columns": {
+      "user": "User",
+      "phone": "Phone",
+      "status": "Role",
+      "plan": "Plan",
+      "joined": "Joined"
+    },
+    "empty": "No users match your search.",
+    "detail": {
+      "back": "Back to users",
+      "joined": "Joined {date}",
+      "phoneVerified": "Phone verified",
+      "phoneUnverified": "Phone not verified",
+      "recordings": "Saved recordings",
+      "profile": {
+        "title": "Profile",
+        "displayName": "Name",
+        "email": "Email",
+        "country": "Country",
+        "yearsPlaying": "Years playing",
+        "status": "Role",
+        "ownStatusHint": "You cannot change your own role.",
+        "readOnly": "You can view this profile but not edit it.",
+        "saved": "Changes saved."
+      },
+      "subscription": {
+        "title": "Subscription",
+        "source": "Source: {source}",
+        "trialUsed": "Free trial already used",
+        "trialNotUsed": "Free trial not used yet",
+        "quickAdd": "Add premium time",
+        "preset": "+{days} days",
+        "daysLabel": "Number of days",
+        "add": "Add days",
+        "revoke": "End premium",
+        "revokeTitle": "End premium?",
+        "revokeMessage": "This user goes back to the free plan right away.",
+        "granted": "Premium updated.",
+        "revoked": "Premium ended."
+      },
+      "danger": {
+        "title": "Delete account",
+        "text": "Deleting removes the account together with its recordings, progress and favorites. This cannot be undone.",
+        "button": "Delete user",
+        "confirmTitle": "Delete this user?",
+        "confirmMessage": "{name} and all their data will be permanently deleted.",
+        "adminBlocked": "Admin accounts cannot be deleted. Change the role first.",
+        "deleted": "User deleted."
+      }
+    }
   }
 }

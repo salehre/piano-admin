@@ -1,0 +1,74 @@
+// دسترسی به API کاربران (/api/admin/users). فقط مسیرها و نوع داده‌ی این بخش؛ منطق UI توی composables/useUserList و useUserDetail.
+import type { UserStatus } from '~/utils/adminAccess'
+
+export interface UserSubscription {
+  plan: 'premium' | 'free'
+  source: 'trial' | 'purchase' | null
+  /** تاریخ پایان پریمیوم (ISO)؛ برای پلن رایگان null */
+  expiresAt: string | null
+  trialUsed: boolean
+}
+
+export interface AdminUserRow {
+  id: number
+  phone: string
+  displayName: string
+  email: string
+  status: UserStatus
+  phoneVerified: boolean
+  createdAt: string
+  subscription: UserSubscription
+}
+
+export interface AdminUserDetail extends AdminUserRow {
+  country: string
+  yearsPlaying: number | null
+  recordings: number
+}
+
+export interface ListMeta {
+  page: number
+  perPage: number
+  total: number
+  lastPage: number
+}
+
+export type UserSort = 'createdAt' | 'name' | 'phone'
+
+export interface UserListQuery {
+  q?: string
+  status?: '' | UserStatus
+  plan?: '' | 'premium' | 'free'
+  sort?: UserSort
+  dir?: 'asc' | 'desc'
+  page?: number
+  perPage?: number
+}
+
+export interface UserUpdateBody extends Record<string, unknown> {
+  displayName: string
+  email: string
+  country: string
+  status: UserStatus
+}
+
+function toQueryString(query: UserListQuery): string {
+  const params = new URLSearchParams()
+  for (const [key, value] of Object.entries(query)) {
+    if (value !== undefined && value !== '') params.set(key, String(value))
+  }
+  const qs = params.toString()
+  return qs ? `?${qs}` : ''
+}
+
+export function useUsersRepository() {
+  const api = useAdminApi()
+  return {
+    list: (query: UserListQuery) => api.get<{ data: AdminUserRow[]; meta: ListMeta }>(`/users${toQueryString(query)}`),
+    get: (id: string | number) => api.get<{ user: AdminUserDetail }>(`/users/${id}`),
+    update: (id: string | number, body: UserUpdateBody) => api.patch<{ user: AdminUserDetail }>(`/users/${id}`, body),
+    remove: (id: string | number) => api.delete<null>(`/users/${id}`),
+    grantPremium: (id: string | number, days: number) => api.put<{ user: AdminUserDetail }>(`/users/${id}/subscription`, { days }),
+    revokePremium: (id: string | number) => api.delete<{ user: AdminUserDetail }>(`/users/${id}/subscription`),
+  }
+}

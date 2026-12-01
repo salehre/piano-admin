@@ -33,6 +33,12 @@ export const ADMIN_NAV: readonly AdminNavItem[] = [
     icon: '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
     roles: ['admin', 'support'],
   },
+  {
+    path: '/users',
+    label: 'nav.users',
+    icon: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6"/>',
+    roles: ['admin', 'support'],
+  },
 ]
 
 export function navFor(status: string | null | undefined): AdminNavItem[] {
