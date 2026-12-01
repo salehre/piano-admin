@@ -22,6 +22,10 @@ body {
   overflow-x: clip;
 }
 
+html {
+  overflow-y: auto;
+}
+
 * {
   scrollbar-color: var(--color-primary-500) #1c1917;
   scrollbar-width: thin;

@@ -29,8 +29,6 @@
   },
   "dashboard": {
     "title": "Dashboard",
-    "welcome": "Welcome to the admin panel",
-    "subtitle": "A quick look at how the site is doing.",
     "updatedAt": "Updated {time}",
     "refresh": "Refresh",
     "stats": {

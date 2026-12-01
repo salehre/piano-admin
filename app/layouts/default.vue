@@ -26,11 +26,11 @@ async function logout() {
 </script>
 
 <template>
-  <div class="min-h-screen bg-stone-950 text-stone-100">
+  <div class="min-h-screen bg-stone-900 text-stone-100">
     <div v-if="menuOpen" class="fixed inset-0 z-30 bg-black/60 lg:hidden" aria-hidden="true" @click="menuOpen = false" />
 
     <aside
-      class="fixed inset-3 start-3 z-40 flex w-64 flex-col rounded-3xl bg-stone-900/95 p-4 shadow-2xl shadow-black/30 transition-transform duration-200"
+      class="fixed inset-3 inset-s-3 z-40 flex w-64 flex-col rounded-3xl bg-stone-950 p-4 shadow-2xl shadow-black/30 transition-transform duration-200"
       :class="menuOpen ? 'translate-x-0' : 'max-lg:ltr:-translate-x-full max-lg:rtl:translate-x-full'"
     >
       <div class="mb-6 flex h-16 items-center gap-3 rounded-2xl bg-stone-900/60 px-3">
@@ -57,18 +57,15 @@ async function logout() {
         </NuxtLink>
       </nav>
 
-      <div class="space-y-2 pt-4">
-        <a :href="siteUrl" class="block rounded-xl px-3 py-2.5 text-sm text-stone-400 hover:bg-stone-900 hover:text-stone-100">
-          {{ at('nav.backToSite') }}
-        </a>
-        <button type="button" class="block w-full rounded-xl px-3 py-2.5 text-start text-sm text-stone-400 hover:bg-stone-900 hover:text-stone-100" @click="logout">
+      <div class="mt-auto pt-4">
+        <button type="button" class="flex w-full items-center justify-center rounded-xl bg-stone-800 px-3 py-3 text-sm text-stone-100 transition-colors hover:bg-stone-700" @click="logout">
           {{ at('nav.logout') }}
         </button>
       </div>
     </aside>
 
-    <main class="min-h-screen min-w-0 bg-stone-900/30 lg:ms-[17rem]">
-      <header class="sticky top-3 z-20 mx-3 mt-3 flex min-h-20 items-center justify-between gap-4 rounded-2xl bg-stone-950/95 px-4 shadow-lg shadow-black/10 backdrop-blur sm:mx-4 sm:px-6 lg:mx-5 lg:px-8">
+    <main class="min-h-screen min-w-0 lg:ms-68">
+      <header class="sticky top-3 z-20 mx-3 mt-3 flex min-h-20 items-center justify-between gap-4 rounded-2xl bg-stone-950 px-4 shadow-lg shadow-black/10 backdrop-blur sm:mx-4 sm:px-6 lg:mx-5 lg:px-8">
         <div class="flex min-w-0 items-center gap-3">
           <button
             type="button"
@@ -97,13 +94,6 @@ async function logout() {
           >
             {{ at('nav.backToSite') }}
           </a>
-          <button
-            type="button"
-            class="rounded-xl border border-stone-800 px-3 py-2 text-sm text-stone-300 hover:bg-stone-900"
-            @click="logout"
-          >
-            {{ at('nav.logout') }}
-          </button>
         </div>
       </header>
       <div class="p-3 sm:p-4 lg:p-5">
