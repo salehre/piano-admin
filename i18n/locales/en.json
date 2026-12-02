@@ -12,7 +12,8 @@
     "users": "Users",
     "messages": "Messages",
     "club": "Club",
-    "blog": "Blog"
+    "blog": "Blog",
+    "faq": "FAQ"
   },
   "themes": {
     "navy": "Navy",
@@ -94,6 +95,13 @@
         "noTranslation": "Fill in at least one language.",
         "imageInvalid": "Choose a JPG, PNG or WebP image.",
         "imageTooLarge": "The image must be 2 MB or smaller."
+      },
+      "faq": {
+        "notFound": "This question does not exist.",
+        "translationInvalid": "The {locale} text is incomplete: it needs both a question and an answer (or leave both empty).",
+        "noTranslation": "Fill in at least one language.",
+        "invalidOrder": "The new order is not valid. Refresh the page and try again.",
+        "tooMany": "You can have at most {max} questions."
       }
     }
   },
@@ -316,6 +324,45 @@
       "saved": "Post saved.",
       "imageRemoved": "Image removed.",
       "deleted": "Post deleted."
+    }
+  },
+  "faq": {
+    "title": "FAQ",
+    "hint": "Questions appear on the site in this order. Use the arrows to change it.",
+    "new": "New question",
+    "untitled": "(No question)",
+    "empty": "No questions yet.",
+    "columns": {
+      "order": "#",
+      "question": "Question",
+      "languages": "Languages",
+      "status": "Status",
+      "move": "Order"
+    },
+    "status": {
+      "published": "Shown",
+      "hidden": "Hidden"
+    },
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "form": {
+      "newTitle": "New question",
+      "editTitle": "Edit question",
+      "back": "Back to questions",
+      "sectionSettings": "Settings",
+      "status": "Status",
+      "statusHint": "A hidden question is saved but does not appear on the site.",
+      "contentTitle": "Content by language",
+      "contentHint": "Fill in at least one language. A language left empty will not appear on the site.",
+      "question": "Question",
+      "answer": "Answer",
+      "answerHint": "Plain text. Line breaks are not kept on the site.",
+      "langFilled": "Has content",
+      "confirmTitle": "Delete this question?",
+      "confirmMessage": "“{question}” and all its translations will be permanently deleted.",
+      "created": "Question created.",
+      "saved": "Question saved.",
+      "deleted": "Question deleted."
     }
   }
 }

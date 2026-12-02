@@ -57,6 +57,12 @@ export const ADMIN_NAV: readonly AdminNavItem[] = [
     icon: '<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/>',
     roles: ['admin'],
   },
+  {
+    path: '/faq',
+    label: 'nav.faq',
+    icon: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><path d="M12 17h.01"/>',
+    roles: ['admin'],
+  },
 ]
 
 export function navFor(status: string | null | undefined): AdminNavItem[] {
