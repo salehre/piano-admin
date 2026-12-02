@@ -9,7 +9,10 @@
     "logout": "خروج",
     "language": "زبان",
     "theme": "تم",
-    "users": "کاربران"
+    "users": "کاربران",
+    "messages": "پیام‌ها",
+    "club": "باشگاه",
+    "blog": "بلاگ"
   },
   "themes": {
     "navy": "سرمه‌ای",
@@ -52,7 +55,8 @@
       "staff": "حساب‌های تیم (ادمین و پشتیبان)",
       "contact": "پیام‌های تماس",
       "club": "اعضای باشگاه",
-      "clubConfirmed": "{count} تأییدشده"
+      "clubConfirmed": "{count} تأییدشده",
+      "contactUnread": "{count} خوانده‌نشده"
     }
   },
   "common": {
@@ -63,7 +67,9 @@
     "saving": "در حال ذخیره…",
     "previous": "قبلی",
     "next": "بعدی",
-    "pageOf": "صفحه‌ی {page} از {last}"
+    "pageOf": "صفحه‌ی {page} از {last}",
+    "clearFilters": "پاک‌کردن فیلترها",
+    "delete": "حذف"
   },
   "admin": {
     "errors": {
@@ -74,7 +80,21 @@
       "cannotChangeOwnStatus": "نقش خودتان را نمی‌توانید تغییر دهید.",
       "cannotDeleteAdmin": "حساب ادمین حذف نمی‌شود. اول نقشش را تغییر دهید.",
       "invalidDays": "تعداد روز را به‌صورت عدد صحیح بین {min} تا {max} وارد کنید.",
-      "conflict": "هم‌زمان تغییر دیگری هم انجام شد. دوباره تلاش کنید."
+      "conflict": "هم‌زمان تغییر دیگری هم انجام شد. دوباره تلاش کنید.",
+      "messageNotFound": "این پیام وجود ندارد.",
+      "memberNotFound": "این عضو وجود ندارد.",
+      "blog": {
+        "notFound": "این مقاله وجود ندارد.",
+        "slugInvalid": "آدرس فقط می‌تواند حروف کوچک انگلیسی، عدد و خط تیره داشته باشد.",
+        "slugTaken": "مقاله‌ی دیگری از این آدرس استفاده می‌کند.",
+        "tagInvalid": "یک دسته انتخاب کنید.",
+        "readMinutesInvalid": "زمان مطالعه باید عدد صحیح بین {min} تا {max} باشد.",
+        "dateInvalid": "تاریخ انتشار معتبر وارد کنید.",
+        "translationInvalid": "متن زبان {locale} ناقص است: عنوان، خلاصه و متن لازم است.",
+        "noTranslation": "حداقل یک زبان را پر کنید.",
+        "imageInvalid": "عکس JPG یا PNG یا WebP انتخاب کنید.",
+        "imageTooLarge": "حجم عکس باید حداکثر ۲ مگابایت باشد."
+      }
     }
   },
   "auth": {
@@ -166,6 +186,136 @@
         "adminBlocked": "حساب ادمین حذف نمی‌شود. اول نقشش را تغییر دهید.",
         "deleted": "کاربر حذف شد."
       }
+    }
+  },
+  "messages": {
+    "title": "پیام‌های تماس",
+    "total": "{count} پیام",
+    "unreadCount": "{count} خوانده‌نشده",
+    "unread": "خوانده‌نشده",
+    "markAllRead": "همه را خوانده کن",
+    "allMarked": "همه‌ی پیام‌ها خوانده شد.",
+    "searchLabel": "جستجو",
+    "searchPlaceholder": "نام، ایمیل، موضوع یا متن",
+    "filters": {
+      "status": "وضعیت",
+      "all": "همه‌ی پیام‌ها",
+      "unread": "خوانده‌نشده",
+      "read": "خوانده‌شده"
+    },
+    "columns": {
+      "sender": "فرستنده",
+      "subject": "موضوع",
+      "date": "تاریخ"
+    },
+    "empty": "پیامی پیدا نشد.",
+    "detail": {
+      "back": "بازگشت به پیام‌ها",
+      "from": "فرستنده",
+      "email": "ایمیل",
+      "date": "زمان دریافت",
+      "read": "خوانده‌شده",
+      "reply": "پاسخ با ایمیل",
+      "replyPrefix": "پاسخ: {subject}",
+      "markRead": "علامت خوانده",
+      "markUnread": "علامت خوانده‌نشده",
+      "confirmTitle": "این پیام حذف شود؟",
+      "confirmMessage": "پیام برای همیشه حذف می‌شود."
+    }
+  },
+  "club": {
+    "title": "اعضای باشگاه",
+    "summary": {
+      "total": "کل ایمیل‌ها",
+      "confirmed": "تأییدشده",
+      "pending": "در انتظار تأیید"
+    },
+    "searchLabel": "جستجو",
+    "searchPlaceholder": "آدرس ایمیل",
+    "filters": {
+      "status": "وضعیت",
+      "all": "همه‌ی اعضا"
+    },
+    "status": {
+      "confirmed": "تأییدشده",
+      "pending": "در انتظار"
+    },
+    "columns": {
+      "email": "ایمیل",
+      "status": "وضعیت",
+      "joined": "تاریخ ثبت‌نام",
+      "confirmed": "تاریخ تأیید",
+      "actions": "عملیات"
+    },
+    "empty": "عضوی پیدا نشد.",
+    "export": "خروجی CSV",
+    "exporting": "در حال آماده‌سازی…",
+    "exportFailed": "دانلود فایل انجام نشد. دوباره تلاش کنید.",
+    "confirmTitle": "این عضو حذف شود؟",
+    "confirmMessage": "{email} از فهرست باشگاه حذف می‌شود.",
+    "deleted": "عضو حذف شد."
+  },
+  "blog": {
+    "title": "مقاله‌های بلاگ",
+    "total": "{count} مقاله",
+    "new": "مقاله‌ی جدید",
+    "untitled": "(بدون عنوان)",
+    "searchLabel": "جستجو",
+    "searchPlaceholder": "عنوان یا آدرس",
+    "filters": {
+      "status": "وضعیت",
+      "all": "همه‌ی مقاله‌ها"
+    },
+    "status": {
+      "published": "منتشرشده",
+      "scheduled": "زمان‌بندی‌شده",
+      "draft": "پیش‌نویس"
+    },
+    "tags": {
+      "beginners": "مبتدی‌ها",
+      "guides": "راهنماها",
+      "tips": "نکته‌ها",
+      "practice": "تمرین"
+    },
+    "columns": {
+      "title": "عنوان",
+      "tag": "دسته",
+      "status": "وضعیت",
+      "languages": "زبان‌ها",
+      "updated": "آخرین ویرایش"
+    },
+    "empty": "هنوز مقاله‌ای نیست.",
+    "form": {
+      "newTitle": "مقاله‌ی جدید",
+      "editTitle": "ویرایش مقاله",
+      "back": "بازگشت به مقاله‌ها",
+      "sectionDetails": "مشخصات مقاله",
+      "slug": "آدرس (اسلاگ)",
+      "slugHint": "فقط حروف کوچک انگلیسی، عدد و خط تیره، مثل my-first-post. این آدرس اینترنتی مقاله می‌شود.",
+      "tag": "دسته",
+      "readMinutes": "زمان مطالعه (دقیقه)",
+      "status": "وضعیت",
+      "publishedAt": "تاریخ انتشار",
+      "publishedAtHint": "برای زمان‌بندی، تاریخی در آینده انتخاب کنید.",
+      "imageTitle": "عکس شاخص",
+      "imageNone": "بدون عکس",
+      "imageLegacy": "از عکس داخلی سایت استفاده می‌کند",
+      "imageHint": "JPG یا PNG یا WebP، حداکثر ۲ مگابایت. اگر خالی بماند، عکس پیش‌فرض نشان داده می‌شود.",
+      "imageRemove": "حذف عکس",
+      "contentTitle": "محتوا به تفکیک زبان",
+      "contentHint": "حداقل یک زبان را پر کنید. زبانی که خالی بماند در سایت نمایش داده نمی‌شود.",
+      "fieldTitle": "عنوان",
+      "fieldExcerpt": "خلاصه‌ی کوتاه",
+      "fieldContent": "متن",
+      "contentHelp": "پاراگراف‌ها را با یک خط خالی جدا کنید. خطی که با ## شروع شود تیتر و خطی که با - شروع شود آیتم لیست است.",
+      "langFilled": "محتوا دارد",
+      "viewOnSite": "دیدن در سایت",
+      "confirmTitle": "این مقاله حذف شود؟",
+      "confirmMessage": "«{title}» با همه‌ی ترجمه‌هایش برای همیشه حذف می‌شود.",
+      "created": "مقاله ساخته شد.",
+      "saved": "مقاله ذخیره شد.",
+      "imageRemoved": "عکس حذف شد.",
+      "deleted": "مقاله حذف شد."
     }
   }
 }

@@ -9,7 +9,10 @@
     "logout": "تسجيل الخروج",
     "language": "اللغة",
     "theme": "المظهر",
-    "users": "المستخدمون"
+    "users": "المستخدمون",
+    "messages": "الرسائل",
+    "club": "النادي",
+    "blog": "المدونة"
   },
   "themes": {
     "navy": "كحلي",
@@ -52,7 +55,8 @@
       "staff": "حسابات فريق العمل",
       "contact": "رسائل التواصل",
       "club": "أعضاء النادي",
-      "clubConfirmed": "{count} مؤكّد"
+      "clubConfirmed": "{count} مؤكّد",
+      "contactUnread": "{count} غير مقروءة"
     }
   },
   "common": {
@@ -63,7 +67,9 @@
     "saving": "جارٍ الحفظ…",
     "previous": "السابق",
     "next": "التالي",
-    "pageOf": "الصفحة {page} من {last}"
+    "pageOf": "الصفحة {page} من {last}",
+    "clearFilters": "مسح الفلاتر",
+    "delete": "حذف"
   },
   "admin": {
     "errors": {
@@ -74,7 +80,21 @@
       "cannotChangeOwnStatus": "لا يمكنك تغيير دورك بنفسك.",
       "cannotDeleteAdmin": "لا يمكن حذف حسابات المدراء. غيّر الدور أولاً.",
       "invalidDays": "أدخل عدداً صحيحاً من الأيام بين {min} و{max}.",
-      "conflict": "تم إجراء تغيير آخر في الوقت نفسه. حاول مرة أخرى."
+      "conflict": "تم إجراء تغيير آخر في الوقت نفسه. حاول مرة أخرى.",
+      "messageNotFound": "هذه الرسالة غير موجودة.",
+      "memberNotFound": "هذا العضو غير موجود.",
+      "blog": {
+        "notFound": "هذه المقالة غير موجودة.",
+        "slugInvalid": "يجب أن يحتوي الرابط على أحرف إنجليزية صغيرة وأرقام وشرطات فقط.",
+        "slugTaken": "مقالة أخرى تستخدم هذا الرابط.",
+        "tagInvalid": "اختر تصنيفاً.",
+        "readMinutesInvalid": "يجب أن تكون مدة القراءة عدداً صحيحاً بين {min} و{max}.",
+        "dateInvalid": "أدخل تاريخ نشر صالحاً.",
+        "translationInvalid": "نص اللغة {locale} غير مكتمل: يلزم عنوان وملخص ونص.",
+        "noTranslation": "املأ لغة واحدة على الأقل.",
+        "imageInvalid": "اختر صورة JPG أو PNG أو WebP.",
+        "imageTooLarge": "يجب ألا يتجاوز حجم الصورة 2 ميغابايت."
+      }
     }
   },
   "auth": {
@@ -166,6 +186,136 @@
         "adminBlocked": "لا يمكن حذف حسابات المدراء. غيّر الدور أولاً.",
         "deleted": "تم حذف المستخدم."
       }
+    }
+  },
+  "messages": {
+    "title": "رسائل التواصل",
+    "total": "{count} رسالة",
+    "unreadCount": "{count} غير مقروءة",
+    "unread": "غير مقروءة",
+    "markAllRead": "تعليم الكل كمقروء",
+    "allMarked": "تم تعليم كل الرسائل كمقروءة.",
+    "searchLabel": "بحث",
+    "searchPlaceholder": "الاسم أو البريد أو الموضوع أو النص",
+    "filters": {
+      "status": "الحالة",
+      "all": "كل الرسائل",
+      "unread": "غير مقروءة",
+      "read": "مقروءة"
+    },
+    "columns": {
+      "sender": "المرسل",
+      "subject": "الموضوع",
+      "date": "التاريخ"
+    },
+    "empty": "لم يتم العثور على رسائل.",
+    "detail": {
+      "back": "العودة إلى الرسائل",
+      "from": "من",
+      "email": "البريد الإلكتروني",
+      "date": "وقت الاستلام",
+      "read": "مقروءة",
+      "reply": "الرد عبر البريد",
+      "replyPrefix": "رد: {subject}",
+      "markRead": "تعليم كمقروءة",
+      "markUnread": "تعليم كغير مقروءة",
+      "confirmTitle": "حذف هذه الرسالة؟",
+      "confirmMessage": "سيتم حذف الرسالة نهائياً."
+    }
+  },
+  "club": {
+    "title": "أعضاء النادي",
+    "summary": {
+      "total": "كل العناوين",
+      "confirmed": "مؤكَّدة",
+      "pending": "بانتظار التأكيد"
+    },
+    "searchLabel": "بحث",
+    "searchPlaceholder": "عنوان البريد الإلكتروني",
+    "filters": {
+      "status": "الحالة",
+      "all": "كل الأعضاء"
+    },
+    "status": {
+      "confirmed": "مؤكَّد",
+      "pending": "قيد الانتظار"
+    },
+    "columns": {
+      "email": "البريد الإلكتروني",
+      "status": "الحالة",
+      "joined": "تاريخ التسجيل",
+      "confirmed": "تاريخ التأكيد",
+      "actions": "الإجراءات"
+    },
+    "empty": "لم يتم العثور على أعضاء.",
+    "export": "تصدير CSV",
+    "exporting": "جارٍ التحضير…",
+    "exportFailed": "تعذّر تنزيل الملف. حاول مرة أخرى.",
+    "confirmTitle": "إزالة هذا العضو؟",
+    "confirmMessage": "ستتم إزالة {email} من قائمة النادي.",
+    "deleted": "تمت إزالة العضو."
+  },
+  "blog": {
+    "title": "مقالات المدونة",
+    "total": "{count} مقالة",
+    "new": "مقالة جديدة",
+    "untitled": "(بدون عنوان)",
+    "searchLabel": "بحث",
+    "searchPlaceholder": "العنوان أو الرابط",
+    "filters": {
+      "status": "الحالة",
+      "all": "كل المقالات"
+    },
+    "status": {
+      "published": "منشورة",
+      "scheduled": "مجدولة",
+      "draft": "مسودة"
+    },
+    "tags": {
+      "beginners": "للمبتدئين",
+      "guides": "أدلة",
+      "tips": "نصائح",
+      "practice": "التدريب"
+    },
+    "columns": {
+      "title": "العنوان",
+      "tag": "التصنيف",
+      "status": "الحالة",
+      "languages": "اللغات",
+      "updated": "آخر تعديل"
+    },
+    "empty": "لا توجد مقالات بعد.",
+    "form": {
+      "newTitle": "مقالة جديدة",
+      "editTitle": "تعديل المقالة",
+      "back": "العودة إلى المقالات",
+      "sectionDetails": "بيانات المقالة",
+      "slug": "الرابط (slug)",
+      "slugHint": "أحرف إنجليزية صغيرة وأرقام وشرطات فقط، مثل my-first-post. يصبح عنوان المقالة على الإنترنت.",
+      "tag": "التصنيف",
+      "readMinutes": "مدة القراءة (دقائق)",
+      "status": "الحالة",
+      "publishedAt": "تاريخ النشر",
+      "publishedAtHint": "اختر تاريخاً مستقبلياً لجدولة المقالة.",
+      "imageTitle": "الصورة الرئيسية",
+      "imageNone": "بدون صورة",
+      "imageLegacy": "تستخدم صورة مدمجة في الموقع",
+      "imageHint": "JPG أو PNG أو WebP حتى 2 ميغابايت. إذا تُركت فارغة تظهر صورة افتراضية.",
+      "imageRemove": "حذف الصورة",
+      "contentTitle": "المحتوى حسب اللغة",
+      "contentHint": "املأ لغة واحدة على الأقل. اللغة الفارغة لا تظهر في الموقع.",
+      "fieldTitle": "العنوان",
+      "fieldExcerpt": "ملخص قصير",
+      "fieldContent": "النص",
+      "contentHelp": "افصل الفقرات بسطر فارغ. السطر الذي يبدأ بـ ## يصبح عنواناً والذي يبدأ بـ - يصبح عنصر قائمة.",
+      "langFilled": "يحتوي على نص",
+      "viewOnSite": "عرض في الموقع",
+      "confirmTitle": "حذف هذه المقالة؟",
+      "confirmMessage": "سيتم حذف «{title}» مع كل ترجماتها نهائياً.",
+      "created": "تم إنشاء المقالة.",
+      "saved": "تم حفظ المقالة.",
+      "imageRemoved": "تم حذف الصورة.",
+      "deleted": "تم حذف المقالة."
     }
   }
 }

@@ -9,7 +9,10 @@
     "logout": "Log out",
     "language": "Language",
     "theme": "Theme",
-    "users": "Users"
+    "users": "Users",
+    "messages": "Messages",
+    "club": "Club",
+    "blog": "Blog"
   },
   "themes": {
     "navy": "Navy",
@@ -52,7 +55,8 @@
       "staff": "Staff accounts",
       "contact": "Contact messages",
       "club": "Club members",
-      "clubConfirmed": "{count} confirmed"
+      "clubConfirmed": "{count} confirmed",
+      "contactUnread": "{count} unread"
     }
   },
   "common": {
@@ -63,7 +67,9 @@
     "saving": "Saving…",
     "previous": "Previous",
     "next": "Next",
-    "pageOf": "Page {page} of {last}"
+    "pageOf": "Page {page} of {last}",
+    "clearFilters": "Clear filters",
+    "delete": "Delete"
   },
   "admin": {
     "errors": {
@@ -74,7 +80,21 @@
       "cannotChangeOwnStatus": "You cannot change your own role.",
       "cannotDeleteAdmin": "Admin accounts cannot be deleted. Change the role first.",
       "invalidDays": "Enter a whole number of days between {min} and {max}.",
-      "conflict": "Another change was made at the same time. Please try again."
+      "conflict": "Another change was made at the same time. Please try again.",
+      "messageNotFound": "This message does not exist.",
+      "memberNotFound": "This member does not exist.",
+      "blog": {
+        "notFound": "This post does not exist.",
+        "slugInvalid": "The address must use lowercase English letters, numbers and hyphens only.",
+        "slugTaken": "Another post already uses this address.",
+        "tagInvalid": "Choose a category.",
+        "readMinutesInvalid": "Reading time must be a whole number between {min} and {max}.",
+        "dateInvalid": "Enter a valid publish date.",
+        "translationInvalid": "The {locale} text is incomplete: it needs a title, a short summary and some text.",
+        "noTranslation": "Fill in at least one language.",
+        "imageInvalid": "Choose a JPG, PNG or WebP image.",
+        "imageTooLarge": "The image must be 2 MB or smaller."
+      }
     }
   },
   "auth": {
@@ -166,6 +186,136 @@
         "adminBlocked": "Admin accounts cannot be deleted. Change the role first.",
         "deleted": "User deleted."
       }
+    }
+  },
+  "messages": {
+    "title": "Contact messages",
+    "total": "{count} messages",
+    "unreadCount": "{count} unread",
+    "unread": "Unread",
+    "markAllRead": "Mark all as read",
+    "allMarked": "All messages marked as read.",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Name, email, subject or text",
+    "filters": {
+      "status": "Status",
+      "all": "All messages",
+      "unread": "Unread",
+      "read": "Read"
+    },
+    "columns": {
+      "sender": "Sender",
+      "subject": "Subject",
+      "date": "Date"
+    },
+    "empty": "No messages found.",
+    "detail": {
+      "back": "Back to messages",
+      "from": "From",
+      "email": "Email",
+      "date": "Received",
+      "read": "Read",
+      "reply": "Reply by email",
+      "replyPrefix": "Re: {subject}",
+      "markRead": "Mark as read",
+      "markUnread": "Mark as unread",
+      "confirmTitle": "Delete this message?",
+      "confirmMessage": "The message will be permanently deleted."
+    }
+  },
+  "club": {
+    "title": "Club members",
+    "summary": {
+      "total": "All emails",
+      "confirmed": "Confirmed",
+      "pending": "Waiting for confirmation"
+    },
+    "searchLabel": "Search",
+    "searchPlaceholder": "Email address",
+    "filters": {
+      "status": "Status",
+      "all": "All members"
+    },
+    "status": {
+      "confirmed": "Confirmed",
+      "pending": "Pending"
+    },
+    "columns": {
+      "email": "Email",
+      "status": "Status",
+      "joined": "Signed up",
+      "confirmed": "Confirmed on",
+      "actions": "Actions"
+    },
+    "empty": "No members found.",
+    "export": "Export CSV",
+    "exporting": "Preparing…",
+    "exportFailed": "The file could not be downloaded. Please try again.",
+    "confirmTitle": "Remove this member?",
+    "confirmMessage": "{email} will be removed from the club list.",
+    "deleted": "Member removed."
+  },
+  "blog": {
+    "title": "Blog posts",
+    "total": "{count} posts",
+    "new": "New post",
+    "untitled": "(No title)",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Title or address",
+    "filters": {
+      "status": "Status",
+      "all": "All posts"
+    },
+    "status": {
+      "published": "Published",
+      "scheduled": "Scheduled",
+      "draft": "Draft"
+    },
+    "tags": {
+      "beginners": "Beginners",
+      "guides": "Guides",
+      "tips": "Tips",
+      "practice": "Practice"
+    },
+    "columns": {
+      "title": "Title",
+      "tag": "Category",
+      "status": "Status",
+      "languages": "Languages",
+      "updated": "Updated"
+    },
+    "empty": "No posts yet.",
+    "form": {
+      "newTitle": "New post",
+      "editTitle": "Edit post",
+      "back": "Back to posts",
+      "sectionDetails": "Post details",
+      "slug": "Address (slug)",
+      "slugHint": "Lowercase English letters, numbers and hyphens, like my-first-post. It becomes the post's web address.",
+      "tag": "Category",
+      "readMinutes": "Reading time (minutes)",
+      "status": "Status",
+      "publishedAt": "Publish date",
+      "publishedAtHint": "Pick a future date to schedule the post.",
+      "imageTitle": "Cover image",
+      "imageNone": "No image",
+      "imageLegacy": "Uses the image built into the site",
+      "imageHint": "JPG, PNG or WebP, up to 2 MB. If you leave it empty, a default image is shown.",
+      "imageRemove": "Remove image",
+      "contentTitle": "Content by language",
+      "contentHint": "Fill in at least one language. A language left empty will not appear on the site.",
+      "fieldTitle": "Title",
+      "fieldExcerpt": "Short summary",
+      "fieldContent": "Text",
+      "contentHelp": "Separate paragraphs with a blank line. Start a line with ## for a heading, and with - for a list item.",
+      "langFilled": "Has content",
+      "viewOnSite": "View on site",
+      "confirmTitle": "Delete this post?",
+      "confirmMessage": "“{title}” and all its translations will be permanently deleted.",
+      "created": "Post created.",
+      "saved": "Post saved.",
+      "imageRemoved": "Image removed.",
+      "deleted": "Post deleted."
     }
   }
 }
