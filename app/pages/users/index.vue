@@ -61,7 +61,7 @@ const initial = (name: string, phone: string) => (name.trim() || phone).charAt(0
 
     <UiCard v-else surface="panel" radius="1.25rem" class="overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="w-full min-w-176 text-sm" :class="loading && items.length && 'opacity-60'" :aria-busy="loading">
+        <table class="w-full min-w-176 text-sm" :class="{ 'opacity-60': loading && items.length > 0 }" :aria-busy="loading">
           <thead class="border-b border-stone-700/40 text-xs text-stone-400">
             <tr>
               <th scope="col" class="px-4 py-3 text-start font-medium" :aria-sort="ariaSort('name')">

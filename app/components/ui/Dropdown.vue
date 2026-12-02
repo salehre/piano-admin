@@ -24,14 +24,39 @@ const trigger = ref<HTMLButtonElement | null>(null)
 const list = ref<HTMLElement | null>(null)
 const open = ref(false)
 const active = ref(0)
+const menuPosition = ref({ top: '0px', left: '0px' })
 
 const selectedIndex = computed(() => Math.max(0, props.options.findIndex((o) => o.value === model.value)))
 const current = computed(() => props.options[selectedIndex.value])
 
-function show() {
+function updatePosition() {
+  if (!open.value || !trigger.value || !list.value) return
+
+  const triggerRect = trigger.value.getBoundingClientRect()
+  const listRect = list.value.getBoundingClientRect()
+  const viewportGap = 8
+  const viewportWidth = window.innerWidth
+  const viewportHeight = window.innerHeight
+  const isRtl = document.documentElement.dir === 'rtl'
+
+  let left = isRtl ? triggerRect.left : triggerRect.right - listRect.width
+  left = Math.max(viewportGap, Math.min(left, viewportWidth - listRect.width - viewportGap))
+
+  let top = triggerRect.bottom + 8
+  if (top + listRect.height > viewportHeight - viewportGap) {
+    top = triggerRect.top - listRect.height - 8
+  }
+  top = Math.max(viewportGap, top)
+
+  menuPosition.value = { top: `${top}px`, left: `${left}px` }
+}
+
+async function show() {
   active.value = selectedIndex.value
   open.value = true
-  nextTick(() => list.value?.focus())
+  await nextTick()
+  updatePosition()
+  list.value?.focus()
 }
 function close(returnFocus = true) {
   open.value = false
@@ -87,7 +112,15 @@ function onDocClick(e: MouseEvent) {
   if (open.value && !root.value?.contains(e.target as Node)) close(false)
 }
 onMounted(() => document.addEventListener('click', onDocClick))
-onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
+onMounted(() => {
+  window.addEventListener('resize', updatePosition)
+  window.addEventListener('scroll', updatePosition, true)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('click', onDocClick)
+  window.removeEventListener('resize', updatePosition)
+  window.removeEventListener('scroll', updatePosition, true)
+})
 </script>
 
 <template>
@@ -110,40 +143,43 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
       </svg>
     </button>
 
-    <div
-      v-if="open"
-      :id="`${id}-list`"
-      ref="list"
-      role="listbox"
-      tabindex="-1"
-      :aria-label="label"
-      :aria-activedescendant="`${id}-${active}`"
-      class="absolute inset-e-0 top-full z-50 mt-2 w-max min-w-40 rounded-2xl border border-stone-700/50 bg-stone-950 p-1.5 shadow-2xl shadow-black/40 outline-none"
-      @keydown="onListKey"
-    >
+    <Teleport to="body">
       <div
-        v-for="(option, i) in options"
-        :id="`${id}-${i}`"
-        :key="option.value"
-        role="option"
-        :aria-selected="option.value === model"
-        class="flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors"
-        :class="
-          option.value === model
-            ? 'bg-stone-800/70 text-key-active'
-            : i === active
-              ? 'bg-stone-800/50 text-stone-50'
-              : 'text-stone-300'
-        "
-        @click="pick(option)"
-        @mousemove="active = i"
+        v-if="open"
+        :id="`${id}-list`"
+        ref="list"
+        role="listbox"
+        tabindex="-1"
+        :aria-label="label"
+        :aria-activedescendant="`${id}-${active}`"
+        class="fixed z-9999 w-max min-w-40 rounded-2xl border border-stone-700/50 bg-stone-950 p-1.5 shadow-2xl shadow-black/40 outline-none"
+        :style="menuPosition"
+        @keydown="onListKey"
       >
-        <span v-if="option.swatch" class="size-4 shrink-0 rounded-full ring-1 ring-stone-500/50" :style="{ background: option.swatch }" aria-hidden="true" />
-        {{ option.label }}
-        <svg v-if="option.value === model" class="ms-auto size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-          <path d="m5 10.5 3.5 3.5L15 7" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
+        <div
+          v-for="(option, i) in options"
+          :id="`${id}-${i}`"
+          :key="option.value"
+          role="option"
+          :aria-selected="option.value === model"
+          class="flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors"
+          :class="
+            option.value === model
+              ? 'bg-stone-800/70 text-key-active'
+              : i === active
+                ? 'bg-stone-800/50 text-stone-50'
+                : 'text-stone-300'
+          "
+          @click="pick(option)"
+          @mousemove="active = i"
+        >
+          <span v-if="option.swatch" class="size-4 shrink-0 rounded-full ring-1 ring-stone-500/50" :style="{ background: option.swatch }" aria-hidden="true" />
+          {{ option.label }}
+          <svg v-if="option.value === model" class="ms-auto size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <path d="m5 10.5 3.5 3.5L15 7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
       </div>
-    </div>
+    </Teleport>
   </div>
 </template>
