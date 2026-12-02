@@ -41,6 +41,7 @@ export const DASHBOARD_CARDS: readonly DashboardCardDef[] = [
     label: 'dashboard.stats.contact',
     icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
     value: (s) => s.contactMessages,
+    hint: { key: 'dashboard.stats.contactUnread', count: (s) => s.contactUnread },
   },
   {
     key: 'club',

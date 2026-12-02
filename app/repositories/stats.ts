@@ -4,6 +4,8 @@ export interface DashboardStats {
   users: { total: number; new7d: number; staff: number }
   premiumActive: number
   contactMessages: number
+  /** پیام‌های تماس خوانده‌نشده */
+  contactUnread: number
   club: { total: number; confirmed: number }
   generatedAt: string
 }
