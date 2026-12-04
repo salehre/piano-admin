@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useFaqForm } from '~/composables/useFaqForm';
 import type { BlogLocale } from '~/repositories/blog'
 import { BLOG_LOCALES } from '~/repositories/blog'
 
@@ -7,7 +6,7 @@ import { BLOG_LOCALES } from '~/repositories/blog'
 const props = defineProps<{ id: string | null }>()
 
 const { at } = useAdminT()
-const { item, loading, error, notFound, busy, notice, actionError, form, filled, load, save, remove } = useFaqForm(props.id)
+const { item, loading, error, notFound, busy, form, filled, load, save, remove } = useFaqForm(props.id)
 
 useHead({ title: () => (props.id === null ? at('faq.form.newTitle') : item.value?.question || at('faq.form.editTitle')) })
 onMounted(load)
@@ -51,9 +50,6 @@ const isNew = computed(() => props.id === null)
 
     <template v-else>
       <h1 class="text-2xl font-bold text-stone-50">{{ isNew ? at('faq.form.newTitle') : at('faq.form.editTitle') }}</h1>
-
-      <UiAlert v-if="actionError">{{ actionError }}</UiAlert>
-      <UiAlert v-if="notice" variant="success">{{ notice }}</UiAlert>
 
       <form class="space-y-5" novalidate @submit.prevent="save">
         <UiCard surface="panel" radius="1.25rem" class="p-5 sm:p-6">

@@ -8,7 +8,7 @@ const props = defineProps<{ id: string | null }>()
 const { at } = useAdminT()
 const siteUrl = String(useRuntimeConfig().public.siteUrl).replace(/\/+$/, '')
 const imageUrl = useBlogImageUrl()
-const { post, loading, error, notFound, busy, notice, actionError, form, file, preview, chooseFile, filled, load, save, removeImage, remove } = useBlogForm(props.id)
+const { post, loading, error, notFound, busy, form, file, preview, chooseFile, filled, load, save, removeImage, remove } = useBlogForm(props.id)
 
 useHead({ title: () => (props.id === null ? at('blog.form.newTitle') : post.value?.title || at('blog.form.editTitle')) })
 onMounted(load)
@@ -64,9 +64,6 @@ const isNew = computed(() => props.id === null)
         <h1 class="text-2xl font-bold text-stone-50">{{ isNew ? at('blog.form.newTitle') : at('blog.form.editTitle') }}</h1>
         <BlogStatusBadge v-if="post" :status="post.status" />
       </div>
-
-      <UiAlert v-if="actionError">{{ actionError }}</UiAlert>
-      <UiAlert v-if="notice" variant="success">{{ notice }}</UiAlert>
 
       <form class="space-y-5" novalidate @submit.prevent="save">
         <!-- مشخصات مقاله -->

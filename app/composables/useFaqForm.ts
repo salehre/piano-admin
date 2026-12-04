@@ -2,6 +2,7 @@ import type { FaqDetail, FaqSaveBody, FaqTranslations } from '~/repositories/faq
 import { useFaqRepository } from '~/repositories/faq'
 import type { BlogLocale } from '~/repositories/blog'
 import { BLOG_LOCALES } from '~/repositories/blog'
+import { useNotify } from './useNotify'
 
 interface LocaleForm {
   question: string
@@ -11,20 +12,18 @@ interface LocaleForm {
 const emptyLocale = (): LocaleForm => ({ question: '', answer: '' })
 const isFilled = (t: LocaleForm) => !!(t.question.trim() || t.answer.trim())
 
-/** فرم ساخت و ویرایش سؤال متداول. id = null یعنی سؤال جدید */
+/** فرم ساخت و ویرایش سؤال متداول. id = null یعنی سؤال جدید. بعد از ذخیره یا حذف: اعلان و برگشت به فهرست */
 export function useFaqForm(id: string | null) {
   const { at, errorText } = useAdminT()
   const auth = useAdminAuth()
   const repo = useFaqRepository()
-  const flash = useState<string>('admin:flash', () => '')
+  const notify = useNotify()
 
   const item = ref<FaqDetail | null>(null)
   const loading = ref(id !== null)
   const error = ref('')
   const notFound = ref(false)
   const busy = ref(false)
-  const notice = ref('')
-  const actionError = ref('')
 
   const form = reactive({
     isPublished: true,
@@ -48,13 +47,8 @@ export function useFaqForm(id: string | null) {
     notFound.value = false
     const res = await repo.get(id)
     loading.value = false
-    if (res.ok && res.data) {
-      apply(res.data.item)
-      if (flash.value) {
-        notice.value = flash.value
-        flash.value = ''
-      }
-    } else if (res.status === 404) notFound.value = true
+    if (res.ok && res.data) apply(res.data.item)
+    else if (res.status === 404) notFound.value = true
     else if (!auth.onUnauthorized(res.status)) error.value = errorText(res)
   }
 
@@ -70,38 +64,30 @@ export function useFaqForm(id: string | null) {
   async function save() {
     if (busy.value) return
     busy.value = true
-    notice.value = ''
-    actionError.value = ''
 
     const res = id === null ? await repo.create(buildBody()) : await repo.update(id, buildBody())
     busy.value = false
     if (!res.ok || !res.data) {
-      if (!auth.onUnauthorized(res.status)) actionError.value = errorText(res)
+      if (!auth.onUnauthorized(res.status)) notify.error(errorText(res))
       return
     }
 
-    if (id === null) {
-      flash.value = at('faq.form.created')
-      await navigateTo(`/faq/${res.data.item.id}`)
-      return
-    }
-    apply(res.data.item)
-    notice.value = at('faq.form.saved')
+    notify.success(id === null ? at('faq.form.created') : at('faq.form.saved'))
+    await navigateTo('/faq')
   }
 
   async function remove() {
     if (busy.value || id === null) return
     busy.value = true
-    actionError.value = ''
     const res = await repo.remove(id)
     busy.value = false
     if (res.ok) {
-      flash.value = at('faq.form.deleted')
+      notify.success(at('faq.form.deleted'))
       await navigateTo('/faq')
-    } else if (!auth.onUnauthorized(res.status)) actionError.value = errorText(res)
+    } else if (!auth.onUnauthorized(res.status)) notify.error(errorText(res))
   }
 
   const filled = (code: BlogLocale) => isFilled(form.translations[code])
 
-  return { item, loading, error, notFound, busy, notice, actionError, form, filled, load, save, remove }
+  return { item, loading, error, notFound, busy, form, filled, load, save, remove }
 }

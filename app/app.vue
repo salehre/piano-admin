@@ -16,4 +16,5 @@ useHead({
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
+  <AppToaster />
 </template>

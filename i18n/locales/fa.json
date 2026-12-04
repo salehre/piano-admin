@@ -70,7 +70,8 @@
     "next": "بعدی",
     "pageOf": "صفحه‌ی {page} از {last}",
     "clearFilters": "پاک‌کردن فیلترها",
-    "delete": "حذف"
+    "delete": "حذف",
+    "close": "بستن"
   },
   "admin": {
     "errors": {
@@ -228,7 +229,10 @@
       "markRead": "علامت خوانده",
       "markUnread": "علامت خوانده‌نشده",
       "confirmTitle": "این پیام حذف شود؟",
-      "confirmMessage": "پیام برای همیشه حذف می‌شود."
+      "confirmMessage": "پیام برای همیشه حذف می‌شود.",
+      "markedRead": "پیام خوانده شد.",
+      "markedUnread": "پیام نخوانده شد.",
+      "deleted": "پیام حذف شد."
     }
   },
   "club": {

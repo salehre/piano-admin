@@ -70,7 +70,8 @@
     "next": "التالي",
     "pageOf": "الصفحة {page} من {last}",
     "clearFilters": "مسح الفلاتر",
-    "delete": "حذف"
+    "delete": "حذف",
+    "close": "إغلاق"
   },
   "admin": {
     "errors": {
@@ -228,7 +229,10 @@
       "markRead": "تعليم كمقروءة",
       "markUnread": "تعليم كغير مقروءة",
       "confirmTitle": "حذف هذه الرسالة؟",
-      "confirmMessage": "سيتم حذف الرسالة نهائياً."
+      "confirmMessage": "سيتم حذف الرسالة نهائياً.",
+      "markedRead": "تم تعليمها كمقروءة.",
+      "markedUnread": "تم تعليمها كغير مقروءة.",
+      "deleted": "تم حذف الرسالة."
     }
   },
   "club": {

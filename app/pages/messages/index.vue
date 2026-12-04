@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import { useNotify } from '~/composables/useNotify'
 import { useContactMessagesRepository } from '~/repositories/contactMessages'
 
 const { at, num, dateTime, errorText } = useAdminT()
 const auth = useAdminAuth()
+const notify = useNotify()
 const repo = useContactMessagesRepository()
 const { filters, page, result, items, meta, loading, error, load, hasFilters, clearFilters } = usePagedList({ q: '', status: '' }, (query) => repo.list(query))
 
@@ -18,20 +20,16 @@ const statusOptions = computed(() => [
 ])
 
 const busy = ref(false)
-const notice = ref('')
-const actionError = ref('')
 
 async function markAllRead() {
   if (busy.value) return
   busy.value = true
-  notice.value = ''
-  actionError.value = ''
   const res = await repo.markAllRead()
   busy.value = false
   if (res.ok) {
-    notice.value = at('messages.allMarked')
+    notify.success(at('messages.allMarked'))
     await load()
-  } else if (!auth.onUnauthorized(res.status)) actionError.value = errorText(res)
+  } else if (!auth.onUnauthorized(res.status)) notify.error(errorText(res))
 }
 </script>
 
@@ -47,9 +45,6 @@ async function markAllRead() {
       </div>
       <UiButton v-if="unread" :disabled="busy" @click="markAllRead">{{ at('messages.markAllRead') }}</UiButton>
     </div>
-
-    <UiAlert v-if="actionError">{{ actionError }}</UiAlert>
-    <UiAlert v-if="notice" variant="success">{{ notice }}</UiAlert>
 
     <UiCard surface="panel" radius="1.25rem" class="p-4 sm:p-5">
       <div class="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-end">
@@ -69,7 +64,7 @@ async function markAllRead() {
 
     <UiCard v-else surface="panel" radius="1.25rem" class="overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="w-full min-w-176 text-sm" :class="loading && items.length > 0 ? 'opacity-60' : undefined" :aria-busy="loading">
+        <table class="w-full min-w-176 text-sm" :class="{ 'opacity-60': loading && items.length > 0 }" :aria-busy="loading">
           <thead class="border-b border-stone-700/40 text-xs text-stone-400">
             <tr>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('messages.columns.sender') }}</th>

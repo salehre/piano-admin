@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { useNotify } from '~/composables/useNotify'
 import type { ClubMemberRow } from '~/repositories/clubMembers'
 import { useClubMembersRepository } from '~/repositories/clubMembers'
 
 const { at, num, dateTime, errorText } = useAdminT()
 const auth = useAdminAuth()
+const notify = useNotify()
 const { isAdmin } = useAdminPermissions()
 const repo = useClubMembersRepository()
 const download = useDownload()
@@ -20,20 +22,15 @@ const statusOptions = computed(() => [
   { value: 'pending', label: at('club.status.pending') },
 ])
 
-const notice = ref('')
-const actionError = ref('')
-
 // ---- خروجی CSV (فقط ادمین؛ با همون جستجو و فیلتر فعلی)
 const exporting = ref(false)
 async function exportCsv() {
   if (exporting.value) return
   exporting.value = true
-  notice.value = ''
-  actionError.value = ''
   const res = await repo.exportCsv({ q: filters.q, status: filters.status })
   exporting.value = false
   if (res.ok) download(res.blob, `club-members-${new Date().toISOString().slice(0, 10)}.csv`)
-  else if (!auth.onUnauthorized(res.status)) actionError.value = at('club.exportFailed')
+  else if (!auth.onUnauthorized(res.status)) notify.error(at('club.exportFailed'))
 }
 
 // ---- حذف عضو (فقط ادمین)
@@ -49,14 +46,12 @@ function askDelete(member: ClubMemberRow) {
 async function confirmDelete() {
   if (!target.value || deleting.value) return
   deleting.value = true
-  notice.value = ''
-  actionError.value = ''
   const res = await repo.remove(target.value.id)
   deleting.value = false
   if (res.ok) {
-    notice.value = at('club.deleted')
+    notify.success(at('club.deleted'))
     await load()
-  } else if (!auth.onUnauthorized(res.status)) actionError.value = errorText(res)
+  } else if (!auth.onUnauthorized(res.status)) notify.error(errorText(res))
 }
 
 const ICONS = {
@@ -79,9 +74,6 @@ const ICONS = {
       <DashboardStatCard :label="at('club.summary.pending')" :value="num(summary.pending)" :icon="ICONS.pending" />
     </div>
 
-    <UiAlert v-if="actionError">{{ actionError }}</UiAlert>
-    <UiAlert v-if="notice" variant="success">{{ notice }}</UiAlert>
-
     <UiCard surface="panel" radius="1.25rem" class="p-4 sm:p-5">
       <div class="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-end">
         <UiTextField v-model="filters.q" type="search" ltr :label="at('club.searchLabel')" :placeholder="at('club.searchPlaceholder')" />
@@ -100,7 +92,7 @@ const ICONS = {
 
     <UiCard v-else surface="panel" radius="1.25rem" class="overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="w-full min-w-176 text-sm" :class="loading && items.length > 0 ? 'opacity-60' : undefined" :aria-busy="loading">
+        <table class="w-full min-w-176 text-sm" :class="loading && items.length > 0 ? 'opacity-60' : ''" :aria-busy="loading">
           <thead class="border-b border-stone-700/40 text-xs text-stone-400">
             <tr>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('club.columns.email') }}</th>

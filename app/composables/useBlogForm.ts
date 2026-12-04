@@ -1,6 +1,7 @@
 import type { BlogDetail, BlogLocale, BlogSaveBody, BlogTag, BlogTranslations } from '~/repositories/blog'
 import { BLOG_LOCALES, useBlogRepository } from '~/repositories/blog'
 import { parseBlocks, serializeBlocks } from '~/utils/blogContent'
+import { useNotify } from './useNotify'
 
 const IMAGE_MAX_BYTES = 2 * 1024 * 1024
 
@@ -17,21 +18,19 @@ const today = () => new Date().toISOString().slice(0, 10)
 
 /**
  * فرم ساخت و ویرایش مقاله. id = null یعنی مقاله‌ی جدید.
- * ذخیره = JSON مقاله + (اگه فایلی انتخاب شده) آپلود عکس.
+ * ذخیره = JSON مقاله + (اگه فایلی انتخاب شده) آپلود عکس؛ بعدش اعلان موفقیت و برگشت به فهرست مقاله‌ها.
  */
 export function useBlogForm(id: string | null) {
   const { at, errorText } = useAdminT()
   const auth = useAdminAuth()
   const repo = useBlogRepository()
-  const flash = useState<string>('admin:flash', () => '')
+  const notify = useNotify()
 
   const post = ref<BlogDetail | null>(null)
   const loading = ref(id !== null)
   const error = ref('')
   const notFound = ref(false)
   const busy = ref(false)
-  const notice = ref('')
-  const actionError = ref('')
 
   const form = reactive({
     slug: '',
@@ -52,9 +51,8 @@ export function useBlogForm(id: string | null) {
   onBeforeUnmount(() => setPreview(''))
 
   function chooseFile(chosen: File | null) {
-    actionError.value = ''
     if (chosen && chosen.size > IMAGE_MAX_BYTES) {
-      actionError.value = at('admin.errors.blog.imageTooLarge')
+      notify.error(at('admin.errors.blog.imageTooLarge'))
       file.value = null
       setPreview('')
       return
@@ -85,13 +83,8 @@ export function useBlogForm(id: string | null) {
     notFound.value = false
     const res = await repo.get(id)
     loading.value = false
-    if (res.ok && res.data) {
-      apply(res.data.post)
-      if (flash.value) {
-        notice.value = flash.value
-        flash.value = ''
-      }
-    } else if (res.status === 404) notFound.value = true
+    if (res.ok && res.data) apply(res.data.post)
+    else if (res.status === 404) notFound.value = true
     else if (!auth.onUnauthorized(res.status)) error.value = errorText(res)
   }
 
@@ -114,13 +107,11 @@ export function useBlogForm(id: string | null) {
   async function save() {
     if (busy.value) return
     busy.value = true
-    notice.value = ''
-    actionError.value = ''
 
     const res = id === null ? await repo.create(buildBody()) : await repo.update(id, buildBody())
     if (!res.ok || !res.data) {
       busy.value = false
-      if (!auth.onUnauthorized(res.status)) actionError.value = errorText(res)
+      if (!auth.onUnauthorized(res.status)) notify.error(errorText(res))
       return
     }
 
@@ -136,43 +127,41 @@ export function useBlogForm(id: string | null) {
     }
     busy.value = false
 
-    if (id === null) {
-      // مقاله ساخته شد؛ می‌ریم صفحه‌ی ویرایشش (اگه آپلود عکس نشد، همون‌جا می‌شه دوباره امتحان کرد)
-      flash.value = imageProblem ? `${at('blog.form.created')} ${imageProblem}` : at('blog.form.created')
-      await navigateTo(`/blog/${saved.id}`)
+    notify.success(id === null ? at('blog.form.created') : at('blog.form.saved'))
+
+    if (imageProblem) {
+      // مقاله ذخیره شد ولی عکس نه: همین‌جا می‌مونیم (برای مقاله‌ی تازه، صفحه‌ی ویرایشش) تا بشه دوباره امتحان کرد
+      notify.error(imageProblem)
+      if (id === null) await navigateTo(`/blog/${saved.id}`)
+      else apply(saved)
       return
     }
-    apply(saved)
-    if (imageProblem) actionError.value = imageProblem
-    else notice.value = at('blog.form.saved')
+    await navigateTo('/blog')
   }
 
   async function removeImage() {
     if (busy.value || id === null) return
     busy.value = true
-    notice.value = ''
-    actionError.value = ''
     const res = await repo.removeImage(id)
     busy.value = false
     if (res.ok && res.data) {
       post.value = res.data.post
-      notice.value = at('blog.form.imageRemoved')
-    } else if (!auth.onUnauthorized(res.status)) actionError.value = errorText(res)
+      notify.success(at('blog.form.imageRemoved'))
+    } else if (!auth.onUnauthorized(res.status)) notify.error(errorText(res))
   }
 
   async function remove() {
     if (busy.value || id === null) return
     busy.value = true
-    actionError.value = ''
     const res = await repo.remove(id)
     busy.value = false
     if (res.ok) {
-      flash.value = at('blog.form.deleted')
+      notify.success(at('blog.form.deleted'))
       await navigateTo('/blog')
-    } else if (!auth.onUnauthorized(res.status)) actionError.value = errorText(res)
+    } else if (!auth.onUnauthorized(res.status)) notify.error(errorText(res))
   }
 
   const filled = (code: BlogLocale) => isFilled(form.translations[code])
 
-  return { post, loading, error, notFound, busy, notice, actionError, form, file, preview, chooseFile, filled, load, save, removeImage, remove }
+  return { post, loading, error, notFound, busy, form, file, preview, chooseFile, filled, load, save, removeImage, remove }
 }

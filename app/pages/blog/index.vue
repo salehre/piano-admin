@@ -4,18 +4,11 @@ import { useBlogRepository } from '~/repositories/blog'
 const { at, num, dateTime } = useAdminT()
 const repo = useBlogRepository()
 const NuxtLink = resolveComponent('NuxtLink')
-const flash = useState<string>('admin:flash', () => '')
 const { filters, page, items, meta, loading, error, load, hasFilters, clearFilters } = usePagedList({ q: '', status: '' }, (query) => repo.list(query))
 
 useHead({ title: () => at('blog.title') })
 
-// پیام یک‌بارمصرف از صفحه‌ی قبل (مثلاً «مقاله حذف شد»)
-const notice = ref('')
-onMounted(() => {
-  notice.value = flash.value
-  flash.value = ''
-  void load()
-})
+onMounted(load)
 
 const statusOptions = computed(() => [
   { value: '', label: at('blog.filters.all') },
@@ -37,8 +30,6 @@ const LOCALE_NAMES: Record<string, string> = { fa: 'FA', en: 'EN', ar: 'AR', tr:
       <UiButton :as="NuxtLink" to="/blog/new" variant="primary">{{ at('blog.new') }}</UiButton>
     </div>
 
-    <UiAlert v-if="notice" variant="success">{{ notice }}</UiAlert>
-
     <UiCard surface="panel" radius="1.25rem" class="p-4 sm:p-5">
       <div class="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-end">
         <UiTextField v-model="filters.q" type="search" :label="at('blog.searchLabel')" :placeholder="at('blog.searchPlaceholder')" />
@@ -57,7 +48,7 @@ const LOCALE_NAMES: Record<string, string> = { fa: 'FA', en: 'EN', ar: 'AR', tr:
 
     <UiCard v-else surface="panel" radius="1.25rem" class="overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="w-full min-w-176 text-sm" :class="loading && items.length > 0 ? 'opacity-60' : ''" :aria-busy="loading">
+        <table class="w-full min-w-176 text-sm" :class="loading && items.length > 0 ? 'opacity-60' : undefined" :aria-busy="loading">
           <thead class="border-b border-stone-700/40 text-xs text-stone-400">
             <tr>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('blog.columns.title') }}</th>

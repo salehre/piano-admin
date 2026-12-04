@@ -1,15 +1,10 @@
 <script setup lang="ts">
-import { useFaqList } from '~/composables/useFaqList'
-
 const { at, num } = useAdminT()
 const NuxtLink = resolveComponent('NuxtLink')
-const { items, loading, error, busy, actionError, notice, load, takeFlash, move } = useFaqList()
+const { items, loading, error, busy, load, move } = useFaqList()
 
 useHead({ title: () => at('faq.title') })
-onMounted(() => {
-  takeFlash()
-  void load()
-})
+onMounted(load)
 
 const LOCALE_NAMES: Record<string, string> = { fa: 'FA', en: 'EN', ar: 'AR', tr: 'TR' }
 </script>
@@ -23,9 +18,6 @@ const LOCALE_NAMES: Record<string, string> = { fa: 'FA', en: 'EN', ar: 'AR', tr:
       </div>
       <UiButton :as="NuxtLink" to="/faq/new" variant="primary">{{ at('faq.new') }}</UiButton>
     </div>
-
-    <UiAlert v-if="actionError">{{ actionError }}</UiAlert>
-    <UiAlert v-if="notice" variant="success">{{ notice }}</UiAlert>
 
     <UiAlert v-if="error">
       <p>{{ error }}</p>

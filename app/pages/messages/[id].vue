@@ -2,7 +2,7 @@
 const route = useRoute()
 const { at, dateTime } = useAdminT()
 const { isAdmin } = useAdminPermissions()
-const { message, loading, error, notFound, busy, actionError, replyHref, load, toggleRead, remove } = useMessageDetail(String(route.params.id))
+const { message, loading, error, notFound, busy, replyHref, load, toggleRead, remove } = useMessageDetail(String(route.params.id))
 
 useHead({ title: () => message.value?.subject || at('messages.title') })
 onMounted(load)
@@ -29,8 +29,6 @@ const deleteOpen = ref(false)
     </UiAlert>
 
     <template v-else-if="message">
-      <UiAlert v-if="actionError">{{ actionError }}</UiAlert>
-
       <UiCard surface="panel" radius="1.25rem" class="p-5 sm:p-6">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <h1 class="min-w-0 wrap-break-word text-xl font-bold text-stone-50">{{ message.subject }}</h1>

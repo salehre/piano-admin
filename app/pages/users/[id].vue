@@ -4,7 +4,7 @@ import type { UserStatus } from '~/utils/adminAccess'
 const route = useRoute()
 const { at, num, dateTime } = useAdminT()
 const { isAdmin } = useAdminPermissions()
-const { user, loading, error, notFound, form, busy, notice, actionError, isSelf, load, save, grant, revoke, remove } = useUserDetail(String(route.params.id))
+const { user, loading, error, notFound, form, busy, isSelf, load, save, grant, revoke, remove } = useUserDetail(String(route.params.id))
 
 useHead({ title: () => user.value?.displayName || user.value?.phone || at('users.title') })
 onMounted(load)
@@ -68,9 +68,6 @@ const dash = (v: string | number | null | undefined) => (v === null || v === und
           </div>
         </div>
       </UiCard>
-
-      <UiAlert v-if="actionError">{{ actionError }}</UiAlert>
-      <UiAlert v-if="notice" variant="success">{{ notice }}</UiAlert>
 
       <div class="grid items-start gap-5 lg:grid-cols-2">
         <!-- پروفایل -->

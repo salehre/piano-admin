@@ -70,7 +70,8 @@
     "next": "Next",
     "pageOf": "Page {page} of {last}",
     "clearFilters": "Clear filters",
-    "delete": "Delete"
+    "delete": "Delete",
+    "close": "Close"
   },
   "admin": {
     "errors": {
@@ -228,7 +229,10 @@
       "markRead": "Mark as read",
       "markUnread": "Mark as unread",
       "confirmTitle": "Delete this message?",
-      "confirmMessage": "The message will be permanently deleted."
+      "confirmMessage": "The message will be permanently deleted.",
+      "markedRead": "Marked as read.",
+      "markedUnread": "Marked as unread.",
+      "deleted": "Message deleted."
     }
   },
   "club": {
