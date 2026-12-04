@@ -46,7 +46,7 @@ async function logout() {
         :class="
           isActive(item.path)
             ? 'border-key-active rounded-s-none rounded-e-4xl bg-stone-800/70 text-key-active'
-            : 'border-transparent rounded-xl text-stone-300 hover:bg-stone-800/50 hover:text-stone-50'
+            : 'border-transparent rounded-s-none rounded-e-4xl text-stone-300 hover:bg-stone-800/50 hover:text-stone-50'
         "
         :aria-current="isActive(item.path) ? 'page' : undefined"
         @click="open = false"

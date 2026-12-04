@@ -87,7 +87,7 @@ const isNew = computed(() => props.id === null)
               <UiDropdown v-model="form.status" :options="statusOptions" :label="at('blog.form.status')" />
             </div>
             <div v-if="form.status === 'published'">
-              <UiTextField v-model="form.publishedAt" :label="at('blog.form.publishedAt')" type="date" ltr />
+              <UiDatePicker v-model="form.publishedAt" :label="at('blog.form.publishedAt')" />
               <p class="mt-1 text-xs text-stone-400">{{ at('blog.form.publishedAtHint') }}</p>
             </div>
           </div>
