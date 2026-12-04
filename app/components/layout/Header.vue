@@ -13,12 +13,12 @@ const { who, statusLabel, initial } = useCurrentAdmin()
     as="header"
     surface="panel"
     radius="1rem"
-    class="sticky top-3 z-20 mx-3 flex min-h-20 items-center justify-between gap-4 px-4 shadow-lg shadow-black/10 sm:mx-4 sm:px-6 lg:mx-5 lg:px-8"
+    class="sticky top-0 z-20 flex min-h-20 items-center justify-between gap-4 px-4 shadow-lg shadow-black/10 max-lg:border-x-0 max-lg:border-t-0 max-lg:[--glass-radius:0px]! sm:px-6 lg:top-3 lg:mx-5 lg:px-8"
   >
     <div class="flex min-w-0 items-center gap-3">
       <button
         type="button"
-        class="grid size-10 shrink-0 place-items-center rounded-xl border border-stone-700/60 text-stone-200 transition-colors hover:bg-stone-800/60 lg:hidden"
+        class="grid size-10 shrink-0 place-items-center rounded-lg text-stone-200 transition-colors hover:bg-stone-800/60 lg:hidden"
         :aria-label="at('nav.menu')"
         :aria-expanded="menuOpen"
         @click="$emit('toggle-menu')"

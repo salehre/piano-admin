@@ -24,8 +24,8 @@ async function logout() {
     as="aside"
     surface="strong"
     radius="1.5rem"
-    class="fixed inset-3 inset-s-3 z-40 flex w-72 flex-col p-4 max-lg:bg-stone-950 shadow-2xl shadow-black/30 transition-transform duration-200"
-    :class="open ? 'translate-x-0' : 'max-lg:ltr:-translate-x-[calc(100%+1rem)] max-lg:rtl:translate-x-[calc(100%+1rem)]'"
+    class="fixed z-40 flex w-72 flex-col p-4 shadow-2xl shadow-black/30 transition-transform duration-200 max-lg:inset-y-0 max-lg:inset-s-0 max-lg:border-y-0 max-lg:border-s-0 max-lg:bg-stone-950 max-lg:[--glass-radius:0px]! lg:inset-3 lg:inset-s-3"
+    :class="open ? 'translate-x-0' : 'max-lg:ltr:-translate-x-full max-lg:rtl:translate-x-full max-lg:shadow-none'"
   >
     <div class="mb-6 flex h-20 items-center gap-3 rounded-2xl bg-stone-900/50 px-3">
       <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-stone-800/70" aria-hidden="true">
