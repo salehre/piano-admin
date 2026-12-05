@@ -125,7 +125,11 @@
   "errors": {
     "network": "Could not reach the server. Check your connection and try again.",
     "tooMany": "Too many requests. Please wait a moment.",
-    "generic": "Something went wrong. Please try again."
+    "generic": "Something went wrong. Please try again.",
+    "notFound": "We couldn't find what you asked for.",
+    "tooLarge": "The file or request is too large.",
+    "sessionExpired": "Your session has expired. Refresh the page and try again.",
+    "server": "The server ran into a problem. Please try again in a moment."
   },
   "users": {
     "title": "Users",
@@ -328,7 +332,8 @@
       "saved": "Post saved.",
       "imageRemoved": "Image removed.",
       "deleted": "Post deleted."
-    }
+    },
+    "notFound": "This post does not exist."
   },
   "faq": {
     "title": "FAQ",
@@ -368,5 +373,9 @@
       "saved": "Question saved.",
       "deleted": "Question deleted."
     }
+  },
+  "api": {
+    "invalid": "The submitted data is not valid.",
+    "notFound": "Not found."
   }
 }
