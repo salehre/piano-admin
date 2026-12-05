@@ -1,25 +1,44 @@
 <script setup lang="ts">
-// لوگوی پرتوی خورشیدی سایت (همون Header سایت)؛ رنگش از text-* والد میاد
-const rays = [
-  'M22.5 16.0L30.0 16.0', 'M21.6 19.2L25.5 21.5', 'M19.2 21.6L23.0 28.1',
-  'M16.0 22.5L16.0 27.0', 'M12.8 21.6L9.0 28.1', 'M10.4 19.2L6.5 21.5',
-  'M9.5 16.0L2.0 16.0', 'M10.4 12.8L6.5 10.5', 'M12.7 10.4L9.0 3.9',
-  'M16.0 9.5L16.0 5.0', 'M19.2 10.4L23.0 3.9', 'M21.6 12.7L25.5 10.5',
-]
+// لوگوی پنل ادمین: همون کلیدهای پیانوی سایت اصلی + نشان چرخ‌دنده‌ی نارنجی (فرقِ پنل ادمین با سایت).
+// همون آیکون PWA (public/favicon.svg) هست. اندازه و گوشه‌ی گرد از کلاس والد میاد.
+const uid = useId()
+const teeth = Array.from({ length: 8 }, (_, i) => i * 45)
 </script>
 
 <template>
-  <svg class="brand-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-    <path v-for="(d, i) in rays" :key="i" :d="d" class="ray" :style="{ animationDelay: `${i * 110}ms` }" />
+  <svg viewBox="0 0 512 512" class="brand-mark" aria-hidden="true">
+    <defs>
+      <linearGradient :id="`${uid}-cream`" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FAF0D9" />
+        <stop offset="1" stop-color="#EBD5A8" />
+      </linearGradient>
+      <linearGradient :id="`${uid}-ember`" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f08a45" />
+        <stop offset="1" stop-color="#d4601f" />
+      </linearGradient>
+    </defs>
+    <rect width="512" height="512" rx="96" fill="#170701" />
+    <g transform="translate(-8 -24)">
+      <g :fill="`url(#${uid}-cream)`">
+        <rect x="96" y="140" width="64" height="232" rx="12" />
+        <rect x="168" y="140" width="64" height="232" rx="12" />
+        <rect x="240" y="140" width="64" height="232" rx="12" />
+        <rect x="312" y="140" width="64" height="232" rx="12" />
+      </g>
+      <g fill="#170701">
+        <rect x="144" y="140" width="40" height="140" rx="8" />
+        <rect x="216" y="140" width="40" height="140" rx="8" />
+        <rect x="288" y="140" width="40" height="140" rx="8" />
+      </g>
+    </g>
+    <g transform="translate(376 372)">
+      <circle r="92" fill="#170701" />
+      <circle r="78" :fill="`url(#${uid}-ember)`" />
+      <g fill="#170701">
+        <rect v-for="a in teeth" :key="a" x="-9" y="-50" width="18" height="24" rx="4" :transform="`rotate(${a})`" />
+        <circle r="38" />
+      </g>
+      <circle r="15" fill="#f08a45" />
+    </g>
   </svg>
 </template>
-
-<style scoped>
-.ray { opacity: 0.45; animation: rayPulse 3.2s ease-in-out infinite; }
-@keyframes rayPulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
-.brand-mark { filter: drop-shadow(0 0 6px color-mix(in srgb, currentColor 35%, transparent)); }
-
-@media (prefers-reduced-motion: reduce) {
-  .ray { animation: none; }
-}
-</style>

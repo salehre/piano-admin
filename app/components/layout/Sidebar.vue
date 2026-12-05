@@ -28,9 +28,7 @@ async function logout() {
     :class="open ? 'translate-x-0' : 'max-lg:ltr:-translate-x-full max-lg:rtl:translate-x-full max-lg:shadow-none'"
   >
     <div class="mb-6 flex h-20 items-center gap-3 rounded-2xl bg-stone-900/50 px-3">
-      <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-stone-800/70" aria-hidden="true">
-        <BrandMark class="size-7 text-key-active" />
-      </span>
+      <BrandMark class="size-12 shrink-0 rounded-xl" />
       <div class="min-w-0">
         <p class="truncate font-serif font-semibold tracking-wide text-stone-50">{{ at('app.name') }}</p>
         <p class="text-xs text-stone-400">{{ statusLabel }}</p>
