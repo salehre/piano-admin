@@ -17,6 +17,13 @@ const statusOptions = computed(() => [
   { value: 'draft', label: at('blog.status.draft') },
 ])
 
+// کلیک روی هر جای ردیف، مقاله رو باز می‌کنه. لینک عنوان سر جاشه (کیبورد، کلیک وسط ماوس، باز کردن توی تب جدید)
+function openPost(event: MouseEvent, id: number) {
+  if ((event.target as HTMLElement).closest('a')) return
+  if (event.ctrlKey || event.metaKey) return void window.open(`/blog/${id}`, '_blank')
+  navigateTo(`/blog/${id}`)
+}
+
 const LOCALE_NAMES: Record<string, string> = { fa: 'FA', en: 'EN', ar: 'AR', tr: 'TR' }
 
 // ستون‌های جدول به ترتیب نمایش؛ برچسب‌ها از blog.columns.* میان. عرض ثابته (table-fixed) و فقط عنوان باقی‌مونده‌ی فضا رو می‌گیره، تا اسکرول افقی نداشته باشیم
@@ -73,7 +80,7 @@ const columns = computed(() => COLUMNS.map((c) => ({ ...c, label: at(`blog.colum
                 <td v-for="c in columns.length" :key="c" class="px-3 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
               </tr>
             </template>
-            <tr v-for="p in items" :key="p.id" class="border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30">
+            <tr v-for="p in items" :key="p.id" class="cursor-pointer border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30" @click="openPost($event, p.id)">
               <td class="px-3 py-3">
                 <NuxtLink :to="`/blog/${p.id}`" class="block truncate font-medium text-stone-100 hover:text-white" :title="p.title">
                   {{ p.title || at('blog.untitled') }}
