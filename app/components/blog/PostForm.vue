@@ -156,7 +156,7 @@ const isNew = computed(() => props.id === null)
               :label="at('blog.form.fieldContent')"
               :hint="at('blog.form.contentHelp')"
               :dir="activeMeta.dir"
-              :rows="16"
+              :rows="10"
             />
           </div>
         </UiCard>

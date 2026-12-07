@@ -19,9 +19,18 @@ const statusOptions = computed(() => [
 
 const LOCALE_NAMES: Record<string, string> = { fa: 'FA', en: 'EN', ar: 'AR', tr: 'TR' }
 
-// ستون‌های جدول به ترتیب نمایش؛ برچسب‌ها از blog.columns.* میان
-const COLUMN_KEYS = ['title', 'slug', 'tag', 'status', 'publishedAt', 'readMinutes', 'languages', 'updated'] as const
-const columns = computed(() => COLUMN_KEYS.map((key) => ({ key, label: at(`blog.columns.${key}`) })))
+// ستون‌های جدول به ترتیب نمایش؛ برچسب‌ها از blog.columns.* میان. عرض ثابته (table-fixed) و فقط عنوان باقی‌مونده‌ی فضا رو می‌گیره، تا اسکرول افقی نداشته باشیم
+const COLUMNS = [
+  { key: 'title', width: '' },
+  { key: 'slug', width: 'w-36' },
+  { key: 'tag', width: 'w-24' },
+  { key: 'status', width: 'w-32' },
+  { key: 'publishedAt', width: 'w-32' },
+  { key: 'readMinutes', width: 'w-24' },
+  { key: 'languages', width: 'w-28' },
+  { key: 'updated', width: 'w-36' },
+] as const
+const columns = computed(() => COLUMNS.map((c) => ({ ...c, label: at(`blog.columns.${c.key}`) })))
 </script>
 
 <template>
@@ -52,42 +61,42 @@ const columns = computed(() => COLUMN_KEYS.map((key) => ({ key, label: at(`blog.
 
     <UiCard v-else surface="panel" radius="1.25rem" class="overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="w-full min-w-240 text-sm" :class="loading && items.length > 0 ? 'opacity-60' : undefined" :aria-busy="loading">
+        <table class="w-full table-fixed text-sm" :class="loading && items.length > 0 ? 'opacity-60' : undefined" :aria-busy="loading">
           <thead class="border-b border-stone-700/40 text-xs text-stone-400">
             <tr>
-              <th v-for="col in columns" :key="col.key" scope="col" class="px-4 py-3 text-start font-medium whitespace-nowrap">{{ col.label }}</th>
+              <th v-for="col in columns" :key="col.key" scope="col" class="px-3 py-3 text-start font-medium" :class="col.width">{{ col.label }}</th>
             </tr>
           </thead>
           <tbody>
             <template v-if="loading && !items.length">
               <tr v-for="i in 6" :key="i" class="border-b border-stone-700/20">
-                <td v-for="c in columns.length" :key="c" class="px-4 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
+                <td v-for="c in columns.length" :key="c" class="px-3 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
               </tr>
             </template>
             <tr v-for="p in items" :key="p.id" class="border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30">
-              <td class="max-w-xs px-4 py-3">
-                <NuxtLink :to="`/blog/${p.id}`" class="block truncate font-medium text-stone-100 hover:text-white">
+              <td class="px-3 py-3">
+                <NuxtLink :to="`/blog/${p.id}`" class="block truncate font-medium text-stone-100 hover:text-white" :title="p.title">
                   {{ p.title || at('blog.untitled') }}
                 </NuxtLink>
               </td>
-              <td class="max-w-48 px-4 py-3">
-                <span class="block truncate text-xs text-stone-400" dir="ltr" :title="p.slug">{{ p.slug }}</span>
+              <td class="px-3 py-3">
+                <span class="block truncate text-start text-xs text-stone-400" :title="p.slug"><bdi dir="ltr">{{ p.slug }}</bdi></span>
               </td>
-              <td class="px-4 py-3 whitespace-nowrap text-stone-200">{{ at(`blog.tags.${p.tag}`) }}</td>
-              <td class="px-4 py-3 whitespace-nowrap">
+              <td class="px-3 py-3 text-stone-200">{{ at(`blog.tags.${p.tag}`) }}</td>
+              <td class="px-3 py-3">
                 <BlogStatusBadge :status="p.status" />
               </td>
-              <td class="px-4 py-3 text-xs whitespace-nowrap text-stone-300">
+              <td class="px-3 py-3 text-xs text-stone-300">
                 <template v-if="p.publishedAt">{{ date(p.publishedAt) }}</template>
                 <span v-else class="text-stone-500">—</span>
               </td>
-              <td class="px-4 py-3 text-xs whitespace-nowrap text-stone-300">{{ at('blog.minutes', { count: num(p.readMinutes) }) }}</td>
-              <td class="px-4 py-3">
+              <td class="px-3 py-3 text-xs text-stone-300">{{ at('blog.minutes', { count: num(p.readMinutes) }) }}</td>
+              <td class="px-3 py-3">
                 <div class="flex flex-wrap gap-1">
                   <UiBadge v-for="l in p.locales" :key="l">{{ LOCALE_NAMES[l] }}</UiBadge>
                 </div>
               </td>
-              <td class="px-4 py-3 text-xs whitespace-nowrap text-stone-300">{{ dateTime(p.updatedAt) }}</td>
+              <td class="px-3 py-3 text-xs text-stone-300">{{ dateTime(p.updatedAt) }}</td>
             </tr>
           </tbody>
         </table>
