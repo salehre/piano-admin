@@ -7,7 +7,7 @@ const { dir } = useAdminLocale()
 </script>
 
 <template>
-  <Toaster position="top-center" :dir="dir" theme="dark" close-button :duration="4000" />
+  <Toaster position="bottom-center" :dir="dir" theme="dark" close-button :duration="4000" />
 </template>
 
 <!-- عمداً بدون scoped: خود Toaster خارج از این کامپوننت رندر می‌شه.
@@ -17,7 +17,7 @@ const { dir } = useAdminLocale()
   --normal-bg: var(--color-stone-900, #24140e) !important;
   --normal-text: var(--color-stone-50, #faf5ee) !important;
   --normal-border: var(--color-stone-700, #7a5238) !important;
-  --border-radius: 1rem;
+  --border-radius: 0.75rem;
   font-family: inherit;
 }
 
