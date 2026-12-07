@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useBlogRepository } from '~/repositories/blog'
 
-const { at, num, dateTime } = useAdminT()
+const { at, num, dateTime, date } = useAdminT()
 const repo = useBlogRepository()
 const NuxtLink = resolveComponent('NuxtLink')
 const { filters, page, items, meta, loading, error, load, hasFilters, clearFilters } = usePagedList({ q: '', status: '' }, (query) => repo.list(query))
@@ -18,6 +18,10 @@ const statusOptions = computed(() => [
 ])
 
 const LOCALE_NAMES: Record<string, string> = { fa: 'FA', en: 'EN', ar: 'AR', tr: 'TR' }
+
+// ستون‌های جدول به ترتیب نمایش؛ برچسب‌ها از blog.columns.* میان
+const COLUMN_KEYS = ['title', 'slug', 'tag', 'status', 'publishedAt', 'readMinutes', 'languages', 'updated'] as const
+const columns = computed(() => COLUMN_KEYS.map((key) => ({ key, label: at(`blog.columns.${key}`) })))
 </script>
 
 <template>
@@ -48,40 +52,42 @@ const LOCALE_NAMES: Record<string, string> = { fa: 'FA', en: 'EN', ar: 'AR', tr:
 
     <UiCard v-else surface="panel" radius="1.25rem" class="overflow-hidden">
       <div class="overflow-x-auto">
-        <table class="w-full min-w-176 text-sm" :class="loading && items.length > 0 ? 'opacity-60' : undefined" :aria-busy="loading">
+        <table class="w-full min-w-240 text-sm" :class="loading && items.length > 0 ? 'opacity-60' : undefined" :aria-busy="loading">
           <thead class="border-b border-stone-700/40 text-xs text-stone-400">
             <tr>
-              <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('blog.columns.title') }}</th>
-              <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('blog.columns.tag') }}</th>
-              <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('blog.columns.status') }}</th>
-              <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('blog.columns.languages') }}</th>
-              <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('blog.columns.updated') }}</th>
+              <th v-for="col in columns" :key="col.key" scope="col" class="px-4 py-3 text-start font-medium whitespace-nowrap">{{ col.label }}</th>
             </tr>
           </thead>
           <tbody>
             <template v-if="loading && !items.length">
               <tr v-for="i in 6" :key="i" class="border-b border-stone-700/20">
-                <td v-for="c in 5" :key="c" class="px-4 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
+                <td v-for="c in columns.length" :key="c" class="px-4 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
               </tr>
             </template>
             <tr v-for="p in items" :key="p.id" class="border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30">
-              <td class="max-w-sm px-4 py-3">
-                <NuxtLink :to="`/blog/${p.id}`" class="block">
-                  <span class="block truncate font-medium text-stone-100">{{ p.title || at('blog.untitled') }}</span>
-                  <span class="block truncate text-xs text-stone-400" dir="ltr">{{ p.slug }}</span>
+              <td class="max-w-xs px-4 py-3">
+                <NuxtLink :to="`/blog/${p.id}`" class="block truncate font-medium text-stone-100 hover:text-white">
+                  {{ p.title || at('blog.untitled') }}
                 </NuxtLink>
               </td>
-              <td class="px-4 py-3 text-stone-200">{{ at(`blog.tags.${p.tag}`) }}</td>
-              <td class="px-4 py-3">
-                <BlogStatusBadge :status="p.status" />
-                <p v-if="p.publishedAt" class="mt-1 text-xs text-stone-400" dir="ltr">{{ p.publishedAt }}</p>
+              <td class="max-w-48 px-4 py-3">
+                <span class="block truncate text-xs text-stone-400" dir="ltr" :title="p.slug">{{ p.slug }}</span>
               </td>
+              <td class="px-4 py-3 whitespace-nowrap text-stone-200">{{ at(`blog.tags.${p.tag}`) }}</td>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <BlogStatusBadge :status="p.status" />
+              </td>
+              <td class="px-4 py-3 text-xs whitespace-nowrap text-stone-300">
+                <template v-if="p.publishedAt">{{ date(p.publishedAt) }}</template>
+                <span v-else class="text-stone-500">—</span>
+              </td>
+              <td class="px-4 py-3 text-xs whitespace-nowrap text-stone-300">{{ at('blog.minutes', { count: num(p.readMinutes) }) }}</td>
               <td class="px-4 py-3">
                 <div class="flex flex-wrap gap-1">
                   <UiBadge v-for="l in p.locales" :key="l">{{ LOCALE_NAMES[l] }}</UiBadge>
                 </div>
               </td>
-              <td class="px-4 py-3 text-xs text-stone-300">{{ dateTime(p.updatedAt) }}</td>
+              <td class="px-4 py-3 text-xs whitespace-nowrap text-stone-300">{{ dateTime(p.updatedAt) }}</td>
             </tr>
           </tbody>
         </table>

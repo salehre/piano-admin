@@ -50,5 +50,13 @@ export function useAdminT() {
     return formatDate(date, 'short')
   }
 
-  return { lang, at, num, errorText, dateTime }
+  /** فقط تاریخ (بدون ساعت) از رشته‌ی YYYY-MM-DD؛ برای fa تقویم شمسی */
+  function date(value: string): string {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(value)
+    const parsed = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(value)
+    if (Number.isNaN(parsed.getTime())) return ''
+    return formatDate(parsed, 'long')
+  }
+
+  return { lang, at, num, errorText, dateTime, date }
 }

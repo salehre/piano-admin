@@ -295,11 +295,15 @@
     },
     "columns": {
       "title": "Title",
+      "slug": "Slug",
       "tag": "Category",
       "status": "Status",
+      "publishedAt": "Published",
+      "readMinutes": "Reading time",
       "languages": "Languages",
       "updated": "Updated"
     },
+    "minutes": "{count} min",
     "empty": "No posts yet.",
     "form": {
       "newTitle": "New post",

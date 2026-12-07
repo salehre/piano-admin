@@ -295,11 +295,15 @@
     },
     "columns": {
       "title": "عنوان",
+      "slug": "اسلاگ",
       "tag": "دسته",
       "status": "وضعیت",
+      "publishedAt": "زمان انتشار",
+      "readMinutes": "زمان مطالعه",
       "languages": "زبان‌ها",
       "updated": "آخرین ویرایش"
     },
+    "minutes": "{count} دقیقه",
     "empty": "هنوز مقاله‌ای نیست.",
     "form": {
       "newTitle": "مقاله‌ی جدید",

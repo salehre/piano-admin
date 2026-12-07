@@ -295,11 +295,15 @@
     },
     "columns": {
       "title": "العنوان",
+      "slug": "الرابط (slug)",
       "tag": "التصنيف",
       "status": "الحالة",
+      "publishedAt": "تاريخ النشر",
+      "readMinutes": "مدة القراءة",
       "languages": "اللغات",
       "updated": "آخر تعديل"
     },
+    "minutes": "{count} دقيقة",
     "empty": "لا توجد مقالات بعد.",
     "form": {
       "newTitle": "مقالة جديدة",

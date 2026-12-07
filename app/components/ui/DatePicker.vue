@@ -67,7 +67,7 @@ function jalaliToGregorian(p: Parts): Date {
 
 function isoToDate(iso: string) {
   const [y, m, d] = iso.split('-').map(Number)
-  return new Date(Date.UTC(y, m - 1, d))
+  return new Date(Date.UTC(y!, m! - 1, d!))
 }
 
 function todayIso() {
@@ -186,7 +186,8 @@ function onScroll(key: Key) {
     if (!el) return
     const items = itemsByKey.value[key].items
     const idx = Math.min(items.length - 1, Math.max(0, Math.round(el.scrollTop / ITEM_H)))
-    setValue(key, items[idx].value)
+    const item = items[idx]
+    if (item) setValue(key, item.value)
   }, 90)
 }
 
@@ -196,7 +197,8 @@ function onKey(event: KeyboardEvent, key: Key) {
   const items = itemsByKey.value[key].items
   const current = items.findIndex((i) => i.value === draft[key])
   const next = Math.min(items.length - 1, Math.max(0, current + (event.key === 'ArrowDown' ? 1 : -1)))
-  setValue(key, items[next].value, true)
+  const item = items[next]
+  if (item) setValue(key, item.value, true)
 }
 
 // ---------------------------------------------------------------------------
