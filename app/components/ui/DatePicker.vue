@@ -1,14 +1,12 @@
 <script setup lang="ts">
-import DatePicker from 'vue3-persian-datetime-picker'
-
-// انتخابگر تاریخ پنل (پکیج vue3-persian-datetime-picker) با لیبل، راهنما و پیام خطا؛ هم‌ظاهر UiTextField.
+// انتخابگر تاریخ پنل به‌صورت چرخشی (wheel) با سه ستون سال / ماه / روز؛ هم‌ظاهر UiTextField.
 // - مقدار (v-model) همیشه تاریخ میلادی به شکل YYYY-MM-DD است، چون بک‌اند همین رو می‌خواد.
-// - وقتی زبان پنل فارسیه، تقویم شمسی و ارقام فارسی نشون داده می‌شه؛ برای انگلیسی و عربی تقویم میلادی.
-// - پکیج رو به‌صورت inline توی پنجره‌ی خودمون استفاده می‌کنیم که با Teleport روی body میاد. نتیجه:
-//   روی همه‌چیز میاد، با برگشتن به صفحه‌ی قبل (یا هر تغییر مسیر) خودکار بسته می‌شه و اسکرول صفحه آزاد می‌شه.
-// - رنگ‌ها از متغیرهای تم پنل گرفته می‌شن (استایلش پایین همین فایله)، پس با عوض‌شدن تم خودکار عوض می‌شن.
+// - وقتی زبان پنل فارسیه، ستون‌ها شمسی و با ارقام فارسی‌اند؛ برای بقیه‌ی زبان‌ها میلادی.
+// - بدون پکیج خارجی: تبدیل شمسی ↔ میلادی با Intl خود مرورگر انجام می‌شه.
+// - تغییر ستون‌ها فقط پیش‌نویس (draft) رو عوض می‌کنه؛ با «تأیید» روی v-model نوشته می‌شه.
+// - رنگ‌ها از متغیرهای تم پنل گرفته می‌شن (استایلش پایین همین فایله).
 // هر جای پنل که تاریخ لازم شد، از همین کامپوننت استفاده کن، نه از <input type="date">.
-defineProps<{
+const props = defineProps<{
   label: string
   placeholder?: string
   hint?: string
@@ -20,80 +18,232 @@ defineProps<{
 
 const model = defineModel<string>({ required: true })
 const id = useId()
-const { at, lang } = useAdminT()
+const { lang } = useAdminT()
 
 const isFa = computed(() => lang.value === 'fa')
-const pickerLocale = computed(() => (isFa.value ? 'fa' : 'en'))
+const isRtl = computed(() => lang.value !== 'en')
 
+// متن دکمه‌ها و عنوان ستون‌ها (اگه خواستی بذارشون توی فایل ترجمه‌ی پنل)
+const texts = {
+  fa: { year: 'سال', month: 'ماه', day: 'روز', today: 'امروز', cancel: 'انصراف', confirm: 'تأیید' },
+  en: { year: 'Year', month: 'Month', day: 'Day', today: 'Today', cancel: 'Cancel', confirm: 'Confirm' },
+  ar: { year: 'السنة', month: 'الشهر', day: 'اليوم', today: 'اليوم', cancel: 'إلغاء', confirm: 'تأكيد' },
+} as const
+const t = computed(() => texts[lang.value as keyof typeof texts] ?? texts.en)
+
+// ---------------------------------------------------------------------------
+// تبدیل تاریخ
+// ---------------------------------------------------------------------------
+type Key = 'y' | 'm' | 'd'
+type Parts = Record<Key, number>
+
+const DAY_MS = 86_400_000
+const partsKey = (p: Parts) => p.y * 10_000 + p.m * 100 + p.d
+
+const jalaliFormatter = new Intl.DateTimeFormat('en-u-ca-persian-nu-latn', {
+  timeZone: 'UTC',
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+})
+
+function gregorianToJalali(date: Date): Parts {
+  const p: Record<string, string> = {}
+  for (const part of jalaliFormatter.formatToParts(date)) p[part.type] = part.value
+  return { y: Number(p.year), m: Number(p.month), d: Number(p.day) }
+}
+
+// معکوسش: حدس اولیه (حدود ۲۱ مارس) بعد چند قدم یک‌روزه تا با Intl جور بشه
+function jalaliToGregorian(p: Parts): Date {
+  const target = partsKey(p)
+  let date = new Date(Date.UTC(p.y + 621, 2, 21 + Math.round((p.m - 1) * 30.4) + p.d - 1))
+  for (let i = 0; i < 10; i++) {
+    const diff = partsKey(gregorianToJalali(date)) - target
+    if (diff === 0) break
+    date = new Date(date.getTime() + (diff < 0 ? DAY_MS : -DAY_MS))
+  }
+  return date
+}
+
+function isoToDate(iso: string) {
+  const [y, m, d] = iso.split('-').map(Number)
+  return new Date(Date.UTC(y, m - 1, d))
+}
+
+function todayIso() {
+  const n = new Date()
+  return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())).toISOString().slice(0, 10)
+}
+
+function toParts(iso: string): Parts {
+  const date = isoToDate(iso)
+  if (isFa.value) return gregorianToJalali(date)
+  return { y: date.getUTCFullYear(), m: date.getUTCMonth() + 1, d: date.getUTCDate() }
+}
+
+function toIso(p: Parts): string {
+  const date = isFa.value ? jalaliToGregorian(p) : new Date(Date.UTC(p.y, p.m - 1, p.d))
+  return date.toISOString().slice(0, 10)
+}
+
+function daysIn(y: number, m: number): number {
+  if (isFa.value) {
+    if (m <= 6) return 31
+    if (m <= 11) return 30
+    // اسفند: ۳۰ روزه فقط در سال کبیسه
+    return partsKey(gregorianToJalali(jalaliToGregorian({ y, m: 12, d: 30 }))) === partsKey({ y, m: 12, d: 30 }) ? 30 : 29
+  }
+  return new Date(Date.UTC(y, m, 0)).getUTCDate()
+}
+
+// ---------------------------------------------------------------------------
 // متنی که توی فیلد نشون داده می‌شه: فارسی → تاریخ شمسی، بقیه → همون YYYY-MM-DD
+// ---------------------------------------------------------------------------
 const display = computed(() => {
   if (!model.value) return ''
   if (!isFa.value) return model.value
-  const date = new Date(`${model.value}T00:00:00`)
+  const date = isoToDate(model.value)
   if (Number.isNaN(date.getTime())) return model.value
-  return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(date)
+  return new Intl.DateTimeFormat('fa-IR-u-ca-persian', { timeZone: 'UTC', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date)
 })
 
-// پکیج یه رنگ اصلی می‌خواد؛ از پالت تم فعلی می‌خونیمش و با عوض‌شدن تم (data-theme) به‌روز می‌شه
-const color = ref('#7a5238')
-let themeObserver: MutationObserver | undefined
+// ---------------------------------------------------------------------------
+// ستون‌های چرخشی
+// ---------------------------------------------------------------------------
+const ITEM_H = 40 // باید با --wheel-item توی CSS یکی باشه
 
-function readThemeColor() {
-  const value = getComputedStyle(document.documentElement).getPropertyValue('--color-stone-700').trim()
-  if (value) color.value = value
+const faDigits = new Intl.NumberFormat('fa-IR', { useGrouping: false })
+const num = (n: number) => (isFa.value ? faDigits.format(n) : String(n))
+
+const faMonths = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند']
+
+function monthName(m: number) {
+  if (isFa.value) return faMonths[m - 1]
+  return new Intl.DateTimeFormat(lang.value, { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2000, m - 1, 1)))
 }
 
-// ---- باز و بسته‌شدن پنجره
-const open = ref(false)
-const field = ref<HTMLInputElement | null>(null)
-const panel = ref<HTMLElement | null>(null)
-let previousOverflow = ''
+const draft = reactive<Parts>({ y: 0, m: 1, d: 1 })
 
-function onKeydown(e: KeyboardEvent) {
-  if (e.key === 'Escape') {
-    e.stopPropagation()
-    closePicker()
+const years = computed(() => {
+  const current = toParts(todayIso()).y
+  const maxY = props.max ? toParts(props.max).y : current + 10
+  const minY = props.min ? toParts(props.min).y : current - 100
+  return Array.from({ length: Math.max(maxY - minY + 1, 1) }, (_, i) => maxY - i)
+})
+
+const canSelectToday = computed(() => {
+  const today = todayIso()
+  return (!props.min || today >= props.min) && (!props.max || today <= props.max)
+})
+
+const itemsByKey = computed(() => ({
+  y: { key: 'y' as Key, title: t.value.year, items: years.value.map((v) => ({ value: v, label: num(v) })) },
+  m: { key: 'm' as Key, title: t.value.month, items: Array.from({ length: 12 }, (_, i) => ({ value: i + 1, label: monthName(i + 1) })) },
+  d: { key: 'd' as Key, title: t.value.day, items: Array.from({ length: daysIn(draft.y, draft.m) }, (_, i) => ({ value: i + 1, label: num(i + 1) })) },
+}))
+
+// فارسی/عربی (راست‌به‌چپ): روز | ماه | سال از راست؛ انگلیسی: سال | ماه | روز از چپ
+const columns = computed(() => {
+  const { y, m, d } = itemsByKey.value
+  return isRtl.value ? [d, m, y] : [y, m, d]
+})
+
+const lists: Partial<Record<Key, HTMLElement | null>> = {}
+const timers: Partial<Record<Key, ReturnType<typeof setTimeout>>> = {}
+
+function setList(key: Key, el: unknown) {
+  lists[key] = el as HTMLElement | null
+}
+
+function syncAll(smooth: boolean) {
+  for (const key of ['y', 'm', 'd'] as Key[]) {
+    const idx = itemsByKey.value[key].items.findIndex((i) => i.value === draft[key])
+    lists[key]?.scrollTo({ top: Math.max(idx, 0) * ITEM_H, behavior: smooth ? 'smooth' : 'auto' })
   }
 }
 
-function lockPage() {
-  previousOverflow = document.body.style.overflow
-  document.body.style.overflow = 'hidden'
-  document.addEventListener('keydown', onKeydown, true)
+// تاریخ پیش‌نویس رو توی بازه‌ی min/max نگه می‌داره
+function clampDraft() {
+  const iso = toIso(draft)
+  const bounded = props.min && iso < props.min ? props.min : props.max && iso > props.max ? props.max : null
+  if (bounded) Object.assign(draft, toParts(bounded))
 }
 
-function unlockPage() {
-  document.body.style.overflow = previousOverflow
-  document.removeEventListener('keydown', onKeydown, true)
+function setValue(key: Key, value: number, smooth = false) {
+  if (draft[key] !== value) {
+    draft[key] = value
+    draft.d = Math.min(draft.d, daysIn(draft.y, draft.m)) // مثلاً ۳۱ → ۳۰ وقتی ماه عوض شد
+    clampDraft()
+  }
+  void nextTick(() => syncAll(smooth))
 }
 
-function openPicker() {
+// وقتی اسکرول تموم شد، نزدیک‌ترین آیتم به مرکز انتخاب می‌شه
+function onScroll(key: Key) {
+  clearTimeout(timers[key])
+  timers[key] = setTimeout(() => {
+    const el = lists[key]
+    if (!el) return
+    const items = itemsByKey.value[key].items
+    const idx = Math.min(items.length - 1, Math.max(0, Math.round(el.scrollTop / ITEM_H)))
+    setValue(key, items[idx].value)
+  }, 90)
+}
+
+function onKey(event: KeyboardEvent, key: Key) {
+  if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return
+  event.preventDefault()
+  const items = itemsByKey.value[key].items
+  const current = items.findIndex((i) => i.value === draft[key])
+  const next = Math.min(items.length - 1, Math.max(0, current + (event.key === 'ArrowDown' ? 1 : -1)))
+  setValue(key, items[next].value, true)
+}
+
+// ---------------------------------------------------------------------------
+// باز و بسته‌شدن پنجره
+// ---------------------------------------------------------------------------
+const open = ref(false)
+const field = ref<HTMLInputElement | null>(null)
+const panel = ref<HTMLDialogElement | null>(null)
+
+async function openPicker() {
   if (open.value) return
+  Object.assign(draft, toParts(model.value || todayIso()))
+  clampDraft()
   open.value = true
-  lockPage()
-  void nextTick(() => panel.value?.focus())
+  await nextTick()
+  panel.value?.showModal()
+  panel.value?.focus()
+  await nextTick()
+  syncAll(false)
 }
 
 function closePicker() {
   if (!open.value) return
+  for (const key of ['y', 'm', 'd'] as Key[]) clearTimeout(timers[key])
+  if (panel.value?.open) panel.value.close()
   open.value = false
-  unlockPage()
   void nextTick(() => field.value?.focus())
 }
 
-// انتخاب یک روز مقدار رو عوض می‌کنه؛ همون لحظه پنجره بسته می‌شه
-watch(model, () => closePicker())
+function confirm() {
+  model.value = toIso(draft)
+  closePicker()
+}
 
-onMounted(() => {
-  readThemeColor()
-  themeObserver = new MutationObserver(readThemeColor)
-  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-})
+function selectToday() {
+  if (!canSelectToday.value) return
+  Object.assign(draft, toParts(todayIso()))
+  void nextTick(() => syncAll(false))
+}
 
-// برگشتن به صفحه‌ی قبل وسط انتخاب: خود Teleport پنجره رو برمی‌داره، ما هم اسکرول و شنونده رو آزاد می‌کنیم
+function onDialogCancel(event: Event) {
+  event.preventDefault()
+  closePicker()
+}
+
 onBeforeUnmount(() => {
-  themeObserver?.disconnect()
-  if (open.value) unlockPage()
+  for (const key of ['y', 'm', 'd'] as Key[]) clearTimeout(timers[key])
 })
 </script>
 
@@ -131,171 +281,221 @@ onBeforeUnmount(() => {
     <p v-if="error" class="mt-1 text-sm text-red-400" role="alert">{{ error }}</p>
 
     <Teleport to="body">
-      <div v-if="open" class="ui-date-backdrop" @click.self="closePicker">
-        <div ref="panel" class="ui-date-dialog" role="dialog" aria-modal="true" :aria-label="label" tabindex="-1">
-          <DatePicker
-            v-model="model"
-            inline
-            type="date"
-            format="YYYY-MM-DD"
-            :locale="pickerLocale"
-            :color="color"
-            :convert-numbers="isFa"
-            :min="min"
-            :max="max"
-            auto-submit
-          />
-          <button type="button" class="ui-date-close" @click="closePicker">{{ at('common.close') }}</button>
-        </div>
-      </div>
+      <dialog
+        v-if="open"
+        ref="panel"
+        class="ui-date-dialog"
+        :dir="isRtl ? 'rtl' : 'ltr'"
+        :aria-label="label"
+        tabindex="-1"
+        @cancel="onDialogCancel"
+        @click.self="closePicker"
+      >
+        <UiCard surface="panel" radius="1.25rem" class="ui-date-card p-4 shadow-2xl shadow-black/40">
+          <div class="ui-wheels">
+            <div v-for="col in columns" :key="col.key" class="ui-wheel-col">
+              <div class="ui-wheel-title">{{ col.title }}</div>
+              <div class="ui-wheel">
+                <div class="ui-wheel-pill" aria-hidden="true" />
+                <ul
+                  :ref="(el) => setList(col.key, el)"
+                  class="ui-wheel-list"
+                  role="listbox"
+                  tabindex="0"
+                  :aria-label="col.title"
+                  @scroll.passive="onScroll(col.key)"
+                  @keydown="onKey($event, col.key)"
+                >
+                  <li
+                    v-for="item in col.items"
+                    :key="item.value"
+                    role="option"
+                    class="ui-wheel-item"
+                    :class="{ 'is-selected': item.value === draft[col.key] }"
+                    :aria-selected="item.value === draft[col.key]"
+                    @click="setValue(col.key, item.value, true)"
+                  >
+                    {{ item.label }}
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="ui-date-actions">
+            <UiButton variant="outline" @click="closePicker">{{ t.cancel }}</UiButton>
+            <UiButton variant="outline" :disabled="!canSelectToday" @click="selectToday">{{ t.today }}</UiButton>
+            <UiButton variant="primary" @click="confirm">{{ t.confirm }}</UiButton>
+          </div>
+        </UiCard>
+      </dialog>
     </Teleport>
   </div>
 </template>
 
-<!-- عمداً بدون scoped: پنجره‌ی تقویم با Teleport بیرون از این کامپوننت (روی body) رندر می‌شه -->
+<!-- عمداً بدون scoped: دیالوگ با Teleport بیرون از این کامپوننت (روی body) رندر می‌شه -->
 <style>
 /* رنگ‌ها از متغیرهای تم پنل (پالت stone و key-active) */
-.ui-date-dialog,
-.vpd-main,
-.vpd-wrapper {
-  --dp-bg: var(--color-stone-900, #24140e);
-  --dp-header: var(--color-stone-800, #4a2c1d);
+.ui-date-dialog {
   --dp-border: var(--color-stone-700, #7a5238);
   --dp-text: var(--color-stone-100, #f4ebdd);
   --dp-muted: var(--color-stone-400, #c4a98a);
-  --dp-faint: var(--color-stone-500, #8a6c52);
   --dp-accent: var(--color-key-active, #f5e6c8);
-  --dp-on-accent: var(--color-stone-950, #170c07);
+  --wheel-item: 40px; /* باید با ITEM_H توی اسکریپت یکی باشه */
+  --wheel-rows: 5;
 }
 
-/* ---- پنجره‌ی انتخاب تاریخ (روی کل صفحه) ---- */
-.ui-date-backdrop {
+/* ---- دیالوگ ---- */
+.ui-date-dialog {
   position: fixed;
   inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  background: rgb(0 0 0 / 0.6);
+  margin: auto;
+  width: min(24rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+}
+
+.ui-date-dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
   backdrop-filter: blur(4px);
 }
 
-.ui-date-dialog {
-  width: min(22rem, 100%);
+.ui-date-card {
+  box-sizing: border-box;
+  width: 100%;
   max-height: calc(100dvh - 2rem);
   overflow: auto;
-  border-radius: 0.75rem;
-  background: var(--dp-bg);
   color: var(--dp-text);
-  font-family: inherit;
-  outline: none;
-  /* کادر با box-shadow ساخته می‌شه، نه border: خونه‌های روز عرض ثابت دارن و border جا کم می‌کرد */
-  box-shadow:
-    0 0 0 1px var(--dp-border),
-    0 24px 48px -16px rgb(0 0 0 / 0.7);
 }
 
-.ui-date-dialog .vpd-main,
-.ui-date-dialog .vpd-content {
-  width: 100%;
-  max-width: none;
+/* ---- ستون‌ها ---- */
+.ui-wheels {
+  display: grid;
+  grid-template-columns: minmax(3.5rem, 0.85fr) minmax(5.75rem, 1.3fr) minmax(3.5rem, 0.85fr);
+  align-items: start;
+  gap: 0.5rem;
 }
 
-.ui-date-close {
-  display: block;
-  width: 100%;
-  padding: 0.75rem 1rem;
-  border-top: 1px solid var(--dp-border);
-  background: transparent;
-  color: var(--dp-accent);
-  font: inherit;
+.ui-wheel-col {
+  min-width: 0;
+}
+
+.ui-wheel-title {
+  margin-bottom: 0.5rem;
+  text-align: center;
   font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--dp-text);
+}
+
+.ui-wheel {
+  position: relative;
+  min-width: 0;
+  height: calc(var(--wheel-item) * var(--wheel-rows));
+}
+
+/* نوار هایلایت وسط */
+.ui-wheel-pill {
+  position: absolute;
+  inset-inline-start: 0.125rem;
+  inset-inline-end: 0.75rem;
+  top: calc(var(--wheel-item) * 2);
+  height: var(--wheel-item);
+  border-radius: 0.625rem;
+  background: color-mix(in srgb, var(--dp-accent) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dp-accent) 30%, transparent);
+  pointer-events: none;
+}
+
+.ui-wheel-list {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: calc(var(--wheel-item) * 2) 0;
+  list-style: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--dp-accent) color-mix(in srgb, var(--dp-accent) 12%, transparent);
+  outline: none;
+  /* آیتم‌های بالا و پایین کم‌رنگ می‌شن */
+  mask-image: linear-gradient(to bottom, transparent, #000 28%, #000 72%, transparent);
+}
+
+.ui-wheel-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ui-wheel-list::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--dp-accent) 12%, transparent);
+  border-radius: 999px;
+}
+
+.ui-wheel-list::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--dp-accent);
+  background-clip: content-box;
+}
+
+.ui-wheel-list:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--dp-accent) 50%, transparent);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+.ui-wheel-item {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  height: var(--wheel-item);
+  scroll-snap-align: center;
+  font-size: 0.9375rem;
+  color: var(--dp-muted);
   cursor: pointer;
-  transition: background-color 0.15s;
+  user-select: none;
+  transition: color 0.15s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.ui-date-close:hover {
-  background: color-mix(in srgb, var(--dp-accent) 10%, transparent);
-}
-
-/* ---- تم تقویم ---- */
-.vpd-content {
-  background: var(--dp-bg) !important;
-  color: var(--dp-text);
-  font-family: inherit;
-}
-
-.vpd-header {
-  background: var(--dp-header) !important;
-  color: var(--dp-text) !important;
-}
-
-.vpd-body {
-  background: var(--dp-bg) !important;
-  color: var(--dp-text);
-}
-
-.vpd-controls,
-.vpd-controls * {
-  color: var(--dp-text);
-}
-
-.vpd-controls .vpd-next:hover,
-.vpd-controls .vpd-prev:hover {
+.ui-wheel-item.is-selected {
   color: var(--dp-accent);
+  font-weight: 700;
 }
 
-.vpd-weekday {
-  color: var(--dp-muted) !important;
+/* ---- دکمه‌ها ---- */
+.ui-date-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--dp-border) 50%, transparent);
 }
 
-.vpd-day,
-.vpd-day .vpd-day-text {
-  color: var(--dp-text);
-}
-
-.vpd-day .vpd-day-effect {
-  background: var(--dp-accent) !important;
-}
-
-.vpd-day.vpd-selected .vpd-day-text,
-.vpd-day.vpd-selected {
-  color: var(--dp-on-accent) !important;
-}
-
-.vpd-day.vpd-disabled,
-.vpd-day.vpd-disabled .vpd-day-text {
-  color: var(--dp-faint) !important;
-  opacity: 0.5;
-}
-
-.vpd-addon-list,
-.vpd-month,
-.vpd-year {
-  background: var(--dp-bg) !important;
-  color: var(--dp-text);
-}
-
-.vpd-addon-list-item.vpd-selected,
-.vpd-month.vpd-selected,
-.vpd-year.vpd-selected {
-  background: var(--dp-accent) !important;
-  color: var(--dp-on-accent) !important;
-}
-
-.vpd-actions {
-  background: var(--dp-bg) !important;
-}
-
-.vpd-actions button {
-  color: var(--dp-accent) !important;
+.ui-date-dialog[dir='rtl'] .ui-date-actions {
+  flex-direction: row-reverse;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vpd-main *,
-  .vpd-wrapper * {
-    transition: none !important;
-    animation: none !important;
+  .ui-wheel-item {
+    transition: none;
   }
 }
 </style>

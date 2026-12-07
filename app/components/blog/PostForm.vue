@@ -30,11 +30,15 @@ const isLegacyImage = computed(() => !preview.value && !!post.value?.image?.incl
 const canRemoveImage = computed(() => !preview.value && !!post.value?.image && !isLegacyImage.value)
 
 const fileKey = ref(0)
+const fileInput = ref<HTMLInputElement | null>(null)
 watch(file, (v) => {
   if (!v) fileKey.value++ // خالی‌کردن خود input بعد از آپلود
 })
 function onFile(e: Event) {
   chooseFile((e.target as HTMLInputElement).files?.[0] ?? null)
+}
+function openFilePicker() {
+  fileInput.value?.click()
 }
 
 const deleteOpen = ref(false)
@@ -69,23 +73,29 @@ const isNew = computed(() => props.id === null)
         <!-- مشخصات مقاله -->
         <UiCard surface="panel" radius="1.25rem" class="p-5 sm:p-6">
           <h2 class="text-lg font-semibold text-stone-50">{{ at('blog.form.sectionDetails') }}</h2>
-          <div class="mt-4 grid gap-4 sm:grid-cols-2">
-            <div class="sm:col-span-2">
+          <div class="mt-4 space-y-4">
+            <div>
               <UiTextField v-model="form.slug" :label="at('blog.form.slug')" ltr autocomplete="off" placeholder="my-first-post" />
               <p class="mt-1 text-xs text-stone-400">{{ at('blog.form.slugHint') }}</p>
             </div>
-            <div>
-              <p class="mb-1.5 text-sm font-medium">{{ at('blog.form.tag') }}</p>
-              <UiDropdown v-model="form.tag" :options="tagOptions" :label="at('blog.form.tag')" />
+            <div class="grid grid-cols-2 items-start gap-4">
+              <div class="min-w-0">
+                <UiTextField v-model="form.readMinutes" :label="at('blog.form.readMinutes')" inputmode="numeric" ltr autocomplete="off" />
+              </div>
+              <div v-if="form.status === 'published'" class="min-w-0">
+                <UiDatePicker v-model="form.publishedAt" :label="at('blog.form.publishedAt')" />
+                <p class="mt-1 text-xs text-stone-400">{{ at('blog.form.publishedAtHint') }}</p>
+              </div>
             </div>
-            <UiTextField v-model="form.readMinutes" :label="at('blog.form.readMinutes')" inputmode="numeric" ltr autocomplete="off" />
-            <div>
-              <p class="mb-1.5 text-sm font-medium">{{ at('blog.form.status') }}</p>
-              <UiDropdown v-model="form.status" :options="statusOptions" :label="at('blog.form.status')" />
-            </div>
-            <div v-if="form.status === 'published'">
-              <UiDatePicker v-model="form.publishedAt" :label="at('blog.form.publishedAt')" />
-              <p class="mt-1 text-xs text-stone-400">{{ at('blog.form.publishedAtHint') }}</p>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="min-w-0">
+                <p class="mb-1.5 text-sm font-medium">{{ at('blog.form.tag') }}</p>
+                <UiDropdown v-model="form.tag" :options="tagOptions" :label="at('blog.form.tag')" />
+              </div>
+              <div class="min-w-0">
+                <p class="mb-1.5 text-sm font-medium">{{ at('blog.form.status') }}</p>
+                <UiDropdown v-model="form.status" :options="statusOptions" :label="at('blog.form.status')" />
+              </div>
             </div>
           </div>
         </UiCard>
@@ -101,13 +111,17 @@ const isNew = computed(() => props.id === null)
             <div class="min-w-0 flex-1 space-y-3">
               <input
                 :key="fileKey"
+                ref="fileInput"
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
-                class="block w-full text-sm text-stone-300 file:me-3 file:cursor-pointer file:rounded-xl file:border file:border-stone-700/60 file:bg-transparent file:px-4 file:py-2 file:text-sm file:text-stone-200 hover:file:bg-stone-800/60"
+                class="hidden"
                 @change="onFile"
               >
               <p class="text-xs text-stone-400">{{ at('blog.form.imageHint') }}</p>
-              <UiButton v-if="canRemoveImage" variant="danger" size="sm" :disabled="busy" @click="removeImage">{{ at('blog.form.imageRemove') }}</UiButton>
+              <div class="flex flex-wrap items-center gap-3">
+                <UiButton size="sm" @click="openFilePicker">{{ at('blog.form.imageChoose') }}</UiButton>
+                <UiButton v-if="canRemoveImage" variant="danger" size="sm" :disabled="busy" @click="removeImage">{{ at('blog.form.imageRemove') }}</UiButton>
+              </div>
             </div>
           </div>
         </UiCard>

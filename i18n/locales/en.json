@@ -317,6 +317,7 @@
       "imageNone": "No image",
       "imageLegacy": "Uses the image built into the site",
       "imageHint": "JPG, PNG or WebP, up to 2 MB. If you leave it empty, a default image is shown.",
+      "imageChoose": "Choose file",
       "imageRemove": "Remove image",
       "contentTitle": "Content by language",
       "contentHint": "Fill in at least one language. A language left empty will not appear on the site.",
