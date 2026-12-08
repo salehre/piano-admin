@@ -40,6 +40,12 @@ export const ADMIN_NAV: readonly AdminNavItem[] = [
     roles: ['admin', 'support'],
   },
   {
+    path: '/subscriptions',
+    label: 'nav.subscriptions',
+    icon: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/>',
+    roles: ['admin', 'support'],
+  },
+  {
     path: '/messages',
     label: 'nav.messages',
     icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',

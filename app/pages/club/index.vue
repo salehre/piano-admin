@@ -7,6 +7,7 @@ const { at, num, dateTime, errorText } = useAdminT()
 const auth = useAdminAuth()
 const notify = useNotify()
 const { isAdmin } = useAdminPermissions()
+const NuxtLink = resolveComponent('NuxtLink')
 const repo = useClubMembersRepository()
 const download = useDownload()
 const { filters, page, result, items, meta, loading, error, load, hasFilters, clearFilters } = usePagedList({ q: '', status: '' }, (query) => repo.list(query))
@@ -65,7 +66,10 @@ const ICONS = {
   <div class="space-y-5">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <h1 class="text-2xl font-bold text-stone-50">{{ at('club.title') }}</h1>
-      <UiButton v-if="isAdmin" :disabled="exporting" @click="exportCsv">{{ exporting ? at('club.exporting') : at('club.export') }}</UiButton>
+      <div v-if="isAdmin" class="flex flex-wrap gap-2">
+        <UiButton :as="NuxtLink" to="/club/campaigns" variant="primary">{{ at('club.campaigns.open') }}</UiButton>
+        <UiButton :disabled="exporting" @click="exportCsv">{{ exporting ? at('club.exporting') : at('club.export') }}</UiButton>
+      </div>
     </div>
 
     <div v-if="summary" class="grid grid-cols-1 gap-5 sm:grid-cols-3">

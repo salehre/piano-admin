@@ -10,6 +10,7 @@
     "language": "Language",
     "theme": "Theme",
     "users": "Users",
+    "subscriptions": "Subscriptions",
     "messages": "Messages",
     "club": "Club",
     "blog": "Blog",
@@ -103,6 +104,20 @@
         "noTranslation": "Fill in at least one language.",
         "invalidOrder": "The new order is not valid. Refresh the page and try again.",
         "tooMany": "You can have at most {max} questions."
+      },
+      "settings": {
+        "trialDays": "Enter the trial length as a whole number of days from {min} to {max}.",
+        "recordings": "Enter the recordings limit as a whole number from {min} to {max}.",
+        "recordingsOrder": "The premium limit cannot be lower than the free limit."
+      },
+      "campaign": {
+        "notFound": "This email does not exist.",
+        "subject": "Enter a subject (one line, up to {max} characters).",
+        "body": "Enter the message (up to {max} characters).",
+        "noRecipients": "There are no confirmed members to send to.",
+        "duplicate": "This same email was just submitted. Wait a few minutes.",
+        "noAdminEmail": "To send a test, first add your own email in your account profile.",
+        "sendFailed": "The email could not be sent. Check the server mail settings."
       }
     }
   },
@@ -201,6 +216,67 @@
       }
     }
   },
+  "subscriptions": {
+    "title": "Subscriptions",
+    "total": "{count} subscriptions",
+    "settingsLink": "Plan settings",
+    "summary": {
+      "total": "All subscriptions",
+      "active": "Active",
+      "activeTrial": "Active trials",
+      "activePurchase": "Active purchases",
+      "expiring": "Expiring soon",
+      "expiringHint": "Less than {days} days left"
+    },
+    "searchLabel": "Search",
+    "searchPlaceholder": "User name, phone or email",
+    "filters": {
+      "state": "Status",
+      "source": "Type",
+      "sort": "Sort by",
+      "allStates": "All statuses",
+      "allSources": "All types"
+    },
+    "state": {
+      "active": "Active",
+      "expiring": "Expiring soon",
+      "expired": "Expired"
+    },
+    "source": {
+      "trial": "Free trial",
+      "purchase": "Purchased"
+    },
+    "sort": {
+      "updatedDesc": "Last changed",
+      "expiresAsc": "Ending soonest",
+      "expiresDesc": "Ending latest"
+    },
+    "columns": {
+      "user": "User",
+      "source": "Type",
+      "state": "Status",
+      "expires": "Ends",
+      "updated": "Last changed"
+    },
+    "daysLeft": "{count} days left",
+    "empty": "No subscriptions found.",
+    "settings": {
+      "title": "Plan settings",
+      "back": "Back to subscriptions",
+      "intro": "These values are enforced on the server and also shown on the site's pricing page and recording limits.",
+      "trialTitle": "Free trial",
+      "trialDays": "Trial length (days)",
+      "trialDaysHint": "A whole number from {min} to {max}. Applies to new trials only; trials already running are not changed.",
+      "recordingsTitle": "Saved recordings limit",
+      "recordingsFree": "Free users",
+      "recordingsPremium": "Premium users",
+      "recordingsHint": "A whole number from {min} to {max}. Existing recordings are never deleted; once the limit is reached, saving a new recording is blocked.",
+      "defaultValue": "Default: {value}",
+      "defaultValues": "Default: free {free}, premium {premium}",
+      "resetDefaults": "Restore defaults",
+      "saved": "Settings saved."
+    }
+  },
   "messages": {
     "title": "Contact messages",
     "total": "{count} messages",
@@ -269,7 +345,57 @@
     "exportFailed": "The file could not be downloaded. Please try again.",
     "confirmTitle": "Remove this member?",
     "confirmMessage": "{email} will be removed from the club list.",
-    "deleted": "Member removed."
+    "deleted": "Member removed.",
+    "campaigns": {
+      "open": "Email members",
+      "title": "Club emails",
+      "back": "Back",
+      "hint": "Emails go only to confirmed members, and every email ends with an unsubscribe link.",
+      "new": "New email",
+      "columns": {
+        "subject": "Subject",
+        "status": "Status",
+        "recipients": "Recipients",
+        "sent": "Sent",
+        "failed": "Failed",
+        "created": "Created"
+      },
+      "empty": "You have not emailed the members yet.",
+      "status": {
+        "queued": "Queued",
+        "sending": "Sending",
+        "sent": "Sent",
+        "failed": "Failed"
+      },
+      "form": {
+        "title": "New email",
+        "back": "Back to emails",
+        "subject": "Subject",
+        "body": "Message",
+        "bodyHint": "Plain text. Line breaks are kept and http and https addresses become links automatically.",
+        "counter": "{count} of {max} characters",
+        "subjectLimit": "The subject must be one line, up to {max} characters.",
+        "recipients": "Recipients: {count} confirmed members",
+        "noRecipients": "There are no confirmed members yet.",
+        "unsubscribeNote": "An unsubscribe link is added to the end of every email automatically. Send yourself a test first (your email must be set in your profile).",
+        "test": "Send a test to my email",
+        "testing": "Sending…",
+        "testSent": "Test email sent to {email}.",
+        "send": "Send to all members",
+        "sending": "Saving…",
+        "confirmTitle": "Send this email to everyone?",
+        "confirmMessage": "\"{subject}\" will be sent to {count} confirmed members. This cannot be undone.",
+        "queued": "The email is queued for sending."
+      },
+      "detail": {
+        "progress": "{done} of {total} recipients processed",
+        "startedAt": "Sending started",
+        "finishedAt": "Sending finished",
+        "body": "Message",
+        "queueHint": "If it has been \"Queued\" for a while, the server queue worker (php artisan queue:work) is not running and nothing is sent until it is.",
+        "failedHint": "Sending stopped because of an unexpected error. The \"Sent\" count shows how far it got; creating a new email would send to the earlier members again."
+      }
+    }
   },
   "blog": {
     "title": "Blog posts",
