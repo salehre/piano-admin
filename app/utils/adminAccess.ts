@@ -23,6 +23,8 @@ export interface AdminNavItem {
   icon: string
   /** کدوم نقش‌ها این آیتم رو توی منو می‌بینن */
   roles: readonly ('support' | 'admin')[]
+  /** زیرمنو: اگه باشه، آیتم یک گروه بازشونده‌ست (خودش صفحه نیست) و نقش‌های بالا برای کل گروهه */
+  children?: readonly { path: string; label: string }[]
 }
 
 // بخش جدید = یک آیتم این‌جا + یک پوشه توی app/pages + کلیدهای متنش توی i18n/locales (جزئیات: ARCHITECTURE.md)
@@ -46,6 +48,12 @@ export const ADMIN_NAV: readonly AdminNavItem[] = [
     roles: ['admin', 'support'],
   },
   {
+    path: '/orders',
+    label: 'nav.orders',
+    icon: '<path d="M6 3h12l2 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7z"/><path d="M4 7h16M9 11a3 3 0 0 0 6 0"/>',
+    roles: ['admin'],
+  },
+  {
     path: '/messages',
     label: 'nav.messages',
     icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
@@ -56,6 +64,16 @@ export const ADMIN_NAV: readonly AdminNavItem[] = [
     label: 'nav.club',
     icon: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
     roles: ['admin', 'support'],
+  },
+  {
+    path: '/gateways',
+    label: 'nav.gateways',
+    icon: '<path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/>',
+    roles: ['admin'],
+    children: [
+      { path: '/gateways/payment', label: 'nav.gatewayPayment' },
+      { path: '/gateways/sms', label: 'nav.gatewaySms' },
+    ],
   },
   {
     path: '/blog',

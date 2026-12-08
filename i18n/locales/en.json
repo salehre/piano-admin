@@ -11,6 +11,10 @@
     "theme": "Theme",
     "users": "Users",
     "subscriptions": "Subscriptions",
+    "orders": "Orders",
+    "gateways": "Gateways",
+    "gatewayPayment": "Payment gateway",
+    "gatewaySms": "SMS gateway",
     "messages": "Messages",
     "club": "Club",
     "blog": "Blog",
@@ -118,6 +122,26 @@
         "duplicate": "This same email was just submitted. Wait a few minutes.",
         "noAdminEmail": "To send a test, first add your own email in your account profile.",
         "sendFailed": "The email could not be sent. Check the server mail settings."
+      },
+      "gateways": {
+        "invalid": "The submitted data is not valid.",
+        "prices": "Enter the prices as whole numbers from {min} to {max} Toman, with the yearly price not lower than the monthly one.",
+        "merchant": "The Zarinpal merchant ID must look like xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.",
+        "idpayKey": "The IDPay API key is not valid.",
+        "needsCredentials": "To enable purchases, enter the key of the selected provider.",
+        "smsKey": "The SMS API key is not valid.",
+        "smsTemplate": "The template ID must be a whole number.",
+        "smsParameter": "The parameter name must start with a Latin letter and contain only letters, digits and _ (up to 30 characters).",
+        "smsNeedsConfig": "For sms.ir, enter the API key and the template ID.",
+        "smsNotConfigured": "First save the API key and choose sms.ir.",
+        "smsCreditFailed": "Could not read the credit; check the API key and the server connection.",
+        "smsPhone": "Enter a valid mobile number.",
+        "smsFailed": "The SMS could not be sent. Check the sms.ir settings (key and template ID)."
+      },
+      "payments": {
+        "notFound": "This order was not found.",
+        "alreadyPaid": "This order has already been paid and confirmed.",
+        "notPending": "Only a pending order can be rejected."
       }
     }
   },
@@ -276,6 +300,111 @@
       "resetDefaults": "Restore defaults",
       "saved": "Settings saved."
     }
+  },
+  "gateways": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "keyKeepHint": "A key is saved. Type a new key only to replace it; leave it empty to keep the current one.",
+    "keyMissing": "No key has been saved yet.",
+    "payment": {
+      "title": "Payment gateway",
+      "intro": "Premium subscriptions are paid through this gateway. After the bank confirms, the subscription is activated or extended automatically.",
+      "connection": "Gateway connection",
+      "enabled": "Enable online purchases",
+      "enabledHint": "Until you turn this on, the site's buy button says the gateway is not active.",
+      "provider": "Provider",
+      "providers": {
+        "zarinpal": "Zarinpal",
+        "idpay": "IDPay"
+      },
+      "merchantId": "Zarinpal merchant ID",
+      "apiKey": "IDPay API key",
+      "sandbox": "Test mode (sandbox)",
+      "sandboxHint": "Payments are not real and only test the purchase flow; turn it off before going live.",
+      "callbackUrl": "Callback URL",
+      "callbackHint": "If the gateway panel asks for a callback URL or domain, register this address.",
+      "pricesTitle": "Subscription prices",
+      "priceMonthly": "Monthly plan price (Toman)",
+      "priceYearly": "Yearly plan price (Toman)",
+      "pricesHint": "A whole number from {min} to {max} Toman; the yearly price must not be lower than the monthly one. These prices appear on the site's pricing page, and the server decides the amount charged.",
+      "pricesDefault": "Default: monthly {monthly}, yearly {yearly}.",
+      "resetPrices": "Reset prices to default",
+      "saved": "Gateway settings saved.",
+      "toman": "Toman"
+    },
+    "sms": {
+      "title": "SMS gateway",
+      "intro": "Verification and password-reset codes are sent through this gateway.",
+      "connection": "SMS service connection",
+      "provider": "Provider",
+      "providers": {
+        "smsir": "sms.ir",
+        "log": "Test mode (log only)"
+      },
+      "logWarning": "In test mode no SMS is sent and the code is only written to the server log; do not use it on the live site.",
+      "apiKey": "API key",
+      "templateId": "Template ID",
+      "parameterName": "Template parameter name",
+      "templateHint": "In your sms.ir panel create a \"quick send\" template with a single code parameter (for example #{name}#), and enter its ID here once the template is approved. The parameter name must match the template exactly (default {name}).",
+      "fromEnv": "SMS settings have not been saved from the panel yet, so sending follows the server .env setting ({driver}). Saving this page makes the panel settings take over.",
+      "saved": "SMS settings saved.",
+      "tools": "Check the connection",
+      "toolsHint": "These tools use the saved settings.",
+      "saveFirst": "Save your changes first; the tools use the saved settings.",
+      "checkCredit": "Check panel credit",
+      "checking": "Checking…",
+      "credit": "Remaining credit: {credit}",
+      "testPhone": "Mobile number for a test",
+      "sendTest": "Send test code",
+      "testing": "Sending…",
+      "testSent": "A test code was sent to {phone}."
+    }
+  },
+  "orders": {
+    "title": "Orders",
+    "intro": "Every subscription payment is recorded here. If a user paid but their subscription was not activated, confirm the order to activate or extend their plan.",
+    "pendingHint": "Pending orders are either unfinished payments or ones where the bank's return never reached the server. Check the payment in the bank panel before confirming.",
+    "toman": "Toman",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Name, phone or reference code",
+    "filters": {
+      "status": "Status",
+      "all": "All statuses"
+    },
+    "status": {
+      "paid": "Paid",
+      "pending": "Pending",
+      "failed": "Failed"
+    },
+    "periods": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "summary": {
+      "pending": "Awaiting review",
+      "paidCount": "Successful payments",
+      "paidTotal": "Total paid",
+      "failed": "Failed"
+    },
+    "columns": {
+      "user": "User",
+      "plan": "Plan and gateway",
+      "amount": "Amount",
+      "status": "Status",
+      "ref": "Reference",
+      "date": "Date",
+      "actions": "Actions"
+    },
+    "confirm": "Confirm and activate",
+    "reject": "Reject",
+    "empty": "No orders found.",
+    "reviewedBy": "Reviewed by {name}",
+    "confirmTitle": "Confirm order",
+    "confirmMessage": "The {plan} order of {name} for {amount} will be confirmed and the user's subscription activated or extended. Continue?",
+    "rejectTitle": "Reject order",
+    "rejectMessage": "The order of {name} will be rejected and no subscription will be activated. Continue?",
+    "confirmed": "The order of {name} was confirmed and the subscription activated.",
+    "rejected": "The order of {name} was rejected."
   },
   "messages": {
     "title": "Contact messages",
