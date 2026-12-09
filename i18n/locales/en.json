@@ -19,7 +19,8 @@
     "club": "Club",
     "blog": "Blog",
     "faq": "FAQ",
-    "songs": "Practice songs"
+    "songs": "Practice songs",
+    "lessons": "Lessons"
   },
   "themes": {
     "navy": "Navy",
@@ -160,6 +161,36 @@
         "tooManyNotes": "The song can have at most {max} notes in total.",
         "tooMany": "You can have at most {max} songs.",
         "invalidOrder": "The new order is not valid. Refresh the page and try again."
+      },
+      "lessons": {
+        "notFound": "This lesson does not exist.",
+        "noTitle": "Enter a title for at least one language.",
+        "title": "The title can be at most {max} characters.",
+        "desc": "The short description can be at most {max} characters.",
+        "noSteps": "A lesson needs at least one step.",
+        "tooManySteps": "A lesson can have at most {max} steps.",
+        "tooMany": "You can have at most {max} lessons.",
+        "invalidOrder": "The new order is not valid. Refresh the page and try again.",
+        "kind": "The type of step {step} is not valid.",
+        "text": "The text of step {step} can be at most {max} characters.",
+        "noText": "Write the text of step {step} in at least one language.",
+        "noteCount": "Step {step} needs between {min} and {max} notes.",
+        "note": "The notes of step {step} are not written correctly (like C4 or F#3).",
+        "noteRange": "Notes the user has to play must be between C3 and C5 (step {step}).",
+        "clef": "Choose a clef for step {step}.",
+        "staffNotes": "The staff notes of step {step} are not valid.",
+        "beats": "The note lengths of step {step} are not valid; each note needs a number between 0 and {max}.",
+        "optionCount": "The quiz in step {step} needs {min} to {max} options.",
+        "emptyOption": "One of the quiz options in step {step} is empty.",
+        "option": "Each quiz option can be at most {max} characters (step {step}).",
+        "noTextShort": "Write the text in at least one language.",
+        "noteShort": "Write notes separated by spaces, like C4 or F#3.",
+        "noteCountShort": "The number of notes must be between {min} and {max}.",
+        "noteRangeShort": "Notes the user has to play must be between C3 and C5.",
+        "staffNotesNeeded": "To show a staff, write the staff notes.",
+        "beatsShort": "Write note lengths as positive numbers separated by spaces (like 1 1 2 0.5).",
+        "beatsCount": "You need {count} lengths (one per note).",
+        "optionsShort": "Fill in all options (at least two)."
       }
     }
   },
@@ -482,6 +513,91 @@
       "deleted": "Song deleted.",
       "confirmTitle": "Delete song",
       "confirmMessage": "The song \"{title}\" will be deleted permanently and removed from the site. Continue?"
+    }
+  },
+  "lessons": {
+    "title": "Lessons",
+    "hint": "The order of this list is the order of the lessons in the learning path: each lesson opens after the previous one is finished, and the number of free lessons is counted from this order. A draft lesson is not shown on the site.",
+    "new": "New lesson",
+    "empty": "You have not created any lessons yet.",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "columns": {
+      "order": "#",
+      "title": "Title",
+      "steps": "Steps",
+      "languages": "Languages",
+      "status": "Status",
+      "move": "Order"
+    },
+    "status": {
+      "published": "Published",
+      "draft": "Draft"
+    },
+    "kinds": {
+      "info": "Explanation",
+      "seq": "Play in order",
+      "chord": "Chord",
+      "read": "Note reading",
+      "pedal": "Pedal",
+      "quiz": "Quiz"
+    },
+    "kindHints": {
+      "info": "Text the user reads and moves past with the \"Next\" button.",
+      "seq": "The user plays the notes in order; the next key lights up on the piano.",
+      "chord": "The user plays all the notes together (a chord).",
+      "read": "The notes are shown on a staff and the user plays them without any hint.",
+      "pedal": "Like playing in order, but the user has to hold the sustain pedal down.",
+      "quiz": "A multiple-choice question. The first option is the correct one; the site shuffles the order."
+    },
+    "clefs": {
+      "treble": "Treble clef (right hand)",
+      "bass": "Bass clef (left hand)"
+    },
+    "form": {
+      "back": "Back to lessons",
+      "newTitle": "New lesson",
+      "editTitle": "Edit lesson",
+      "langHint": "Pick a language; the title and the text of every step are written in it. A language left empty shows another language's text.",
+      "language": "Language",
+      "missing": "{count} empty",
+      "sectionInfo": "Lesson details",
+      "lessonTitle": "Lesson title",
+      "lessonDesc": "Short description (under the title in the lesson list)",
+      "status": "Status",
+      "statusHint": "A draft is not shown on the site.",
+      "sectionSteps": "Steps",
+      "stepsHint": "A lesson is made of steps the user goes through in order. A lesson usually starts with an explanation, has a few playing exercises and ends with a quiz.",
+      "addStep": "Add a step",
+      "stepKind": "Step type",
+      "stepUp": "Move step up",
+      "stepDown": "Move step down",
+      "stepCopy": "Copy step",
+      "stepDelete": "Delete step",
+      "stepText": "Step text",
+      "question": "Question",
+      "notes": "Notes",
+      "notesHint": "Write notes separated by spaces, like C4 E4 G4 (sharps with #, like F#3). Notes must be between C3 and C5.",
+      "sameAll": "Options are the same in every language",
+      "sameAllHint": "Turn on for notes, numbers and chords (like C E G) so you write them only once.",
+      "correct": "Correct answer",
+      "wrong": "Wrong answer {n}",
+      "removeOption": "Remove option",
+      "addOption": "Add a wrong option",
+      "optionsHint": "Users see the options shuffled; the correct one is always the first you write here.",
+      "showStaff": "Show on a staff (music notation)",
+      "showStaffHint": "The notes are shown on a music staff next to the text.",
+      "staffTitle": "Staff (note reading)",
+      "clef": "Clef",
+      "staffNotes": "Staff notes",
+      "staffNotesOptional": "Staff notes (optional)",
+      "beats": "Note lengths (beats, optional)",
+      "staffHint": "If you leave the staff notes empty, the step's own notes are shown. Note lengths: 1 = quarter, 2 = half, 0.5 = eighth; one per note.",
+      "created": "Lesson created.",
+      "saved": "Lesson saved.",
+      "deleted": "Lesson deleted.",
+      "confirmTitle": "Delete lesson",
+      "confirmMessage": "The lesson \"{title}\" will be deleted permanently and removed from the site's learning path. Continue?"
     }
   },
   "messages": {
