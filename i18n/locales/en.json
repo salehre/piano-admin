@@ -18,7 +18,8 @@
     "messages": "Messages",
     "club": "Club",
     "blog": "Blog",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "songs": "Practice songs"
   },
   "themes": {
     "navy": "Navy",
@@ -142,6 +143,23 @@
         "notFound": "This order was not found.",
         "alreadyPaid": "This order has already been paid and confirmed.",
         "notPending": "Only a pending order can be rejected."
+      },
+      "songs": {
+        "notFound": "This song does not exist.",
+        "noTitle": "Enter a title for at least one language.",
+        "title": "The title can be at most {max} characters.",
+        "composer": "The composer can be at most {max} characters.",
+        "level": "The level must be 1 to 3.",
+        "category": "The category is not valid.",
+        "bpm": "Enter the tempo (BPM) as a whole number from {min} to {max}.",
+        "beatsPerBar": "Beats per bar must be a whole number from 1 to {max}.",
+        "pickup": "The pickup must be a number from 0 to {max}.",
+        "track": "The notes are not written correctly. Each token must look like \"note:beats\" (e.g. C4:1, a chord with + like C4+E4:2, a rest r:1).",
+        "trackLong": "Each hand can be at most {max} characters.",
+        "noNotes": "The song needs at least one note.",
+        "tooManyNotes": "The song can have at most {max} notes in total.",
+        "tooMany": "You can have at most {max} songs.",
+        "invalidOrder": "The new order is not valid. Refresh the page and try again."
       }
     }
   },
@@ -405,6 +423,66 @@
     "rejectMessage": "The order of {name} will be rejected and no subscription will be activated. Continue?",
     "confirmed": "The order of {name} was confirmed and the subscription activated.",
     "rejected": "The order of {name} was rejected."
+  },
+  "songs": {
+    "title": "Practice songs",
+    "hint": "Songs you publish here appear in the practice section alongside the site's built-in songs.",
+    "new": "New song",
+    "empty": "You have not created any songs yet.",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "columns": {
+      "order": "#",
+      "title": "Title",
+      "category": "Category",
+      "level": "Level",
+      "notes": "Notes and tempo",
+      "status": "Status",
+      "move": "Order"
+    },
+    "categories": {
+      "kids": "Kids",
+      "classical": "Classical",
+      "holiday": "Holiday"
+    },
+    "levels": {
+      "1": "Easy",
+      "2": "Medium",
+      "3": "Hard"
+    },
+    "status": {
+      "published": "Published",
+      "draft": "Draft"
+    },
+    "form": {
+      "back": "Back to songs",
+      "newTitle": "New song",
+      "editTitle": "Edit song",
+      "sectionInfo": "Song details",
+      "titles": "Song title",
+      "titlesHint": "Write the title of each language in its own tab; a language left empty shows another language's title.",
+      "langFilled": "Filled",
+      "composer": "Composer",
+      "status": "Status",
+      "statusHint": "A draft is not shown on the site.",
+      "category": "Category",
+      "level": "Level",
+      "sectionTempo": "Tempo and meter",
+      "bpm": "Tempo (BPM)",
+      "beatsPerBar": "Beats per bar",
+      "pickup": "Pickup (beats)",
+      "tempoHint": "The pickup is the number of beats before the first full bar; use 0 if there is none.",
+      "sectionNotes": "Notes",
+      "notesHelp": "Write each hand separately. Each token is \"note:beats\"; chords use + and rests use r. The | sign is only for readability. Keep notes between C3 and C5 so they can be played on the site's smallest piano. Example:",
+      "right": "Right hand",
+      "left": "Left hand (optional)",
+      "noteCount": "{count} notes",
+      "created": "Song created.",
+      "saved": "Song saved.",
+      "deleted": "Song deleted.",
+      "confirmTitle": "Delete song",
+      "confirmMessage": "The song \"{title}\" will be deleted permanently and removed from the site. Continue?"
+    }
   },
   "messages": {
     "title": "Contact messages",
