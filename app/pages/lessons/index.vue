@@ -36,12 +36,12 @@ const LOCALE_NAMES: Record<string, string> = { fa: 'FA', en: 'EN', ar: 'AR', tr:
         <table class="w-full min-w-176 text-sm" :class="busy && 'opacity-60'" :aria-busy="loading || busy">
           <thead class="border-b border-stone-700/40 text-xs text-stone-400">
             <tr>
-              <th scope="col" class="w-16 px-4 py-3 text-start font-medium">{{ at('lessons.columns.order') }}</th>
               <th scope="col" class="w-16 px-4 py-3 text-start font-medium">{{ at('common.id') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('lessons.columns.title') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('lessons.columns.steps') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('lessons.columns.languages') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('lessons.columns.status') }}</th>
+              <th scope="col" class="w-16 px-4 py-3 text-start font-medium">{{ at('lessons.columns.order') }}</th>
               <th scope="col" class="px-4 py-3 text-end font-medium">{{ at('lessons.columns.move') }}</th>
             </tr>
           </thead>
@@ -52,7 +52,6 @@ const LOCALE_NAMES: Record<string, string> = { fa: 'FA', en: 'EN', ar: 'AR', tr:
               </tr>
             </template>
             <tr v-for="(l, index) in items" :key="l.id" class="cursor-pointer border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30" @click="openRow($event, `/lessons/${l.id}`)">
-              <td class="px-4 py-3 text-stone-400">{{ num(index + 1) }}</td>
               <td class="px-4 py-3 text-xs tabular-nums text-stone-400">{{ rowId(l.id) }}</td>
               <td class="max-w-sm px-4 py-3">
                 <NuxtLink :to="`/lessons/${l.id}`" class="block truncate font-medium text-stone-100">{{ l.title }}</NuxtLink>
@@ -66,6 +65,7 @@ const LOCALE_NAMES: Record<string, string> = { fa: 'FA', en: 'EN', ar: 'AR', tr:
               <td class="px-4 py-3">
                 <UiBadge :tone="l.isPublished ? 'success' : 'neutral'">{{ l.isPublished ? at('lessons.status.published') : at('lessons.status.draft') }}</UiBadge>
               </td>
+              <td class="px-4 py-3 text-stone-400">{{ num(index + 1) }}</td>
               <td class="px-4 py-3">
                 <div class="flex justify-end gap-2">
                   <UiButton size="sm" :disabled="busy || index === 0" :aria-label="at('lessons.moveUp')" @click="move(index, -1)">

@@ -20,7 +20,14 @@
     "blog": "Blog",
     "faq": "FAQ",
     "songs": "Practice songs",
-    "lessons": "Lessons"
+    "lessons": "Lessons",
+    "settings": "Settings"
+  },
+  "settings": {
+    "title": "Settings",
+    "hint": "Panel appearance and language. Changes apply immediately and are saved in this browser.",
+    "theme": { "title": "Panel theme", "hint": "Choose the panel's color scheme." },
+    "language": { "title": "Panel language", "hint": "Choose the panel's language and text direction." }
   },
   "themes": {
     "navy": "Navy",

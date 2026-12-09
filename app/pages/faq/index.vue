@@ -30,11 +30,11 @@ const LOCALE_NAMES: Record<string, string> = { fa: 'FA', en: 'EN', ar: 'AR', tr:
         <table class="w-full min-w-176 text-sm" :class="busy && 'opacity-60'" :aria-busy="loading || busy">
           <thead class="border-b border-stone-700/40 text-xs text-stone-400">
             <tr>
-              <th scope="col" class="w-16 px-4 py-3 text-start font-medium">{{ at('faq.columns.order') }}</th>
               <th scope="col" class="w-16 px-4 py-3 text-start font-medium">{{ at('common.id') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('faq.columns.question') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('faq.columns.languages') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('faq.columns.status') }}</th>
+              <th scope="col" class="w-16 px-4 py-3 text-start font-medium">{{ at('faq.columns.order') }}</th>
               <th scope="col" class="px-4 py-3 text-end font-medium">{{ at('faq.columns.move') }}</th>
             </tr>
           </thead>
@@ -45,7 +45,6 @@ const LOCALE_NAMES: Record<string, string> = { fa: 'FA', en: 'EN', ar: 'AR', tr:
               </tr>
             </template>
             <tr v-for="(f, index) in items" :key="f.id" class="cursor-pointer border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30" @click="openRow($event, `/faq/${f.id}`)">
-              <td class="px-4 py-3 text-stone-400">{{ num(index + 1) }}</td>
               <td class="px-4 py-3 text-xs tabular-nums text-stone-400">{{ rowId(f.id) }}</td>
               <td class="max-w-md px-4 py-3">
                 <NuxtLink :to="`/faq/${f.id}`" class="block truncate font-medium text-stone-100">{{ f.question || at('faq.untitled') }}</NuxtLink>
@@ -58,6 +57,7 @@ const LOCALE_NAMES: Record<string, string> = { fa: 'FA', en: 'EN', ar: 'AR', tr:
               <td class="px-4 py-3">
                 <UiBadge :tone="f.isPublished ? 'success' : 'neutral'">{{ f.isPublished ? at('faq.status.published') : at('faq.status.hidden') }}</UiBadge>
               </td>
+              <td class="px-4 py-3 text-stone-400">{{ num(index + 1) }}</td>
               <td class="px-4 py-3">
                 <div class="flex justify-end gap-2">
                   <UiButton size="sm" :disabled="busy || index === 0" :aria-label="at('faq.moveUp')" @click="move(index, -1)">

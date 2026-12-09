@@ -36,13 +36,13 @@ const LEVEL_TONES = { 1: 'success', 2: 'warning', 3: 'neutral' } as const
         <table class="w-full min-w-208 text-sm" :class="busy && 'opacity-60'" :aria-busy="loading || busy">
           <thead class="border-b border-stone-700/40 text-xs text-stone-400">
             <tr>
-              <th scope="col" class="w-16 px-4 py-3 text-start font-medium">{{ at('songs.columns.order') }}</th>
               <th scope="col" class="w-16 px-4 py-3 text-start font-medium">{{ at('common.id') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('songs.columns.title') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('songs.columns.category') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('songs.columns.level') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('songs.columns.notes') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('songs.columns.status') }}</th>
+              <th scope="col" class="w-16 px-4 py-3 text-start font-medium">{{ at('songs.columns.order') }}</th>
               <th scope="col" class="px-4 py-3 text-end font-medium">{{ at('songs.columns.move') }}</th>
             </tr>
           </thead>
@@ -53,7 +53,6 @@ const LEVEL_TONES = { 1: 'success', 2: 'warning', 3: 'neutral' } as const
               </tr>
             </template>
             <tr v-for="(s, index) in items" :key="s.id" class="cursor-pointer border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30" @click="openRow($event, `/songs/${s.id}`)">
-              <td class="px-4 py-3 text-stone-400">{{ num(index + 1) }}</td>
               <td class="px-4 py-3 text-xs tabular-nums text-stone-400">{{ rowId(s.id) }}</td>
               <td class="max-w-xs px-4 py-3">
                 <NuxtLink :to="`/songs/${s.id}`" class="block truncate font-medium text-stone-100">{{ s.title }}</NuxtLink>
@@ -65,6 +64,7 @@ const LEVEL_TONES = { 1: 'success', 2: 'warning', 3: 'neutral' } as const
               <td class="px-4 py-3">
                 <UiBadge :tone="s.isPublished ? 'success' : 'neutral'">{{ s.isPublished ? at('songs.status.published') : at('songs.status.draft') }}</UiBadge>
               </td>
+              <td class="px-4 py-3 text-stone-400">{{ num(index + 1) }}</td>
               <td class="px-4 py-3">
                 <div class="flex justify-end gap-2">
                   <UiButton size="sm" :disabled="busy || index === 0" :aria-label="at('songs.moveUp')" @click="move(index, -1)">
