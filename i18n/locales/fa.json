@@ -78,7 +78,8 @@
     "pageOf": "صفحه‌ی {page} از {last}",
     "clearFilters": "پاک‌کردن فیلترها",
     "delete": "حذف",
-    "close": "بستن"
+    "close": "بستن",
+    "id": "شناسه"
   },
   "admin": {
     "errors": {

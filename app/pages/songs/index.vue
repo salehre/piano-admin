@@ -1,5 +1,6 @@
 <script setup lang="ts">
-const { at, num } = useAdminT()
+const { at, num, rowId } = useAdminT()
+const { openRow } = useRowLink()
 const { isAdmin } = useAdminPermissions()
 const NuxtLink = resolveComponent('NuxtLink')
 const { items, loading, error, busy, load, move } = useSongList()
@@ -36,6 +37,7 @@ const LEVEL_TONES = { 1: 'success', 2: 'warning', 3: 'neutral' } as const
           <thead class="border-b border-stone-700/40 text-xs text-stone-400">
             <tr>
               <th scope="col" class="w-16 px-4 py-3 text-start font-medium">{{ at('songs.columns.order') }}</th>
+              <th scope="col" class="w-16 px-4 py-3 text-start font-medium">{{ at('common.id') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('songs.columns.title') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('songs.columns.category') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('songs.columns.level') }}</th>
@@ -47,11 +49,12 @@ const LEVEL_TONES = { 1: 'success', 2: 'warning', 3: 'neutral' } as const
           <tbody>
             <template v-if="loading && !items.length">
               <tr v-for="i in 6" :key="i" class="border-b border-stone-700/20">
-                <td v-for="c in 7" :key="c" class="px-4 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
+                <td v-for="c in 8" :key="c" class="px-4 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
               </tr>
             </template>
-            <tr v-for="(s, index) in items" :key="s.id" class="border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30">
+            <tr v-for="(s, index) in items" :key="s.id" class="cursor-pointer border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30" @click="openRow($event, `/songs/${s.id}`)">
               <td class="px-4 py-3 text-stone-400">{{ num(index + 1) }}</td>
+              <td class="px-4 py-3 text-xs tabular-nums text-stone-400">{{ rowId(s.id) }}</td>
               <td class="max-w-xs px-4 py-3">
                 <NuxtLink :to="`/songs/${s.id}`" class="block truncate font-medium text-stone-100">{{ s.title }}</NuxtLink>
                 <span v-if="s.composer" class="block truncate text-xs text-stone-400">{{ s.composer }}</span>

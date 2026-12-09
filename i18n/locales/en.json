@@ -78,7 +78,8 @@
     "pageOf": "Page {page} of {last}",
     "clearFilters": "Clear filters",
     "delete": "Delete",
-    "close": "Close"
+    "close": "Close",
+    "id": "ID"
   },
   "admin": {
     "errors": {

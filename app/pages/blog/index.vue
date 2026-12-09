@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { useBlogRepository } from '~/repositories/blog'
 
-const { at, num, dateTime, date } = useAdminT()
+const { at, num, rowId, dateTime, date } = useAdminT()
+const { openRow } = useRowLink()
 const repo = useBlogRepository()
 const NuxtLink = resolveComponent('NuxtLink')
 const { filters, page, items, meta, loading, error, load, hasFilters, clearFilters } = usePagedList({ q: '', status: '' }, (query) => repo.list(query))
@@ -17,17 +18,11 @@ const statusOptions = computed(() => [
   { value: 'draft', label: at('blog.status.draft') },
 ])
 
-// کلیک روی هر جای ردیف، مقاله رو باز می‌کنه. لینک عنوان سر جاشه (کیبورد، کلیک وسط ماوس، باز کردن توی تب جدید)
-function openPost(event: MouseEvent, id: number) {
-  if ((event.target as HTMLElement).closest('a')) return
-  if (event.ctrlKey || event.metaKey) return void window.open(`/blog/${id}`, '_blank')
-  navigateTo(`/blog/${id}`)
-}
-
 const LOCALE_NAMES: Record<string, string> = { fa: 'FA', en: 'EN', ar: 'AR', tr: 'TR' }
 
 // ستون‌های جدول به ترتیب نمایش؛ برچسب‌ها از blog.columns.* میان. عرض ثابته (table-fixed) و فقط عنوان باقی‌مونده‌ی فضا رو می‌گیره، تا اسکرول افقی نداشته باشیم
 const COLUMNS = [
+  { key: 'id', width: 'w-16' },
   { key: 'title', width: '' },
   { key: 'slug', width: 'w-36' },
   { key: 'tag', width: 'w-24' },
@@ -37,7 +32,7 @@ const COLUMNS = [
   { key: 'languages', width: 'w-28' },
   { key: 'updated', width: 'w-36' },
 ] as const
-const columns = computed(() => COLUMNS.map((c) => ({ ...c, label: at(`blog.columns.${c.key}`) })))
+const columns = computed(() => COLUMNS.map((c) => ({ ...c, label: c.key === 'id' ? at('common.id') : at(`blog.columns.${c.key}`) })))
 </script>
 
 <template>
@@ -80,7 +75,8 @@ const columns = computed(() => COLUMNS.map((c) => ({ ...c, label: at(`blog.colum
                 <td v-for="c in columns.length" :key="c" class="px-3 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
               </tr>
             </template>
-            <tr v-for="p in items" :key="p.id" class="cursor-pointer border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30" @click="openPost($event, p.id)">
+            <tr v-for="p in items" :key="p.id" class="cursor-pointer border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30" @click="openRow($event, `/blog/${p.id}`)">
+              <td class="px-3 py-3 text-xs tabular-nums text-stone-400">{{ rowId(p.id) }}</td>
               <td class="px-3 py-3">
                 <NuxtLink :to="`/blog/${p.id}`" class="block truncate font-medium text-stone-100 hover:text-white" :title="p.title">
                   {{ p.title || at('blog.untitled') }}

@@ -3,7 +3,7 @@ import { useNotify } from '~/composables/useNotify'
 import type { ClubMemberRow } from '~/repositories/clubMembers'
 import { useClubMembersRepository } from '~/repositories/clubMembers'
 
-const { at, num, dateTime, errorText } = useAdminT()
+const { at, num, rowId, dateTime, errorText } = useAdminT()
 const auth = useAdminAuth()
 const notify = useNotify()
 const { isAdmin } = useAdminPermissions()
@@ -99,6 +99,7 @@ const ICONS = {
         <table class="w-full min-w-176 text-sm" :class="loading && items.length > 0 ? 'opacity-60' : ''" :aria-busy="loading">
           <thead class="border-b border-stone-700/40 text-xs text-stone-400">
             <tr>
+              <th scope="col" class="w-16 px-4 py-3 text-start font-medium">{{ at('common.id') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('club.columns.email') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('club.columns.status') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('club.columns.joined') }}</th>
@@ -109,10 +110,11 @@ const ICONS = {
           <tbody>
             <template v-if="loading && !items.length">
               <tr v-for="i in 8" :key="i" class="border-b border-stone-700/20">
-                <td v-for="c in 4" :key="c" class="px-4 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
+                <td v-for="c in 5" :key="c" class="px-4 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
               </tr>
             </template>
             <tr v-for="m in items" :key="m.id" class="border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30">
+              <td class="px-4 py-3 text-xs tabular-nums text-stone-400">{{ rowId(m.id) }}</td>
               <td class="px-4 py-3 text-stone-100"><span class="break-all" dir="ltr">{{ m.email }}</span></td>
               <td class="px-4 py-3">
                 <UiBadge :tone="m.confirmed ? 'success' : 'warning'">{{ m.confirmed ? at('club.status.confirmed') : at('club.status.pending') }}</UiBadge>

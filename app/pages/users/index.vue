@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { UserStatus } from '~/utils/adminAccess'
 
-const { at, num, dateTime } = useAdminT()
+const { at, num, rowId, dateTime } = useAdminT()
+const { openRow } = useRowLink()
 const { filters, items, meta, loading, error, load, toggleSort, ariaSort, sortMark } = useUserList()
 
 useHead({ title: () => at('users.title') })
@@ -64,6 +65,7 @@ const initial = (name: string, phone: string) => (name.trim() || phone).charAt(0
         <table class="w-full min-w-176 text-sm" :class="{ 'opacity-60': loading && items.length > 0 }" :aria-busy="loading">
           <thead class="border-b border-stone-700/40 text-xs text-stone-400">
             <tr>
+              <th scope="col" class="w-16 px-4 py-3 text-start font-medium">{{ at('common.id') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium" :aria-sort="ariaSort('name')">
                 <button type="button" class="inline-flex items-center gap-1 hover:text-stone-100" @click="toggleSort('name')">
                   {{ at('users.columns.user') }}<span aria-hidden="true">{{ sortMark('name') }}</span>
@@ -86,10 +88,11 @@ const initial = (name: string, phone: string) => (name.trim() || phone).charAt(0
           <tbody>
             <template v-if="loading && !items.length">
               <tr v-for="i in 8" :key="i" class="border-b border-stone-700/20">
-                <td v-for="c in 5" :key="c" class="px-4 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
+                <td v-for="c in 6" :key="c" class="px-4 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
               </tr>
             </template>
-            <tr v-for="u in items" :key="u.id" class="border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30">
+            <tr v-for="u in items" :key="u.id" class="cursor-pointer border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30" @click="openRow($event, `/users/${u.id}`)">
+              <td class="px-4 py-3 text-xs tabular-nums text-stone-400">{{ rowId(u.id) }}</td>
               <td class="px-4 py-3">
                 <NuxtLink :to="`/users/${u.id}`" class="flex items-center gap-3">
                   <span class="grid size-9 shrink-0 place-items-center rounded-full bg-stone-800/70 text-sm font-semibold text-key-active" aria-hidden="true">

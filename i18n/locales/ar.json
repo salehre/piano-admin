@@ -78,7 +78,8 @@
     "pageOf": "الصفحة {page} من {last}",
     "clearFilters": "مسح الفلاتر",
     "delete": "حذف",
-    "close": "إغلاق"
+    "close": "إغلاق",
+    "id": "المعرّف"
   },
   "admin": {
     "errors": {

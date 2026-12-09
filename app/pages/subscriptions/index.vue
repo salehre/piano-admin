@@ -2,7 +2,8 @@
 import { useSubscriptionsRepository } from '~/repositories/subscriptions'
 import { EXPIRING_DAYS } from '~/utils/subscriptionState'
 
-const { at, num, dateTime } = useAdminT()
+const { at, num, rowId, dateTime } = useAdminT()
+const { openRow } = useRowLink()
 const { isAdmin } = useAdminPermissions()
 const NuxtLink = resolveComponent('NuxtLink')
 const repo = useSubscriptionsRepository()
@@ -98,6 +99,7 @@ const ICONS = {
         <table class="w-full min-w-176 text-sm" :class="loading && items.length > 0 ? 'opacity-60' : ''" :aria-busy="loading">
           <thead class="border-b border-stone-700/40 text-xs text-stone-400">
             <tr>
+              <th scope="col" class="w-16 px-4 py-3 text-start font-medium">{{ at('common.id') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('subscriptions.columns.user') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('subscriptions.columns.source') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('subscriptions.columns.state') }}</th>
@@ -108,10 +110,11 @@ const ICONS = {
           <tbody>
             <template v-if="loading && !items.length">
               <tr v-for="i in 8" :key="i" class="border-b border-stone-700/20">
-                <td v-for="c in 5" :key="c" class="px-4 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
+                <td v-for="c in 6" :key="c" class="px-4 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
               </tr>
             </template>
-            <tr v-for="s in items" :key="s.id" class="border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30">
+            <tr v-for="s in items" :key="s.id" class="cursor-pointer border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30" @click="openRow($event, `/users/${s.userId}`)">
+              <td class="px-4 py-3 text-xs tabular-nums text-stone-400">{{ rowId(s.id) }}</td>
               <td class="px-4 py-3">
                 <NuxtLink :to="`/users/${s.userId}`" class="block truncate font-medium text-stone-100">{{ s.displayName || s.phone }}</NuxtLink>
                 <span v-if="s.displayName" class="text-xs text-stone-400" dir="ltr">{{ s.phone }}</span>

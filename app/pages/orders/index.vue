@@ -2,7 +2,8 @@
 import type { PaymentRow, PaymentStatus, PaymentSummary } from '~/repositories/gateways'
 import { useGatewaysRepository } from '~/repositories/gateways'
 
-const { at, num, dateTime, errorText } = useAdminT()
+const { at, num, rowId, dateTime, errorText } = useAdminT()
+const { openRow } = useRowLink()
 const { isAdmin } = useAdminPermissions()
 const auth = useAdminAuth()
 const notify = useNotify()
@@ -103,6 +104,7 @@ const reject = () => review(rejectTarget.value, 'reject')
           <table class="w-full min-w-208 text-sm" :class="loading && items.length > 0 ? 'opacity-60' : ''" :aria-busy="loading">
             <thead class="border-b border-stone-700/40 text-xs text-stone-400">
               <tr>
+                <th scope="col" class="w-16 px-4 py-3 text-start font-medium">{{ at('common.id') }}</th>
                 <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('orders.columns.user') }}</th>
                 <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('orders.columns.plan') }}</th>
                 <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('orders.columns.amount') }}</th>
@@ -115,10 +117,11 @@ const reject = () => review(rejectTarget.value, 'reject')
             <tbody>
               <template v-if="loading && !items.length">
                 <tr v-for="i in 6" :key="i" class="border-b border-stone-700/20">
-                  <td v-for="c in 7" :key="c" class="px-4 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
+                  <td v-for="c in 8" :key="c" class="px-4 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
                 </tr>
               </template>
-              <tr v-for="p in items" :key="p.id" class="border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30">
+              <tr v-for="p in items" :key="p.id" class="cursor-pointer border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30" @click="openRow($event, `/users/${p.userId}`)">
+                <td class="px-4 py-3 text-xs tabular-nums text-stone-400">{{ rowId(p.id) }}</td>
                 <td class="px-4 py-3">
                   <NuxtLink :to="`/users/${p.userId}`" class="block truncate font-medium text-stone-100">{{ who(p) }}</NuxtLink>
                   <span v-if="p.displayName" class="text-xs text-stone-400" dir="ltr">{{ p.phone }}</span>

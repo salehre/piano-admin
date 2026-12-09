@@ -43,6 +43,9 @@ export function useAdminT() {
 
   const num = (value: number) => n(value)
 
+  /** شناسه‌ی ردیف (بدون جداکننده‌ی هزارگان) به رقم‌های زبان فعلی */
+  const rowId = (value: number) => new Intl.NumberFormat(locale.value, { useGrouping: false }).format(value)
+
   /** تاریخ و ساعت کوتاه؛ برای fa تقویم شمسی */
   function dateTime(iso: string): string {
     const date = new Date(iso)
@@ -58,5 +61,5 @@ export function useAdminT() {
     return formatDate(parsed, 'long')
   }
 
-  return { lang, at, num, errorText, dateTime, date }
+  return { lang, at, num, rowId, errorText, dateTime, date }
 }

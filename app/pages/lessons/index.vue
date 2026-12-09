@@ -1,5 +1,6 @@
 <script setup lang="ts">
-const { at, num } = useAdminT()
+const { at, num, rowId } = useAdminT()
+const { openRow } = useRowLink()
 const { isAdmin } = useAdminPermissions()
 const NuxtLink = resolveComponent('NuxtLink')
 const { items, loading, error, busy, load, move } = useLessonList()
@@ -36,6 +37,7 @@ const LOCALE_NAMES: Record<string, string> = { fa: 'FA', en: 'EN', ar: 'AR', tr:
           <thead class="border-b border-stone-700/40 text-xs text-stone-400">
             <tr>
               <th scope="col" class="w-16 px-4 py-3 text-start font-medium">{{ at('lessons.columns.order') }}</th>
+              <th scope="col" class="w-16 px-4 py-3 text-start font-medium">{{ at('common.id') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('lessons.columns.title') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('lessons.columns.steps') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('lessons.columns.languages') }}</th>
@@ -46,11 +48,12 @@ const LOCALE_NAMES: Record<string, string> = { fa: 'FA', en: 'EN', ar: 'AR', tr:
           <tbody>
             <template v-if="loading && !items.length">
               <tr v-for="i in 6" :key="i" class="border-b border-stone-700/20">
-                <td v-for="c in 6" :key="c" class="px-4 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
+                <td v-for="c in 7" :key="c" class="px-4 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
               </tr>
             </template>
-            <tr v-for="(l, index) in items" :key="l.id" class="border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30">
+            <tr v-for="(l, index) in items" :key="l.id" class="cursor-pointer border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30" @click="openRow($event, `/lessons/${l.id}`)">
               <td class="px-4 py-3 text-stone-400">{{ num(index + 1) }}</td>
+              <td class="px-4 py-3 text-xs tabular-nums text-stone-400">{{ rowId(l.id) }}</td>
               <td class="max-w-sm px-4 py-3">
                 <NuxtLink :to="`/lessons/${l.id}`" class="block truncate font-medium text-stone-100">{{ l.title }}</NuxtLink>
               </td>

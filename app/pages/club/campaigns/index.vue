@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { useClubCampaignsRepository } from '~/repositories/clubCampaigns'
 
-const { at, num, dateTime } = useAdminT()
+const { at, num, rowId, dateTime } = useAdminT()
+const { openRow } = useRowLink()
 const { isAdmin } = useAdminPermissions()
 const NuxtLink = resolveComponent('NuxtLink')
 const repo = useClubCampaignsRepository()
@@ -45,6 +46,7 @@ onMounted(() => {
         <table class="w-full min-w-176 text-sm" :class="loading && items.length > 0 ? 'opacity-60' : ''" :aria-busy="loading">
           <thead class="border-b border-stone-700/40 text-xs text-stone-400">
             <tr>
+              <th scope="col" class="w-16 px-4 py-3 text-start font-medium">{{ at('common.id') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('club.campaigns.columns.subject') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('club.campaigns.columns.status') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('club.campaigns.columns.recipients') }}</th>
@@ -56,10 +58,11 @@ onMounted(() => {
           <tbody>
             <template v-if="loading && !items.length">
               <tr v-for="i in 6" :key="i" class="border-b border-stone-700/20">
-                <td v-for="c in 6" :key="c" class="px-4 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
+                <td v-for="c in 7" :key="c" class="px-4 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
               </tr>
             </template>
-            <tr v-for="c in items" :key="c.id" class="border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30">
+            <tr v-for="c in items" :key="c.id" class="cursor-pointer border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30" @click="openRow($event, `/club/campaigns/${c.id}`)">
+              <td class="px-4 py-3 text-xs tabular-nums text-stone-400">{{ rowId(c.id) }}</td>
               <td class="max-w-md px-4 py-3">
                 <NuxtLink :to="`/club/campaigns/${c.id}`" class="block truncate font-medium text-stone-100">{{ c.subject }}</NuxtLink>
               </td>

@@ -2,7 +2,8 @@
 import { useNotify } from '~/composables/useNotify'
 import { useContactMessagesRepository } from '~/repositories/contactMessages'
 
-const { at, num, dateTime, errorText } = useAdminT()
+const { at, num, rowId, dateTime, errorText } = useAdminT()
+const { openRow } = useRowLink()
 const auth = useAdminAuth()
 const notify = useNotify()
 const repo = useContactMessagesRepository()
@@ -67,6 +68,7 @@ async function markAllRead() {
         <table class="w-full min-w-176 text-sm" :class="{ 'opacity-60': loading && items.length > 0 }" :aria-busy="loading">
           <thead class="border-b border-stone-700/40 text-xs text-stone-400">
             <tr>
+              <th scope="col" class="w-16 px-4 py-3 text-start font-medium">{{ at('common.id') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('messages.columns.sender') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('messages.columns.subject') }}</th>
               <th scope="col" class="px-4 py-3 text-start font-medium">{{ at('messages.columns.date') }}</th>
@@ -75,10 +77,11 @@ async function markAllRead() {
           <tbody>
             <template v-if="loading && !items.length">
               <tr v-for="i in 8" :key="i" class="border-b border-stone-700/20">
-                <td v-for="c in 3" :key="c" class="px-4 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
+                <td v-for="c in 4" :key="c" class="px-4 py-4"><div class="h-4 animate-pulse rounded bg-stone-800/60" /></td>
               </tr>
             </template>
-            <tr v-for="m in items" :key="m.id" class="border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30">
+            <tr v-for="m in items" :key="m.id" class="cursor-pointer border-b border-stone-700/20 transition-colors last:border-0 hover:bg-stone-800/30" @click="openRow($event, `/messages/${m.id}`)">
+              <td class="px-4 py-3 align-top text-xs tabular-nums text-stone-400">{{ rowId(m.id) }}</td>
               <td class="px-4 py-3 align-top">
                 <div class="flex items-start gap-2">
                   <span class="mt-1.5 size-2 shrink-0 rounded-full" :class="m.read ? 'bg-transparent' : 'bg-key-active'" aria-hidden="true" />
