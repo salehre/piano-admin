@@ -21,6 +21,7 @@
     "faq": "FAQ",
     "songs": "Practice songs",
     "lessons": "Lessons",
+    "analytics": "Traffic stats",
     "settings": "Settings"
   },
   "settings": {
@@ -118,6 +119,17 @@
         "noTranslation": "Fill in at least one language.",
         "invalidOrder": "The new order is not valid. Refresh the page and try again.",
         "tooMany": "You can have at most {max} questions."
+      },
+      "analytics": {
+        "invalid": "Invalid settings.",
+        "websiteId": "The website ID must look like xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.",
+        "baseUrl": "The server URL must start with http:// or https:// (e.g. https://analytics.example.com).",
+        "username": "Enter the username.",
+        "password": "Enter the password.",
+        "apiKey": "The API key is not valid.",
+        "notConfigured": "Set up the Umami connection in settings first.",
+        "authFailed": "Couldn't sign in to Umami. Check the username, password or API key.",
+        "upstream": "Umami didn't respond. Check the server URL and website ID."
       },
       "settings": {
         "trialDays": "Enter the trial length as a whole number of days from {min} to {max}.",
@@ -368,6 +380,47 @@
       "defaultValues": "Default: free {free}, premium {premium}",
       "resetDefaults": "Restore defaults",
       "saved": "Settings saved."
+    }
+  },
+  "analytics": {
+    "title": "Traffic stats",
+    "intro": "Site traffic from Umami: visitors, top pages, referrers and devices.",
+    "range": "Time range",
+    "ranges": { "24h": "Last 24 hours", "7d": "Last 7 days", "30d": "Last 30 days", "90d": "Last 90 days" },
+    "settingsLink": "Connection settings",
+    "notConfigured": "The Umami connection isn't set up yet. Enter your server address and login in settings.",
+    "goSettings": "Go to settings",
+    "active": "{count} visitors online",
+    "updatedAt": "Last updated: {time}",
+    "stats": { "visitors": "Visitors", "pageviews": "Pageviews", "visits": "Visits", "bounceRate": "Bounce rate", "avgTime": "Avg. visit time" },
+    "traffic": "Traffic over time",
+    "empty": "No data yet.",
+    "direct": "Direct",
+    "unknown": "Unknown",
+    "duration": { "s": "{s}s", "ms": "{m}m {s}s" },
+    "top": { "pages": "Top pages", "referrers": "Referrers", "countries": "Countries", "browsers": "Browsers", "devices": "Devices", "os": "Operating systems" },
+    "devices": { "desktop": "Desktop", "laptop": "Laptop", "mobile": "Mobile", "tablet": "Tablet" },
+    "settings": {
+      "back": "Back to traffic stats",
+      "title": "Umami settings",
+      "intro": "Connect the panel to Umami to show stats. Credentials are stored encrypted and never sent back to the browser.",
+      "connection": "Connection",
+      "connected": "Connected",
+      "notConnected": "Not configured",
+      "mode": "Umami type",
+      "modes": { "selfhosted": "My own server", "cloud": "Umami Cloud" },
+      "baseUrl": "Umami server URL",
+      "websiteId": "Website ID",
+      "websiteIdHint": "In Umami: Settings → Websites → your site → Edit; it's the same ID used in the site's tracking script.",
+      "username": "Username",
+      "password": "Password",
+      "passwordHint": "Enter the username and password of an Umami user (a view-only user is best).",
+      "apiKey": "API key",
+      "saved": "Umami settings saved.",
+      "test": "Test connection",
+      "testing": "Testing…",
+      "testOk": "Connected to Umami.",
+      "saveBeforeTest": "Save your changes first to test the connection."
     }
   },
   "gateways": {

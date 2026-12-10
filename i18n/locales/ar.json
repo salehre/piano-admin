@@ -21,6 +21,7 @@
     "faq": "الأسئلة الشائعة",
     "songs": "أغاني التمرين",
     "lessons": "الدروس",
+    "analytics": "إحصاءات الزيارات",
     "settings": "الإعدادات"
   },
   "settings": {
@@ -118,6 +119,17 @@
         "noTranslation": "املأ لغة واحدة على الأقل.",
         "invalidOrder": "الترتيب الجديد غير صالح. حدّث الصفحة وحاول مرة أخرى.",
         "tooMany": "يمكنك إضافة {max} سؤال كحد أقصى."
+      },
+      "analytics": {
+        "invalid": "الإعدادات غير صالحة.",
+        "websiteId": "يجب أن يكون معرّف الموقع بالشكل xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.",
+        "baseUrl": "يجب أن يبدأ عنوان الخادم بـ http:// أو https:// (مثل https://analytics.example.com).",
+        "username": "أدخل اسم المستخدم.",
+        "password": "أدخل كلمة المرور.",
+        "apiKey": "مفتاح API غير صالح.",
+        "notConfigured": "أعدّ الاتصال بـ Umami في الإعدادات أولًا.",
+        "authFailed": "تعذّر تسجيل الدخول إلى Umami. تحقق من اسم المستخدم أو كلمة المرور أو مفتاح API.",
+        "upstream": "لم يستجب Umami. تحقق من عنوان الخادم ومعرّف الموقع."
       },
       "settings": {
         "trialDays": "أدخل مدة الفترة التجريبية كعدد صحيح من الأيام بين {min} و{max}.",
@@ -368,6 +380,47 @@
       "defaultValues": "الافتراضي: مجاني {free}، بريميوم {premium}",
       "resetDefaults": "استعادة الافتراضي",
       "saved": "تم حفظ الإعدادات."
+    }
+  },
+  "analytics": {
+    "title": "إحصاءات الزيارات",
+    "intro": "إحصاءات زيارات الموقع من Umami: الزوار والصفحات الأكثر زيارة ومصادر الدخول والأجهزة.",
+    "range": "الفترة الزمنية",
+    "ranges": { "24h": "آخر 24 ساعة", "7d": "آخر 7 أيام", "30d": "آخر 30 يومًا", "90d": "آخر 90 يومًا" },
+    "settingsLink": "إعدادات الاتصال",
+    "notConfigured": "لم يتم إعداد الاتصال بـ Umami بعد. أدخل عنوان الخادم وبيانات الدخول في الإعدادات.",
+    "goSettings": "الذهاب إلى الإعدادات",
+    "active": "{count} زائر متصل الآن",
+    "updatedAt": "آخر تحديث: {time}",
+    "stats": { "visitors": "الزوار", "pageviews": "مشاهدات الصفحات", "visits": "الجلسات", "bounceRate": "معدل الارتداد", "avgTime": "متوسط مدة الزيارة" },
+    "traffic": "حركة الزيارات",
+    "empty": "لا توجد بيانات بعد.",
+    "direct": "دخول مباشر",
+    "unknown": "غير معروف",
+    "duration": { "s": "{s} ث", "ms": "{m} د و {s} ث" },
+    "top": { "pages": "الصفحات الأكثر زيارة", "referrers": "مصادر الدخول", "countries": "الدول", "browsers": "المتصفحات", "devices": "الأجهزة", "os": "أنظمة التشغيل" },
+    "devices": { "desktop": "حاسوب", "laptop": "لابتوب", "mobile": "جوال", "tablet": "جهاز لوحي" },
+    "settings": {
+      "back": "العودة إلى إحصاءات الزيارات",
+      "title": "إعدادات Umami",
+      "intro": "اربط اللوحة بـ Umami لعرض الإحصاءات. تُحفظ بيانات الدخول مشفّرة ولا تُرسل إلى المتصفح أبدًا.",
+      "connection": "الاتصال",
+      "connected": "متصل",
+      "notConnected": "غير مُعدّ",
+      "mode": "نوع Umami",
+      "modes": { "selfhosted": "خادمي الخاص", "cloud": "Umami Cloud" },
+      "baseUrl": "عنوان خادم Umami",
+      "websiteId": "معرّف الموقع (Website ID)",
+      "websiteIdHint": "في Umami: Settings ← Websites ← موقعك ← Edit؛ وهو نفس المعرّف في سكربت التتبع.",
+      "username": "اسم المستخدم",
+      "password": "كلمة المرور",
+      "passwordHint": "أدخل اسم المستخدم وكلمة المرور لمستخدم في Umami (يُفضّل مستخدم للعرض فقط).",
+      "apiKey": "مفتاح API",
+      "saved": "تم حفظ إعدادات Umami.",
+      "test": "اختبار الاتصال",
+      "testing": "جارٍ الاختبار…",
+      "testOk": "تم الاتصال بـ Umami.",
+      "saveBeforeTest": "احفظ التغييرات أولًا لاختبار الاتصال."
     }
   },
   "gateways": {

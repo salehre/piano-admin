@@ -107,19 +107,19 @@ const dash = (v: string | number | null | undefined) => (v === null || v === und
           <dl class="mt-5 grid grid-cols-2 gap-3 border-t border-stone-700/30 pt-4 text-sm">
             <div>
               <dt class="text-xs text-stone-400">{{ at('users.detail.profile.nationalId') }}</dt>
-              <dd class="mt-0.5 text-stone-100" dir="ltr">{{ isAdmin ? dash(user.nationalId) : at('users.detail.profile.adminOnly') }}</dd>
+              <dd class="mt-2.5 text-stone-100" >{{ isAdmin ? dash(user.nationalId) : at('users.detail.profile.adminOnly') }}</dd>
             </div>
             <div>
               <dt class="text-xs text-stone-400">{{ at('users.detail.profile.yearsPlaying') }}</dt>
-              <dd class="mt-0.5 text-stone-100">{{ user.yearsPlaying === null ? '—' : num(user.yearsPlaying) }}</dd>
+              <dd class="mt-2.5 text-stone-100">{{ user.yearsPlaying === null ? '—' : num(user.yearsPlaying) }}</dd>
             </div>
             <div>
               <dt class="text-xs text-stone-400">{{ at('users.detail.recordings') }}</dt>
-              <dd class="mt-0.5 text-stone-100">{{ num(user.recordings) }}</dd>
+              <dd class="mt-2.5 text-stone-100">{{ num(user.recordings) }}</dd>
             </div>
             <div class="col-span-2">
               <dt class="text-xs text-stone-400">{{ at('users.detail.profile.address') }}</dt>
-              <dd class="mt-0.5 whitespace-pre-line break-words text-stone-100">{{ isAdmin ? dash(user.address) : at('users.detail.profile.adminOnly') }}</dd>
+              <dd class="mt-2.5 whitespace-pre-line wrap-break-word text-stone-100">{{ isAdmin ? dash(user.address) : at('users.detail.profile.adminOnly') }}</dd>
             </div>
           </dl>
         </UiCard>
