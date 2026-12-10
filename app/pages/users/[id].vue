@@ -4,7 +4,7 @@ import type { UserStatus } from '~/utils/adminAccess'
 const route = useRoute()
 const { at, num, dateTime } = useAdminT()
 const { isAdmin } = useAdminPermissions()
-const { user, loading, error, notFound, form, busy, isSelf, load, save, grant, revoke, remove } = useUserDetail(String(route.params.id))
+const { user, loading, error, notFound, form, busy, isSelf, load, save, grant, revoke, removeAvatar, remove } = useUserDetail(String(route.params.id))
 
 useHead({ title: () => user.value?.displayName || user.value?.phone || at('users.title') })
 onMounted(load)
@@ -19,6 +19,7 @@ const PRESET_DAYS = [30, 90, 365] as const
 const customDays = ref('30')
 const revokeOpen = ref(false)
 const deleteOpen = ref(false)
+const avatarOpen = ref(false)
 
 const displayName = computed(() => user.value?.displayName || user.value?.phone || '')
 const isPremium = computed(() => user.value?.subscription.plan === 'premium')
@@ -53,9 +54,7 @@ const dash = (v: string | number | null | undefined) => (v === null || v === und
     <template v-else-if="user">
       <!-- سربرگ کاربر -->
       <UiCard surface="panel" radius="1.25rem" class="flex flex-wrap items-center gap-4 p-5 sm:p-6">
-        <span class="grid size-14 shrink-0 place-items-center rounded-full bg-stone-800/70 text-xl font-semibold text-key-active" aria-hidden="true">
-          {{ displayName.charAt(0) }}
-        </span>
+        <UsersAvatar :user-id="user.id" :name="displayName" :has-avatar="user.hasAvatar" :version="user.avatarVersion" size-class="size-14" />
         <div class="min-w-0 flex-1">
           <h1 class="truncate text-xl font-bold text-stone-50">{{ user.displayName || '—' }}</h1>
           <p class="mt-1 text-sm text-stone-300" dir="ltr">{{ user.phone }}</p>
@@ -107,6 +106,10 @@ const dash = (v: string | number | null | undefined) => (v === null || v === und
 
           <dl class="mt-5 grid grid-cols-2 gap-3 border-t border-stone-700/30 pt-4 text-sm">
             <div>
+              <dt class="text-xs text-stone-400">{{ at('users.detail.profile.nationalId') }}</dt>
+              <dd class="mt-0.5 text-stone-100" dir="ltr">{{ isAdmin ? dash(user.nationalId) : at('users.detail.profile.adminOnly') }}</dd>
+            </div>
+            <div>
               <dt class="text-xs text-stone-400">{{ at('users.detail.profile.yearsPlaying') }}</dt>
               <dd class="mt-0.5 text-stone-100">{{ user.yearsPlaying === null ? '—' : num(user.yearsPlaying) }}</dd>
             </div>
@@ -114,10 +117,26 @@ const dash = (v: string | number | null | undefined) => (v === null || v === und
               <dt class="text-xs text-stone-400">{{ at('users.detail.recordings') }}</dt>
               <dd class="mt-0.5 text-stone-100">{{ num(user.recordings) }}</dd>
             </div>
+            <div class="col-span-2">
+              <dt class="text-xs text-stone-400">{{ at('users.detail.profile.address') }}</dt>
+              <dd class="mt-0.5 whitespace-pre-line break-words text-stone-100">{{ isAdmin ? dash(user.address) : at('users.detail.profile.adminOnly') }}</dd>
+            </div>
           </dl>
         </UiCard>
 
         <div class="space-y-5">
+          <!-- عکس پروفایل -->
+          <UiCard surface="panel" radius="1.25rem" class="p-5 sm:p-6">
+            <h2 class="text-lg font-semibold text-stone-50">{{ at('users.detail.avatar.title') }}</h2>
+            <div class="mt-4 flex flex-wrap items-center gap-4">
+              <UsersAvatar :user-id="user.id" :name="displayName" :has-avatar="user.hasAvatar" :version="user.avatarVersion" size-class="size-32" />
+              <div class="min-w-0 flex-1 space-y-3">
+                <p class="text-sm text-stone-300">{{ user.hasAvatar ? at('users.detail.avatar.has') : at('users.detail.avatar.none') }}</p>
+                <UiButton v-if="isAdmin && user.hasAvatar" variant="danger" size="sm" :disabled="busy" @click="avatarOpen = true">{{ at('users.detail.avatar.remove') }}</UiButton>
+              </div>
+            </div>
+          </UiCard>
+
           <!-- اشتراک -->
           <UiCard surface="panel" radius="1.25rem" class="p-5 sm:p-6">
             <h2 class="text-lg font-semibold text-stone-50">{{ at('users.detail.subscription.title') }}</h2>
@@ -164,6 +183,14 @@ const dash = (v: string | number | null | undefined) => (v === null || v === und
         :cancel-label="at('common.cancel')"
         :confirm-label="at('users.detail.subscription.revoke')"
         @confirm="revoke"
+      />
+      <UiConfirmDialog
+        v-model:open="avatarOpen"
+        :title="at('users.detail.avatar.removeTitle')"
+        :message="at('users.detail.avatar.removeMessage')"
+        :cancel-label="at('common.cancel')"
+        :confirm-label="at('users.detail.avatar.remove')"
+        @confirm="removeAvatar"
       />
       <UiConfirmDialog
         v-model:open="deleteOpen"

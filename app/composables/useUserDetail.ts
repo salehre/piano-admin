@@ -80,10 +80,12 @@ export function useUserDetail(id: string) {
 
   const revoke = () => run(() => repo.revokePremium(id), at('users.detail.subscription.revoked'), (d) => apply(d.user))
 
+  const removeAvatar = () => run(() => repo.removeAvatar(id), at('users.detail.avatar.removed'), (d) => apply(d.user))
+
   async function remove() {
     const ok = await run(() => repo.remove(id), at('users.detail.danger.deleted'))
     if (ok) await navigateTo('/users')
   }
 
-  return { user, loading, error, notFound, form, busy, isSelf, load, save, grant, revoke, remove }
+  return { user, loading, error, notFound, form, busy, isSelf, load, save, grant, revoke, removeAvatar, remove }
 }

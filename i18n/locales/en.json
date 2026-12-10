@@ -266,10 +266,22 @@
         "email": "Email",
         "country": "Country",
         "yearsPlaying": "Years playing",
+        "nationalId": "National ID",
+        "address": "Address",
+        "adminOnly": "Admins only",
         "status": "Role",
         "ownStatusHint": "You cannot change your own role.",
         "readOnly": "You can view this profile but not edit it.",
         "saved": "Changes saved."
+      },
+      "avatar": {
+        "title": "Profile photo",
+        "has": "The user uploaded this photo to their profile.",
+        "none": "The user has not uploaded a profile photo.",
+        "remove": "Remove photo",
+        "removeTitle": "Remove profile photo",
+        "removeMessage": "This user's profile photo will be deleted and will no longer show on the site. This can't be undone.",
+        "removed": "Profile photo removed."
       },
       "subscription": {
         "title": "Subscription",

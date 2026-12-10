@@ -95,9 +95,7 @@ const initial = (name: string, phone: string) => (name.trim() || phone).charAt(0
               <td class="px-4 py-3 text-xs tabular-nums text-stone-400">{{ rowId(u.id) }}</td>
               <td class="px-4 py-3">
                 <NuxtLink :to="`/users/${u.id}`" class="flex items-center gap-3">
-                  <span class="grid size-9 shrink-0 place-items-center rounded-full bg-stone-800/70 text-sm font-semibold text-key-active" aria-hidden="true">
-                    {{ initial(u.displayName, u.phone) }}
-                  </span>
+                  <UsersAvatar :user-id="u.id" :name="initial(u.displayName, u.phone)" :has-avatar="u.hasAvatar" :version="u.avatarVersion" size-class="size-9" text-class="text-sm" />
                   <span class="min-w-0">
                     <span class="block truncate font-medium text-stone-100">{{ u.displayName || '—' }}</span>
                     <span v-if="u.email" class="block truncate text-xs text-stone-400" dir="ltr">{{ u.email }}</span>

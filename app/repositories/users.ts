@@ -18,12 +18,18 @@ export interface AdminUserRow {
   phoneVerified: boolean
   createdAt: string
   subscription: UserSubscription
+  hasAvatar: boolean
+  /** نسخه‌ی عکس برای کش مرورگر؛ بدون عکس null */
+  avatarVersion: string | null
 }
 
 export interface AdminUserDetail extends AdminUserRow {
   country: string
   yearsPlaying: number | null
   recordings: number
+  /** کد ملی و آدرس فقط برای ادمین پر می‌شن (پشتیبان خالی می‌بینه) */
+  nationalId: string
+  address: string
 }
 
 export interface ListMeta {
@@ -70,5 +76,15 @@ export function useUsersRepository() {
     remove: (id: string | number) => api.delete<null>(`/users/${id}`),
     grantPremium: (id: string | number, days: number) => api.put<{ user: AdminUserDetail }>(`/users/${id}/subscription`, { days }),
     revokePremium: (id: string | number) => api.delete<{ user: AdminUserDetail }>(`/users/${id}/subscription`),
+    removeAvatar: (id: string | number) => api.delete<{ user: AdminUserDetail }>(`/users/${id}/avatar`),
+    /** عکس پروفایل به‌صورت Blob (فایل پشت نشست ادمینه، پس مستقیم توی <img src> نمی‌شه گذاشتش)؛ null یعنی عکسی نیست یا خطا */
+    async avatarBlob(id: string | number): Promise<Blob | null> {
+      try {
+        const base = String(useRuntimeConfig().public.apiBase).replace(/\/+$/, '')
+        return await $fetch<Blob>(`${base}/api/admin/users/${id}/avatar`, { credentials: 'include', responseType: 'blob' })
+      } catch {
+        return null
+      }
+    },
   }
 }
