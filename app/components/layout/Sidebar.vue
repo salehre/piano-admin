@@ -61,18 +61,32 @@ async function logout() {
               <path d="m6 9 6 6 6-6" />
             </svg>
           </button>
-          <div v-show="isOpen(item.path)" :id="`nav-group-${item.path}`" class="mt-1 space-y-1 ps-8">
-            <NuxtLink
-              v-for="child in item.children"
-              :key="child.path"
-              :to="child.path"
-              class="block rounded-s-none rounded-e-4xl px-3 py-2.5 text-sm transition-colors"
-              :class="isActive(child.path) ? 'bg-stone-800/70 text-key-active' : 'text-stone-300 hover:bg-stone-800/50 hover:text-stone-50'"
-              :aria-current="isActive(child.path) ? 'page' : undefined"
-              @click="open = false"
-            >
-              {{ at(child.label) }}
-            </NuxtLink>
+          <!-- باز و بسته شدن با انیمیشن: ارتفاع از 0fr به 1fr می‌ره (بدون نیاز به ارتفاع ثابت). inert وقتی بسته‌ست، لینک‌های پنهان رو از دسترس کیبورد و صفحه‌خوان خارج می‌کنه -->
+          <div
+            :id="`nav-group-${item.path}`"
+            class="grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none"
+            :class="isOpen(item.path) ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'"
+            :inert="!isOpen(item.path)"
+          >
+            <div class="overflow-hidden">
+              <div class="mt-1 space-y-1 ps-8">
+                <NuxtLink
+                  v-for="(child, i) in item.children"
+                  :key="child.path"
+                  :to="child.path"
+                  class="block rounded-xl px-3 py-2.5 text-sm transition-[color,background-color,transform,opacity] duration-300 motion-reduce:transition-none"
+                  :class="[
+                    isActive(child.path) ? 'bg-stone-800/70 text-key-active' : 'text-stone-300 hover:bg-stone-800/50 hover:text-stone-50',
+                    isOpen(item.path) ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0',
+                  ]"
+                  :style="{ transitionDelay: isOpen(item.path) ? `${i * 50}ms` : '0ms' }"
+                  :aria-current="isActive(child.path) ? 'page' : undefined"
+                  @click="open = false"
+                >
+                  {{ at(child.label) }}
+                </NuxtLink>
+              </div>
+            </div>
           </div>
         </div>
 
