@@ -40,7 +40,7 @@ async function logout() {
       </div>
     </div>
 
-    <nav class="flex-1 space-y-1" :aria-label="at('nav.menu')">
+    <nav class="sidebar-nav -mx-2 min-h-0 flex-1 scrollbar-gutter-stable overflow-y-auto px-2 space-y-1 overscroll-contain" :aria-label="at('nav.menu')">
       <template v-for="item in nav" :key="item.path">
         <div v-if="item.children">
           <button

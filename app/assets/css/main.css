@@ -107,6 +107,31 @@ body {
   background: #e0a526;
 }
 
+.sidebar-nav {
+  scrollbar-width: thin;
+  scrollbar-color: #6f523c transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.sidebar-nav::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+
 @layer components {
   .glass-card {
     --glass-radius: 28px;
