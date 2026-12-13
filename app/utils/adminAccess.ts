@@ -88,6 +88,18 @@ export const ADMIN_NAV: readonly AdminNavItem[] = [
     roles: ['admin'],
   },
   {
+    path: '/site',
+    label: 'nav.site',
+    icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    roles: ['admin'],
+    children: [
+      { path: '/site/contact', label: 'nav.siteContact' },
+      { path: '/site/terms', label: 'nav.pageTerms' },
+      { path: '/site/privacy', label: 'nav.pagePrivacy' },
+      { path: '/site/about', label: 'nav.pageAbout' },
+    ],
+  },
+  {
     path: '/songs',
     label: 'nav.songs',
     icon: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',

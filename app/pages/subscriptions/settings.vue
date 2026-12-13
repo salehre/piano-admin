@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const { at, num } = useAdminT()
 const { isAdmin } = useAdminPermissions()
-const { info, loading, error, busy, form, errors, dirty, load, save, resetToDefaults } = usePlanSettingsForm()
+const { info, loading, error, busy, form, freeForm, errors, dirty, load, save, resetToDefaults, toggleFree } = usePlanSettingsForm()
 
 useHead({ title: () => at('subscriptions.settings.title') })
 // پشتیبان این صفحه رو نمی‌بینه (سرور هم ردش می‌کنه)؛ درخواستی هم نمی‌زنیم
@@ -10,6 +10,8 @@ onMounted(() => {
 })
 
 const defaults = computed(() => info.value?.defaults)
+// ساز پیش‌فرض سایت؛ همیشه برای پلن رایگان باز می‌مونه
+const DEFAULT_INSTRUMENT = 'grand'
 const limits = computed(() => info.value?.limits)
 </script>
 
@@ -80,6 +82,61 @@ const limits = computed(() => info.value?.limits)
           {{ at('subscriptions.settings.recordingsHint', { min: num(limits.recordings.min), max: num(limits.recordings.max) }) }}
           {{ at('subscriptions.settings.defaultValues', { free: num(defaults.recordingsFree), premium: num(defaults.recordingsPremium) }) }}
         </p>
+      </UiCard>
+
+      <UiCard surface="panel" radius="1.25rem" class="space-y-5 p-5 sm:p-6">
+        <div>
+          <h2 class="text-lg font-semibold text-stone-50">{{ at('subscriptions.settings.freeTitle') }}</h2>
+          <p class="mt-1 text-sm text-stone-400">{{ at('subscriptions.settings.freeIntro') }}</p>
+        </div>
+
+        <div>
+          <UiTextField v-model="freeForm.lessons" :label="at('subscriptions.settings.freeLessons')" inputmode="numeric" ltr autocomplete="off" :error="errors.freeLessons" class="max-w-xs" />
+          <p class="mt-1.5 text-xs text-stone-400">
+            {{ at('subscriptions.settings.freeLessonsHint', { min: num(limits.freeLessons.min), max: num(limits.freeLessons.max) }) }}
+            {{ at('subscriptions.settings.defaultValue', { value: num(defaults.free.lessons) }) }}
+          </p>
+        </div>
+
+        <fieldset class="space-y-3">
+          <legend class="text-sm font-medium text-stone-100">{{ at('subscriptions.settings.freeEarModes') }}</legend>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <UiCheckbox
+              v-for="m in limits.earModes"
+              :key="m"
+              :model-value="freeForm.earModes.includes(m)"
+              :label="at(`subscriptions.settings.earModes.${m}`)"
+              @update:model-value="toggleFree('earModes', m, $event)"
+            />
+          </div>
+          <p class="text-xs text-stone-400">{{ at('subscriptions.settings.freeEarModesHint') }}</p>
+        </fieldset>
+
+        <fieldset class="space-y-3">
+          <legend class="text-sm font-medium text-stone-100">{{ at('subscriptions.settings.freeInstruments') }}</legend>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <UiCheckbox
+              v-for="i in limits.instruments"
+              :key="i"
+              :model-value="freeForm.instruments.includes(i)"
+              :label="at(`subscriptions.settings.instruments.${i}`)"
+              :disabled="i === DEFAULT_INSTRUMENT"
+              @update:model-value="toggleFree('instruments', i, $event)"
+            />
+          </div>
+          <p class="text-xs text-stone-400">{{ at('subscriptions.settings.freeInstrumentsHint') }}</p>
+          <p v-if="errors.freeInstruments" class="text-sm text-red-400" role="alert">{{ errors.freeInstruments }}</p>
+        </fieldset>
+
+        <fieldset class="space-y-3">
+          <legend class="text-sm font-medium text-stone-100">{{ at('subscriptions.settings.freeSoundTools') }}</legend>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <UiCheckbox v-model="freeForm.reverb" :label="at('subscriptions.settings.freeReverb')" />
+            <UiCheckbox v-model="freeForm.transpose" :label="at('subscriptions.settings.freeTranspose')" />
+          </div>
+        </fieldset>
+
+        <p class="text-xs text-stone-400">{{ at('subscriptions.settings.freeNote') }}</p>
       </UiCard>
 
       <div class="flex flex-wrap items-center gap-3">

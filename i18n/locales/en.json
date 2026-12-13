@@ -19,6 +19,11 @@
     "club": "Club",
     "blog": "Blog",
     "faq": "FAQ",
+    "site": "Site content",
+    "siteContact": "Contact info",
+    "pageTerms": "Terms",
+    "pagePrivacy": "Privacy policy",
+    "pageAbout": "About us",
     "songs": "Practice songs",
     "lessons": "Lessons",
     "analytics": "Traffic stats",
@@ -120,6 +125,21 @@
         "invalidOrder": "The new order is not valid. Refresh the page and try again.",
         "tooMany": "You can have at most {max} questions."
       },
+      "site": {
+        "email": "Enter a valid email address (up to {max} characters) or leave it empty.",
+        "phone": "Enter a valid phone number (digits, spaces, dashes, and an optional + at the start) or leave it empty.",
+        "map": "Enter the latitude (-90 to 90) and the longitude (-180 to 180) as numbers.",
+        "socialUrl": "The {name} link must be a full address starting with https:// (up to {max} characters), or empty."
+      },
+      "pages": {
+        "notFound": "This page does not exist.",
+        "invalid": "The submitted data is not valid.",
+        "date": "Enter a valid last-updated date.",
+        "localeIncomplete": "The {locale} text is incomplete: fill in every field, or clear that whole language to use the site's default text.",
+        "tooLong": "A text in the {locale} version is too long (at most {max} characters).",
+        "tooManySections": "A page can have at most {max} sections.",
+        "tooManyItems": "A section can have at most {max} bullet points."
+      },
       "analytics": {
         "invalid": "Invalid settings.",
         "websiteId": "The website ID must look like xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.",
@@ -134,7 +154,11 @@
       "settings": {
         "trialDays": "Enter the trial length as a whole number of days from {min} to {max}.",
         "recordings": "Enter the recordings limit as a whole number from {min} to {max}.",
-        "recordingsOrder": "The premium limit cannot be lower than the free limit."
+        "recordingsOrder": "The premium limit cannot be lower than the free limit.",
+        "freeInvalid": "The free plan features are not valid.",
+        "freeLessons": "Enter the number of free lessons as a whole number from {min} to {max}.",
+        "freeEarModes": "Choose ear-training modes from the list.",
+        "freeInstruments": "Choose instruments from the list. The grand piano always stays free."
       },
       "campaign": {
         "notFound": "This email does not exist.",
@@ -379,7 +403,33 @@
       "defaultValue": "Default: {value}",
       "defaultValues": "Default: free {free}, premium {premium}",
       "resetDefaults": "Restore defaults",
-      "saved": "Settings saved."
+      "saved": "Settings saved.",
+      "freeTitle": "Free plan features",
+      "freeIntro": "What the site unlocks for free users. These locks are applied on the site itself and shown on the pricing page. Premium users always get everything.",
+      "freeLessons": "Free lessons",
+      "freeLessonsHint": "How many lessons, counted from the first, are open for free. 0 locks every lesson.",
+      "freeEarModes": "Free ear-training modes",
+      "freeEarModesHint": "Leave all unticked to make ear training premium-only.",
+      "freeInstruments": "Free instruments",
+      "freeInstrumentsHint": "The grand piano is the default sound of the site, so it always stays free.",
+      "freeSoundTools": "Free sound tools",
+      "freeReverb": "Reverb",
+      "freeTranspose": "Transpose",
+      "freeNote": "Changes appear the next time a visitor loads the site.",
+      "earModes": {
+        "interval": "Intervals",
+        "chord": "Chords",
+        "scale": "Scales",
+        "note": "Note names",
+        "progression": "Chord progressions"
+      },
+      "instruments": {
+        "grand": "Grand piano",
+        "electric": "Electric piano",
+        "organ": "Organ",
+        "pad": "Synth pad",
+        "musicbox": "Music box"
+      }
     }
   },
   "analytics": {
@@ -899,6 +949,83 @@
       "created": "Question created.",
       "saved": "Question saved.",
       "deleted": "Question deleted."
+    }
+  },
+  "site": {
+    "contact": {
+      "title": "Contact info",
+      "intro": "The email, phone, map location and social links shown on the site's contact page and footer.",
+      "detailsTitle": "Email and phone",
+      "detailsHint": "Leave a field empty to hide it from the site.",
+      "email": "Email",
+      "phone": "Phone",
+      "mapTitle": "Map location",
+      "mapHint": "The point shown on the contact page map (decimal degrees, e.g. 36.4525 and 52.3490).",
+      "lat": "Latitude",
+      "lng": "Longitude",
+      "mapPreview": "Preview on the map",
+      "socialsTitle": "Social links",
+      "socialsHint": "Full addresses starting with https://. A link left empty is not shown in the site footer.",
+      "socials": {
+        "telegram": "Telegram",
+        "instagram": "Instagram",
+        "github": "GitHub",
+        "reddit": "Reddit",
+        "x": "X (Twitter)",
+        "youtube": "YouTube",
+        "linkedin": "LinkedIn"
+      },
+      "saved": "Contact info saved."
+    },
+    "pages": {
+      "names": {
+        "terms": "Terms and conditions",
+        "privacy": "Privacy policy",
+        "about": "About us"
+      },
+      "intros": {
+        "terms": "The text of the site's terms page, in each language.",
+        "privacy": "The text of the site's privacy page, in each language.",
+        "about": "The text of the site's About page, in each language. The layout and icons are fixed; only the texts change."
+      },
+      "dateTitle": "Last updated",
+      "date": "Last updated date",
+      "dateHint": "Shown at the top of the page. Change it when you make a real change to the terms.",
+      "contentTitle": "Content by language",
+      "contentHint": "A language you leave completely empty is not saved: the site shows its built-in text for it.",
+      "langFilled": "Has content",
+      "clearLocale": "Use default text",
+      "clearTitle": "Use the default text?",
+      "clearMessage": "The {language} text will be cleared. After you save, the site shows its built-in text for this language.",
+      "clearConfirm": "Clear",
+      "title": "Title",
+      "subtitle": "Subtitle",
+      "intro": "Introduction",
+      "introHint": "Shown under the title.",
+      "sections": "Sections",
+      "section": "Section {n}",
+      "sectionTitle": "Section title",
+      "sectionText": "Text",
+      "sectionItems": "Bullet points (optional)",
+      "sectionItemsHint": "One point per line. They appear as a list under the text.",
+      "addSection": "Add section",
+      "noSections": "No sections yet.",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "paragraph": "Paragraph {n}",
+      "feature": "Feature {n}",
+      "value": "Value {n}",
+      "itemTitle": "Title",
+      "itemText": "Text",
+      "aboutGroups": {
+        "header": "Page header",
+        "story": "Our story",
+        "features": "Features",
+        "values": "Values",
+        "creator": "About the creator",
+        "cta": "Call to action"
+      },
+      "saved": "Page saved."
     }
   },
   "api": {
