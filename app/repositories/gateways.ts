@@ -48,6 +48,9 @@ export interface PaymentRow {
   provider: PaymentProvider
   period: 'monthly' | 'yearly'
   amount: number
+  /** مبلغ قبل از تخفیف و کد تخفیفِ استفاده‌شده (فقط وقتی کد تخفیف به کار رفته) */
+  originalAmount?: number | null
+  couponCode?: string | null
   status: PaymentStatus
   refId: string | null
   error: string | null

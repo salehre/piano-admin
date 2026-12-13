@@ -24,6 +24,7 @@
     "pageTerms": "Terms",
     "pagePrivacy": "Privacy policy",
     "pageAbout": "About us",
+    "coupons": "Discount codes",
     "songs": "Practice songs",
     "lessons": "Lessons",
     "analytics": "Traffic stats",
@@ -139,6 +140,21 @@
         "tooLong": "A text in the {locale} version is too long (at most {max} characters).",
         "tooManySections": "A page can have at most {max} sections.",
         "tooManyItems": "A section can have at most {max} bullet points."
+      },
+      "coupons": {
+        "notFound": "This discount code does not exist.",
+        "code": "The code must be {min} to {max} characters: English letters, digits, - or _.",
+        "type": "Choose the discount type.",
+        "valuePercent": "Enter the discount percent as a whole number from {min} to {max}.",
+        "valueFixed": "Enter the discount amount in Toman, from {min} to {max}.",
+        "period": "Choose which billing period the code works for.",
+        "maxUses": "Enter the total number of uses as a whole number up to {max}, or leave it empty for no limit.",
+        "perUser": "Enter how many times one user can use the code (1 to {max}).",
+        "dates": "The dates are not valid. The end date cannot be before the start date.",
+        "invalid": "The submitted data is not valid.",
+        "note": "The note can be at most {max} characters.",
+        "codeTaken": "Another discount code already uses this code.",
+        "codeLocked": "This code has already been used in a payment, so its code can't be changed. You can still change everything else."
       },
       "analytics": {
         "invalid": "Invalid settings.",
@@ -537,6 +553,7 @@
     "intro": "Every subscription payment is recorded here. If a user paid but their subscription was not activated, confirm the order to activate or extend their plan.",
     "pendingHint": "Pending orders are either unfinished payments or ones where the bank's return never reached the server. Check the payment in the bank panel before confirming.",
     "toman": "Toman",
+    "coupon": "Code {code} · was {original}",
     "searchLabel": "Search",
     "searchPlaceholder": "Name, phone or reference code",
     "filters": {
@@ -1026,6 +1043,78 @@
         "cta": "Call to action"
       },
       "saved": "Page saved."
+    }
+  },
+  "coupons": {
+    "title": "Discount codes",
+    "hint": "Codes users can enter on the pricing page to pay less for a Premium subscription.",
+    "new": "New code",
+    "empty": "No discount codes yet.",
+    "percentOff": "{value}% off",
+    "fixedOff": "{value} off",
+    "noRange": "No time limit",
+    "until": "Until {date}",
+    "from": "From {date}",
+    "columns": {
+      "code": "Code",
+      "discount": "Discount",
+      "validity": "Valid",
+      "uses": "Uses",
+      "saved": "Discount given",
+      "status": "Status"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Disabled",
+      "scheduled": "Scheduled",
+      "expired": "Expired",
+      "exhausted": "Used up"
+    },
+    "types": {
+      "percent": "Percent",
+      "fixed": "Fixed amount"
+    },
+    "periods": {
+      "any": "Monthly and yearly",
+      "monthly": "Monthly only",
+      "yearly": "Yearly only"
+    },
+    "form": {
+      "back": "Back to discount codes",
+      "newTitle": "New discount code",
+      "editTitle": "Edit discount code",
+      "usage": "Used in {used} successful payments, {saved} Toman of discount given.",
+      "codeSection": "Code",
+      "code": "Code",
+      "codeHint": "{min} to {max} characters: English letters, digits, - and _. Users can type it in any letter case.",
+      "generate": "Random code",
+      "note": "Note (only you see it)",
+      "noteHint": "For example the campaign name.",
+      "discountSection": "Discount",
+      "type": "Discount type",
+      "valuePercent": "Percent",
+      "valueFixed": "Amount (Toman)",
+      "valuePercentHint": "A whole number from {min} to {max}.",
+      "valueFixedHint": "At least {min} Toman.",
+      "period": "Works for",
+      "periodHint": "The code is refused for the other billing period.",
+      "minimumNote": "The final price never goes below {min} Toman, because the bank gateway doesn't accept less.",
+      "limitsSection": "Limits",
+      "maxUses": "Total uses",
+      "maxUsesHint": "Empty means unlimited.",
+      "perUser": "Uses per user",
+      "perUserHint": "How many times one user can use this code.",
+      "startsOn": "Starts on",
+      "startsOnHint": "Empty means it works from now.",
+      "expiresOn": "Ends on",
+      "expiresOnHint": "Empty means it never expires. The code works through the end of this day.",
+      "clearDate": "Clear the date",
+      "isActive": "Code is active",
+      "created": "Discount code created.",
+      "saved": "Discount code saved.",
+      "deleted": "Discount code deleted.",
+      "deleteTitle": "Delete this code?",
+      "deleteMessage": "The code {code} will stop working. Past payments keep it in their record."
     }
   },
   "api": {

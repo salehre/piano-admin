@@ -88,6 +88,12 @@ export const ADMIN_NAV: readonly AdminNavItem[] = [
     roles: ['admin'],
   },
   {
+    path: '/coupons',
+    label: 'nav.coupons',
+    icon: '<path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><path d="M7 7h.01"/>',
+    roles: ['admin'],
+  },
+  {
     path: '/site',
     label: 'nav.site',
     icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',

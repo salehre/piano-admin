@@ -130,7 +130,12 @@ const reject = () => review(rejectTarget.value, 'reject')
                   {{ at(`orders.periods.${p.period}`) }}
                   <span class="block text-stone-400">{{ at(`gateways.payment.providers.${p.provider}`) }}</span>
                 </td>
-                <td class="px-4 py-3 tabular-nums text-stone-200">{{ toman(p.amount) }}</td>
+                <td class="px-4 py-3 tabular-nums text-stone-200">
+                  {{ toman(p.amount) }}
+                  <span v-if="p.couponCode" class="block text-xs text-stone-400">
+                    {{ at('orders.coupon', { code: p.couponCode, original: toman(p.originalAmount ?? p.amount) }) }}
+                  </span>
+                </td>
                 <td class="px-4 py-3">
                   <UiBadge :tone="STATUS_TONES[p.status]">{{ at(`orders.status.${p.status}`) }}</UiBadge>
                   <p v-if="p.reviewedBy" class="mt-1 max-w-48 truncate text-xs text-stone-400" :title="p.reviewedBy">{{ at('orders.reviewedBy', { name: p.reviewedBy }) }}</p>
