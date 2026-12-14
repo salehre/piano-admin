@@ -37,7 +37,6 @@ const { who, statusLabel, initial } = useCurrentAdmin()
     </div>
 
     <div class="flex shrink-0 items-center gap-2 sm:gap-3">
-      <LayoutPreferences />
       <UiButton as="a" :href="siteUrl" class="max-sm:hidden">{{ at('nav.backToSite') }}</UiButton>
     </div>
   </UiCard>

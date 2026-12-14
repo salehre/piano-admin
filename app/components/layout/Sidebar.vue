@@ -11,6 +11,8 @@ const { statusLabel } = useCurrentAdmin()
 
 const nav = computed(() => navFor(auth.user.value?.status))
 const isActive = (path: string) => (path === '/' ? route.path === '/' : route.path === path || route.path.startsWith(`${path}/`))
+// زیرمنو: وقتی مسیر یک زیرصفحه‌ی مشخص‌تر هست (مثل /blog/tags)، زیرمنوی کلی‌تر (/blog) روشن نمی‌شه
+const isChildActive = (siblings: readonly { path: string }[], path: string) => isActive(path) && !siblings.some((s) => s.path.length > path.length && isActive(s.path))
 const logoutConfirmOpen = ref(false)
 
 // گروه‌های بازشونده (مثل «درگاه‌ها»): تا کاربر دستی عوض نکرده، وقتی یکی از زیرصفحه‌ها بازه خودش باز می‌شه
@@ -32,7 +34,7 @@ async function logout() {
     class="fixed z-40 flex w-72 flex-col p-4 shadow-2xl shadow-black/30 transition-transform duration-200 max-lg:inset-y-0 max-lg:inset-s-0 max-lg:border-y-0 max-lg:border-s-0 max-lg:bg-stone-950 max-lg:[--glass-radius:0px]! lg:inset-3 lg:inset-s-3"
     :class="open ? 'translate-x-0' : 'max-lg:ltr:-translate-x-full max-lg:rtl:translate-x-full max-lg:shadow-none'"
   >
-    <div class="mb-6 flex h-20 items-center gap-3 rounded-2xl bg-stone-900/50 px-3">
+    <div class="mb-6 flex h-20 shrink-0 items-center gap-3 rounded-2xl bg-stone-900/50 px-3">
       <BrandMark class="size-12 shrink-0 rounded-xl" />
       <div class="min-w-0">
         <p class="truncate font-serif font-semibold tracking-wide text-stone-50">{{ at('app.name') }}</p>
@@ -40,7 +42,8 @@ async function logout() {
       </div>
     </div>
 
-    <nav class="sidebar-nav -mx-2 min-h-0 flex-1 scrollbar-gutter-stable overflow-y-auto px-2 space-y-1 overscroll-contain" :aria-label="at('nav.menu')">
+    <!-- min-h-0 + overflow-y-auto: وقتی منو از ارتفاع صفحه بلندتر شد خودش اسکرول می‌خوره؛ لوگو بالا و دکمه‌ی خروج پایین ثابت می‌مونن -->
+    <nav class="min-h-0 flex-1 px-2 -mx-2 space-y-1 overflow-y-auto overscroll-contain [scrollbar-color:var(--color-stone-700)_transparent] [scrollbar-width:thin]" :aria-label="at('nav.menu')">
       <template v-for="item in nav" :key="item.path">
         <div v-if="item.children">
           <button
@@ -76,7 +79,7 @@ async function logout() {
                   :to="child.path"
                   class="block rounded-xl px-3 py-2.5 text-sm transition-[color,background-color,transform,opacity] duration-300 motion-reduce:transition-none"
                   :class="[
-                    isActive(child.path) ? 'bg-stone-800/70 text-key-active' : 'text-stone-300 hover:bg-stone-800/50 hover:text-stone-50',
+                    isChildActive(item.children, child.path) ? 'bg-stone-800/70 text-key-active' : 'text-stone-300 hover:bg-stone-800/50 hover:text-stone-50',
                     isOpen(item.path) ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0',
                   ]"
                   :style="{ transitionDelay: isOpen(item.path) ? `${i * 50}ms` : '0ms' }"
@@ -108,7 +111,7 @@ async function logout() {
       </template>
     </nav>
 
-    <div class="mt-auto pt-4">
+    <div class="mt-auto shrink-0 pt-4">
       <UiButton size="lg" block @click="logoutConfirmOpen = true">{{ at('nav.logout') }}</UiButton>
     </div>
   </UiCard>

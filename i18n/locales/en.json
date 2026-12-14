@@ -24,6 +24,11 @@
     "pageTerms": "Terms",
     "pagePrivacy": "Privacy policy",
     "pageAbout": "About us",
+    "siteMessages": "Emails and messages",
+    "blogPosts": "Posts",
+    "blogCategories": "Categories",
+    "blogTags": "Tags",
+    "blogComments": "Comments",
     "coupons": "Discount codes",
     "songs": "Practice songs",
     "lessons": "Lessons",
@@ -112,6 +117,7 @@
         "slugInvalid": "The address must use lowercase English letters, numbers and hyphens only.",
         "slugTaken": "Another post already uses this address.",
         "tagInvalid": "Choose a category.",
+        "tagsInvalid": "Choose up to {max} existing tags.",
         "readMinutesInvalid": "Reading time must be a whole number between {min} and {max}.",
         "dateInvalid": "Enter a valid publish date.",
         "translationInvalid": "The {locale} text is incomplete: it needs a title, a short summary and some text.",
@@ -155,6 +161,23 @@
         "note": "The note can be at most {max} characters.",
         "codeTaken": "Another discount code already uses this code.",
         "codeLocked": "This code has already been used in a payment, so its code can't be changed. You can still change everything else."
+      },
+      "messages": {
+        "invalid": "The submitted texts are not valid.",
+        "tooLong": "A text is too long (at most {max} characters).",
+        "subjectLine": "The email subject must be a single line."
+      },
+      "blogTerms": {
+        "slug": "The slug must be lowercase English letters, digits and single dashes, up to {max} characters (like ear-training).",
+        "order": "The order must be a whole number from 0 to {max}.",
+        "nameTooLong": "A name can be at most {max} characters.",
+        "noName": "Write the name in at least one language.",
+        "slugTaken": "This slug is already used.",
+        "notFound": "This item does not exist.",
+        "inUse": "{count} posts use this category. Move them to another category first."
+      },
+      "blogComments": {
+        "notFound": "This comment does not exist."
       },
       "analytics": {
         "invalid": "Invalid settings.",
@@ -902,6 +925,11 @@
       "slug": "Address (slug)",
       "slugHint": "Lowercase English letters, numbers and hyphens, like my-first-post. It becomes the post's web address.",
       "tag": "Category",
+      "tags": "Tags",
+      "tagsEmpty": "No tags yet. Create them in Blog → Tags.",
+      "tagsHint": "Up to {max} tags. They show on the post and let readers find similar posts.",
+      "commentsEnabled": "Allow comments",
+      "commentsEnabledHint": "Logged-in readers can comment; you approve each comment before it shows.",
       "readMinutes": "Reading time (minutes)",
       "status": "Status",
       "publishedAt": "Publish date",
@@ -1115,6 +1143,122 @@
       "deleted": "Discount code deleted.",
       "deleteTitle": "Delete this code?",
       "deleteMessage": "The code {code} will stop working. Past payments keep it in their record."
+    }
+  },
+  "messages": {
+    "title": "Emails and messages",
+    "intro": "The texts of the emails and pages the Web Piano Club sends. They are plain text (no HTML). A field you leave empty uses the built-in text.",
+    "smsNote": "SMS texts (verification and password-reset codes) are not edited here: they are templates registered with your SMS provider (sms.ir or Kavenegar). Choose the template in the SMS gateway settings.",
+    "reset": "Restore defaults",
+    "saved": "Texts saved.",
+    "sendTest": "Send a test email to me",
+    "sending": "Sending…",
+    "sendTestHint": "Sends the confirmation email to your own email address, using the texts above (unsaved changes are saved first). The links inside it are not real.",
+    "testSent": "Test email sent to {email}.",
+    "templates": {
+      "clubConfirm": {
+        "title": "Club confirmation email",
+        "hint": "Sent when someone joins the club with their email. The first half is Persian and the second half English. The confirm and unsubscribe links are added automatically."
+      },
+      "clubCampaign": {
+        "title": "Footer of club emails",
+        "hint": "Shown at the bottom of every email you send to club members. Each email's own subject and text are written when you send it."
+      },
+      "clubResult": {
+        "title": "Confirmation and unsubscribe pages",
+        "hint": "The page that opens after a member clicks the link in an email. Each message is shown in Persian and English."
+      }
+    },
+    "fields": {
+      "clubConfirm": {
+        "subject": "Email subject",
+        "heading": "Heading",
+        "introFa": "Intro (Persian)",
+        "buttonFa": "Button (Persian)",
+        "ignoreFa": "If they didn't ask (Persian)",
+        "introEn": "Intro (English)",
+        "buttonEn": "Button (English)",
+        "ignoreEn": "If they didn't ask (English)",
+        "unsubscribeLabel": "Unsubscribe line label"
+      },
+      "clubCampaign": {
+        "brand": "Club name line",
+        "unsubscribeLabel": "Unsubscribe line label"
+      },
+      "clubResult": {
+        "confirmedFa": "Confirmed (Persian)",
+        "confirmedEn": "Confirmed (English)",
+        "unsubscribedFa": "Unsubscribed (Persian)",
+        "unsubscribedEn": "Unsubscribed (English)",
+        "invalidFa": "Invalid link (Persian)",
+        "invalidEn": "Invalid link (English)"
+      }
+    }
+  },
+  "blogTerms": {
+    "edit": "Edit",
+    "created": "Created.",
+    "saved": "Saved.",
+    "deleted": "Deleted.",
+    "deleteTitle": "Delete this item?",
+    "newTitle": "New item",
+    "editTitle": "Edit item",
+    "cancelEdit": "Cancel editing",
+    "slug": "Slug",
+    "slugHint": "Used in the address and saved with the post. English letters, digits and dashes, up to {max} characters.",
+    "slugMoveHint": "If you change the slug, the posts in this category move to the new slug automatically.",
+    "order": "Order",
+    "orderHint": "Smaller numbers show first.",
+    "nameIn": "Name ({language})",
+    "namesHint": "Write the name in at least one language. A language left empty shows another language's name.",
+    "columns": {
+      "name": "Name",
+      "slug": "Slug",
+      "posts": "Posts",
+      "order": "Order"
+    },
+    "category": {
+      "title": "Blog categories",
+      "hint": "Every post has one category. It shows on the post card and lets readers filter the blog.",
+      "empty": "No categories yet.",
+      "deleteMessage": "The category {name} will be deleted. A category that still has posts can't be deleted."
+    },
+    "tag": {
+      "title": "Blog tags",
+      "hint": "A post can have several tags. They show on the post page and let readers find similar posts.",
+      "empty": "No tags yet.",
+      "deleteMessage": "The tag {name} will be deleted and removed from every post that has it."
+    }
+  },
+  "blogComments": {
+    "title": "Blog comments",
+    "hint": "Comments from logged-in readers wait here until you approve them. Staff comments are published right away.",
+    "tabs": {
+      "pending": "Awaiting approval",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "all": "All"
+    },
+    "status": {
+      "pending": "Awaiting approval",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "searchLabel": "Search comments",
+    "searchPlaceholder": "Part of the comment text",
+    "noName": "Member",
+    "actions": {
+      "approve": "Approve",
+      "reject": "Reject"
+    },
+    "empty": "No comments here.",
+    "deleteTitle": "Delete this comment?",
+    "deleteMessage": "The comment is deleted for good.",
+    "done": {
+      "pending": "Moved back to the queue.",
+      "approved": "Comment approved.",
+      "rejected": "Comment rejected.",
+      "deleted": "Comment deleted."
     }
   },
   "api": {

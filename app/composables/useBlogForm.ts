@@ -1,5 +1,7 @@
-import type { BlogDetail, BlogLocale, BlogSaveBody, BlogTag, BlogTranslations } from '~/repositories/blog'
+import type { BlogDetail, BlogLocale, BlogSaveBody, BlogTranslations } from '~/repositories/blog'
 import { BLOG_LOCALES, useBlogRepository } from '~/repositories/blog'
+import type { BlogTermRow } from '~/repositories/blogTerms'
+import { useBlogTermsRepository } from '~/repositories/blogTerms'
 import { parseBlocks, serializeBlocks } from '~/utils/blogContent'
 import { useNotify } from './useNotify'
 
@@ -24,6 +26,7 @@ export function useBlogForm(id: string | null) {
   const { at, errorText } = useAdminT()
   const auth = useAdminAuth()
   const repo = useBlogRepository()
+  const termsRepo = useBlogTermsRepository()
   const notify = useNotify()
 
   const post = ref<BlogDetail | null>(null)
@@ -34,12 +37,35 @@ export function useBlogForm(id: string | null) {
 
   const form = reactive({
     slug: '',
-    tag: 'beginners' as BlogTag,
+    /** اسلاگ دسته‌بندی؛ برای مقاله‌ی جدید بعد از لود شدن دسته‌بندی‌ها اولین دسته‌بندی گذاشته می‌شه */
+    tag: '',
+    tags: [] as string[],
+    commentsEnabled: true,
     readMinutes: '3',
     status: 'draft' as 'draft' | 'published',
     publishedAt: today(),
     translations: Object.fromEntries(BLOG_LOCALES.map((l) => [l.code, emptyLocale()])) as Record<BlogLocale, LocaleForm>,
   })
+
+  /** دسته‌بندی‌ها و برچسب‌هایی که ادمین توی پنل ساخته */
+  const categories = ref<BlogTermRow[]>([])
+  const tagTerms = ref<BlogTermRow[]>([])
+
+  async function loadTerms() {
+    const [cats, tags] = await Promise.all([termsRepo.list('category'), termsRepo.list('tag')])
+    if (cats.ok && cats.data) categories.value = cats.data.data
+    else if (!auth.onUnauthorized(cats.status)) notify.error(errorText(cats))
+    if (tags.ok && tags.data) tagTerms.value = tags.data.data
+    // مقاله‌ی جدید با اولین دسته‌بندی شروع می‌شه
+    if (id === null && !form.tag && categories.value[0]) form.tag = categories.value[0].slug
+  }
+
+  /** یک برچسب رو به مقاله اضافه یا ازش برمی‌داره */
+  function toggleTag(slug: string, on: boolean) {
+    const has = form.tags.includes(slug)
+    if (on && !has) form.tags.push(slug)
+    else if (!on && has) form.tags.splice(form.tags.indexOf(slug), 1)
+  }
 
   // عکس انتخاب‌شده‌ی هنوز آپلودنشده
   const file = ref<File | null>(null)
@@ -66,6 +92,8 @@ export function useBlogForm(id: string | null) {
     post.value = next
     form.slug = next.slug
     form.tag = next.tag
+    form.tags = [...(next.tags ?? [])]
+    form.commentsEnabled = next.commentsEnabled ?? true
     form.readMinutes = String(next.readMinutes)
     form.status = next.status === 'draft' ? 'draft' : 'published'
     form.publishedAt = next.publishedAt ?? today()
@@ -97,6 +125,8 @@ export function useBlogForm(id: string | null) {
     return {
       slug: form.slug.trim(),
       tag: form.tag,
+      tags: form.tags,
+      commentsEnabled: form.commentsEnabled,
       readMinutes: Number(form.readMinutes),
       status: form.status,
       publishedAt: form.status === 'published' ? form.publishedAt || null : null,
@@ -163,5 +193,5 @@ export function useBlogForm(id: string | null) {
 
   const filled = (code: BlogLocale) => isFilled(form.translations[code])
 
-  return { post, loading, error, notFound, busy, form, file, preview, chooseFile, filled, load, save, removeImage, remove }
+  return { post, loading, error, notFound, busy, form, categories, tagTerms, loadTerms, toggleTag, file, preview, chooseFile, filled, load, save, removeImage, remove }
 }

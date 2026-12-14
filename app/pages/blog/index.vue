@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { useBlogRepository } from '~/repositories/blog'
+import { termLabel, useBlogTermsRepository } from '~/repositories/blogTerms'
 
-const { at, num, rowId, dateTime, date } = useAdminT()
+const { at, num, rowId, dateTime, date, lang } = useAdminT()
 const { openRow } = useRowLink()
 const repo = useBlogRepository()
 const NuxtLink = resolveComponent('NuxtLink')
@@ -9,7 +10,17 @@ const { filters, page, items, meta, loading, error, load, hasFilters, clearFilte
 
 useHead({ title: () => at('blog.title') })
 
-onMounted(load)
+// نام دسته‌بندی‌ها برای ستون «دسته‌بندی» (اسلاگ → نام به زبان پنل)
+const categoryNames = ref<Record<string, string>>({})
+async function loadCategories() {
+  const res = await useBlogTermsRepository().list('category')
+  if (res.ok && res.data) categoryNames.value = Object.fromEntries(res.data.data.map((c) => [c.slug, termLabel(c.names, lang.value, c.slug)]))
+}
+
+onMounted(() => {
+  void load()
+  void loadCategories()
+})
 
 const statusOptions = computed(() => [
   { value: '', label: at('blog.filters.all') },
@@ -25,7 +36,7 @@ const COLUMNS = [
   { key: 'id', width: 'w-16' },
   { key: 'title', width: '' },
   { key: 'slug', width: 'w-36' },
-  { key: 'tag', width: 'w-24' },
+  { key: 'tag', width: 'w-28' },
   { key: 'status', width: 'w-32' },
   { key: 'publishedAt', width: 'w-32' },
   { key: 'readMinutes', width: 'w-24' },
@@ -85,7 +96,7 @@ const columns = computed(() => COLUMNS.map((c) => ({ ...c, label: c.key === 'id'
               <td class="px-3 py-3">
                 <span class="block truncate text-start text-xs text-stone-400" :title="p.slug"><bdi dir="ltr">{{ p.slug }}</bdi></span>
               </td>
-              <td class="px-3 py-3 text-stone-200">{{ at(`blog.tags.${p.tag}`) }}</td>
+              <td class="px-3 py-3 text-stone-200">{{ categoryNames[p.tag] ?? p.tag }}</td>
               <td class="px-3 py-3">
                 <BlogStatusBadge :status="p.status" />
               </td>

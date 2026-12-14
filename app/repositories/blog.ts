@@ -3,7 +3,6 @@ import type { BlogBlock } from '~/utils/blogContent'
 import type { ListMeta } from '~/repositories/users'
 
 export type BlogLocale = 'fa' | 'en' | 'ar' | 'tr'
-export type BlogTag = 'beginners' | 'guides' | 'tips' | 'practice'
 export type BlogStatus = 'draft' | 'scheduled' | 'published'
 
 /** زبان‌های محتوای سایت با نام بومی خودشون و جهت متن */
@@ -14,12 +13,15 @@ export const BLOG_LOCALES: readonly { code: BlogLocale; name: string; dir: 'rtl'
   { code: 'tr', name: 'Türkçe', dir: 'ltr' },
 ]
 
-export const BLOG_TAGS: readonly BlogTag[] = ['beginners', 'guides', 'tips', 'practice']
-
 export interface BlogRow {
   id: number
   slug: string
-  tag: BlogTag
+  /** اسلاگ دسته‌بندی (از «دسته‌بندی‌ها» توی پنل) */
+  tag: string
+  /** اسلاگ برچسب‌های مقاله */
+  tags: string[]
+  /** زیر مقاله نظر گذاشته بشه؟ */
+  commentsEnabled: boolean
   /** اگه '/' داشته باشه عکس استاتیک سایته؛ وگرنه نام فایل آپلودشده. null = بدون عکس */
   image: string | null
   readMinutes: number
@@ -46,7 +48,9 @@ export interface BlogDetail extends BlogRow {
 
 export interface BlogSaveBody extends Record<string, unknown> {
   slug: string
-  tag: BlogTag
+  tag: string
+  tags: string[]
+  commentsEnabled: boolean
   readMinutes: number
   status: 'draft' | 'published'
   publishedAt: string | null

@@ -1,19 +1,24 @@
 <script setup lang="ts">
-import type { BlogLocale, BlogTag } from '~/repositories/blog'
-import { BLOG_LOCALES, BLOG_TAGS, useBlogImageUrl } from '~/repositories/blog'
+import type { BlogLocale } from '~/repositories/blog'
+import { BLOG_LOCALES, useBlogImageUrl } from '~/repositories/blog'
+import { termLabel } from '~/repositories/blogTerms'
 
 // فرم ساخت/ویرایش مقاله. id = null یعنی مقاله‌ی جدید.
 const props = defineProps<{ id: string | null }>()
 
-const { at } = useAdminT()
+const { at, num, lang } = useAdminT()
 const siteUrl = String(useRuntimeConfig().public.siteUrl).replace(/\/+$/, '')
 const imageUrl = useBlogImageUrl()
-const { post, loading, error, notFound, busy, form, file, preview, chooseFile, filled, load, save, removeImage, remove } = useBlogForm(props.id)
+const { post, loading, error, notFound, busy, form, categories, tagTerms, loadTerms, toggleTag, file, preview, chooseFile, filled, load, save, removeImage, remove } = useBlogForm(props.id)
 
 useHead({ title: () => (props.id === null ? at('blog.form.newTitle') : post.value?.title || at('blog.form.editTitle')) })
-onMounted(load)
+onMounted(() => {
+  void loadTerms()
+  void load()
+})
 
-const tagOptions = computed<{ value: BlogTag; label: string }[]>(() => BLOG_TAGS.map((tag) => ({ value: tag, label: at(`blog.tags.${tag}`) })))
+const tagOptions = computed(() => categories.value.map((c) => ({ value: c.slug, label: termLabel(c.names, lang.value, c.slug) })))
+const TAGS_MAX = 8
 const statusOptions = computed<{ value: 'draft' | 'published'; label: string }[]>(() => [
   { value: 'draft', label: at('blog.status.draft') },
   { value: 'published', label: at('blog.status.published') },
@@ -97,6 +102,29 @@ const isNew = computed(() => props.id === null)
                 <UiDropdown v-model="form.status" :options="statusOptions" :label="at('blog.form.status')" />
               </div>
             </div>
+
+            <!-- برچسب‌ها (تا ۸ تا؛ از «برچسب‌ها» توی پنل ساخته می‌شن) -->
+            <fieldset class="space-y-2">
+              <legend class="text-sm font-medium">{{ at('blog.form.tags') }}</legend>
+              <div v-if="tagTerms.length" class="flex flex-wrap gap-2">
+                <button
+                  v-for="t in tagTerms"
+                  :key="t.id"
+                  type="button"
+                  :aria-pressed="form.tags.includes(t.slug)"
+                  :disabled="!form.tags.includes(t.slug) && form.tags.length >= TAGS_MAX"
+                  class="rounded-full border px-3 py-1 text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                  :class="form.tags.includes(t.slug) ? 'border-key-active/60 bg-key-active/10 text-stone-50' : 'border-stone-700/60 text-stone-300 hover:bg-stone-800/60'"
+                  @click="toggleTag(t.slug, !form.tags.includes(t.slug))"
+                >
+                  {{ termLabel(t.names, lang, t.slug) }}
+                </button>
+              </div>
+              <p v-else class="text-xs text-stone-400">{{ at('blog.form.tagsEmpty') }}</p>
+              <p class="text-xs text-stone-400">{{ at('blog.form.tagsHint', { max: num(TAGS_MAX) }) }}</p>
+            </fieldset>
+
+            <UiCheckbox v-model="form.commentsEnabled" :label="at('blog.form.commentsEnabled')" :description="at('blog.form.commentsEnabledHint')" />
           </div>
         </UiCard>
 

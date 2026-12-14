@@ -80,6 +80,12 @@ export const ADMIN_NAV: readonly AdminNavItem[] = [
     label: 'nav.blog',
     icon: '<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/>',
     roles: ['admin'],
+    children: [
+      { path: '/blog', label: 'nav.blogPosts' },
+      { path: '/blog/categories', label: 'nav.blogCategories' },
+      { path: '/blog/tags', label: 'nav.blogTags' },
+      { path: '/blog/comments', label: 'nav.blogComments' },
+    ],
   },
   {
     path: '/faq',
@@ -103,6 +109,7 @@ export const ADMIN_NAV: readonly AdminNavItem[] = [
       { path: '/site/terms', label: 'nav.pageTerms' },
       { path: '/site/privacy', label: 'nav.pagePrivacy' },
       { path: '/site/about', label: 'nav.pageAbout' },
+      { path: '/site/messages', label: 'nav.siteMessages' },
     ],
   },
   {
