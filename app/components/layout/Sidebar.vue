@@ -42,8 +42,7 @@ async function logout() {
       </div>
     </div>
 
-    <!-- min-h-0 + overflow-y-auto: وقتی منو از ارتفاع صفحه بلندتر شد خودش اسکرول می‌خوره؛ لوگو بالا و دکمه‌ی خروج پایین ثابت می‌مونن -->
-    <nav class="min-h-0 flex-1 px-2 -mx-2 space-y-1 overflow-y-auto overscroll-contain [scrollbar-color:var(--color-stone-700)_transparent] [scrollbar-width:thin]" :aria-label="at('nav.menu')">
+    <nav class="min-h-0 flex-1 px-2 -mx-2 space-y-1 overflow-y-auto overscroll-contain [scrollbar-color:var(--color-stone-700)_transparent] scrollbar-thin" :aria-label="at('nav.menu')">
       <template v-for="item in nav" :key="item.path">
         <div v-if="item.children">
           <button
