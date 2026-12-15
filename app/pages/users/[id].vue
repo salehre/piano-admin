@@ -1,13 +1,21 @@
 <script setup lang="ts">
+import type { ResetScope, UserRecording } from '~/repositories/userModeration'
+import { RESET_SCOPES } from '~/repositories/userModeration'
 import type { UserStatus } from '~/utils/adminAccess'
 
 const route = useRoute()
-const { at, num, dateTime } = useAdminT()
+const { at, num, date, dateTime } = useAdminT()
 const { isAdmin } = useAdminPermissions()
-const { user, loading, error, notFound, form, busy, isSelf, load, save, grant, revoke, removeAvatar, remove } = useUserDetail(String(route.params.id))
+const { user, loading, error, notFound, form, busy, isSelf, apply, load, save, grant, revoke, removeAvatar, remove } = useUserDetail(String(route.params.id))
+const mod = useUserModeration(String(route.params.id), apply)
 
 useHead({ title: () => user.value?.displayName || user.value?.phone || at('users.title') })
-onMounted(load)
+onMounted(async () => {
+  await load()
+  if (notFound.value || error.value) return
+  void mod.loadActivity()
+  if (isAdmin.value) void mod.loadRecordings()
+})
 
 const statusOptions = computed<{ value: UserStatus; label: string }[]>(() => [
   { value: 'user', label: at('status.user') },
@@ -20,6 +28,30 @@ const customDays = ref('30')
 const revokeOpen = ref(false)
 const deleteOpen = ref(false)
 const avatarOpen = ref(false)
+
+// ---- مدیریت کاربر: مسدود کردن، خروج از همه‌ی دستگاه‌ها، پاک کردن پیشرفت، ضبط‌ها ----
+const blockReason = ref('')
+const blockOpen = ref(false)
+const logoutOpen = ref(false)
+const resetOpen = ref(false)
+const resetScopes = ref<ResetScope[]>([])
+const recordingTarget = ref<UserRecording | null>(null)
+const recordingDeleteOpen = computed({
+  get: () => recordingTarget.value !== null,
+  set: (open: boolean) => {
+    if (!open) recordingTarget.value = null
+  },
+})
+const toggleScope = (scope: ResetScope, on: boolean) => {
+  const has = resetScopes.value.includes(scope)
+  if (on && !has) resetScopes.value = [...resetScopes.value, scope]
+  else if (!on && has) resetScopes.value = resetScopes.value.filter((x) => x !== scope)
+}
+async function doReset() {
+  const ok = await mod.resetProgress(resetScopes.value)
+  if (ok) resetScopes.value = []
+}
+const seconds = (ms: number) => num(Math.max(1, Math.round(ms / 1000)))
 
 const displayName = computed(() => user.value?.displayName || user.value?.phone || '')
 const isPremium = computed(() => user.value?.subscription.plan === 'premium')
@@ -60,6 +92,7 @@ const dash = (v: string | number | null | undefined) => (v === null || v === und
           <p class="mt-1 text-sm text-stone-300" dir="ltr">{{ user.phone }}</p>
           <div class="mt-2 flex flex-wrap items-center gap-2">
             <UsersStatusBadge :status="user.status" />
+            <UiBadge v-if="user.blocked" tone="danger">{{ at('users.blockedBadge') }}</UiBadge>
             <UiBadge :tone="user.phoneVerified ? 'success' : 'neutral'">
               {{ user.phoneVerified ? at('users.detail.phoneVerified') : at('users.detail.phoneUnverified') }}
             </UiBadge>
@@ -67,6 +100,11 @@ const dash = (v: string | number | null | undefined) => (v === null || v === und
           </div>
         </div>
       </UiCard>
+
+      <UiAlert v-if="user.blocked" variant="warning">
+        <p class="font-medium">{{ at('userModeration.blockedBanner', { date: user.blockedAt ? dateTime(user.blockedAt) : '—' }) }}</p>
+        <p v-if="isAdmin && user.blockedReason" class="mt-1 text-sm">{{ at('userModeration.reasonLine', { reason: user.blockedReason }) }}</p>
+      </UiAlert>
 
       <div class="grid items-start gap-5 lg:grid-cols-2">
         <!-- پروفایل -->
@@ -166,6 +204,46 @@ const dash = (v: string | number | null | undefined) => (v === null || v === und
             </div>
           </UiCard>
 
+          <!-- مدیریت حساب: مسدود کردن، خروج از دستگاه‌ها، پاک کردن پیشرفت -->
+          <UiCard v-if="isAdmin" surface="panel" radius="1.25rem" class="space-y-5 p-5 sm:p-6">
+            <h2 class="text-lg font-semibold text-stone-50">{{ at('userModeration.moderation.title') }}</h2>
+
+            <div class="space-y-3">
+              <p class="text-sm font-medium">{{ at('userModeration.moderation.accessTitle') }}</p>
+              <template v-if="user.blocked">
+                <p class="text-sm text-stone-300">{{ at('userModeration.moderation.blockedText') }}</p>
+                <UiButton :disabled="mod.busy.value" @click="mod.unblock">{{ at('userModeration.moderation.unblock') }}</UiButton>
+              </template>
+              <p v-else-if="isSelf" class="text-sm text-stone-400">{{ at('admin.errors.moderation.cannotBlockSelf') }}</p>
+              <p v-else-if="user.status === 'admin'" class="text-sm text-amber-500">{{ at('admin.errors.moderation.cannotBlockAdmin') }}</p>
+              <template v-else>
+                <UiTextField v-model="blockReason" :label="at('userModeration.moderation.reason')" autocomplete="off" />
+                <p class="-mt-2 text-xs text-stone-400">{{ at('userModeration.moderation.reasonHint') }}</p>
+                <UiButton variant="danger" :disabled="mod.busy.value" @click="blockOpen = true">{{ at('userModeration.moderation.block') }}</UiButton>
+              </template>
+            </div>
+
+            <div class="space-y-3 border-t border-stone-700/30 pt-4">
+              <p class="text-sm font-medium">{{ at('userModeration.moderation.logoutTitle') }}</p>
+              <p class="text-sm text-stone-300">{{ at('userModeration.moderation.logoutHint') }}</p>
+              <UiButton :disabled="mod.busy.value" @click="logoutOpen = true">{{ at('userModeration.moderation.logout') }}</UiButton>
+            </div>
+
+            <div class="space-y-3 border-t border-stone-700/30 pt-4">
+              <p class="text-sm font-medium">{{ at('userModeration.moderation.resetTitle') }}</p>
+              <p class="text-sm text-stone-300">{{ at('userModeration.moderation.resetHint') }}</p>
+              <UiCheckbox
+                v-for="scope in RESET_SCOPES"
+                :key="scope"
+                :model-value="resetScopes.includes(scope)"
+                :label="at(`userModeration.moderation.scopes.${scope}.label`)"
+                :description="at(`userModeration.moderation.scopes.${scope}.hint`)"
+                @update:model-value="toggleScope(scope, $event)"
+              />
+              <UiButton variant="danger" :disabled="mod.busy.value || resetScopes.length === 0" @click="resetOpen = true">{{ at('userModeration.moderation.reset') }}</UiButton>
+            </div>
+          </UiCard>
+
           <!-- حذف حساب -->
           <UiCard v-if="isAdmin" surface="panel" radius="1.25rem" class="p-5 sm:p-6">
             <h2 class="text-lg font-semibold text-stone-50">{{ at('users.detail.danger.title') }}</h2>
@@ -175,6 +253,71 @@ const dash = (v: string | number | null | undefined) => (v === null || v === und
           </UiCard>
         </div>
       </div>
+
+      <!-- خلاصه‌ی فعالیت (ادمین و پشتیبان) -->
+      <UiCard surface="panel" radius="1.25rem" class="p-5 sm:p-6">
+        <h2 class="text-lg font-semibold text-stone-50">{{ at('userModeration.activity.title') }}</h2>
+        <p class="mt-1 text-sm text-stone-400">{{ at('userModeration.activity.hint') }}</p>
+
+        <div v-if="mod.activityLoading.value" class="mt-4 h-32 animate-pulse rounded-2xl bg-stone-950/40" aria-busy="true" />
+        <UiAlert v-else-if="mod.activityError.value" class="mt-4">
+          <p>{{ mod.activityError.value }}</p>
+          <UiButton variant="danger" size="sm" class="mt-3" @click="mod.loadActivity">{{ at('common.retry') }}</UiButton>
+        </UiAlert>
+        <dl v-else-if="mod.activity.value" class="mt-4 grid grid-cols-2 gap-x-4 gap-y-4 text-sm sm:grid-cols-3 lg:grid-cols-4">
+          <div v-for="item in [
+            { k: 'practiceDays', v: num(mod.activity.value.practice.days) },
+            { k: 'practiceMinutes', v: num(mod.activity.value.practice.totalMinutes) },
+            { k: 'lastPractice', v: mod.activity.value.practice.lastDay ? date(mod.activity.value.practice.lastDay) : '—' },
+            { k: 'xp', v: num(mod.activity.value.practice.xp) },
+            { k: 'lessons', v: num(mod.activity.value.learning.lessonsCompleted) },
+            { k: 'earRounds', v: num(mod.activity.value.learning.earRounds) },
+            { k: 'earAnswers', v: `${num(mod.activity.value.learning.earCorrect)} / ${num(mod.activity.value.learning.earAnswered)}` },
+            { k: 'songScores', v: num(mod.activity.value.songs.scores) },
+            { k: 'favorites', v: num(mod.activity.value.songs.favorites) },
+            { k: 'imported', v: num(mod.activity.value.songs.imported) },
+            { k: 'recordings', v: num(mod.activity.value.recordings) },
+            { k: 'sessions', v: mod.activity.value.sessions.active === null ? '—' : num(mod.activity.value.sessions.active) },
+            { k: 'lastSeen', v: mod.activity.value.sessions.lastActiveAt ? dateTime(mod.activity.value.sessions.lastActiveAt) : '—' },
+          ]" :key="item.k">
+            <dt class="text-xs text-stone-400">{{ at(`userModeration.activity.${item.k}`) }}</dt>
+            <dd class="mt-1 tabular-nums text-stone-100">{{ item.v }}</dd>
+          </div>
+        </dl>
+      </UiCard>
+
+      <!-- ضبط‌های کاربر: شنیدن و حذف (فقط ادمین) -->
+      <UiCard v-if="isAdmin" surface="panel" radius="1.25rem" class="p-5 sm:p-6">
+        <h2 class="text-lg font-semibold text-stone-50">{{ at('userModeration.recordings.title') }}</h2>
+        <p class="mt-1 text-sm text-stone-400">{{ at('userModeration.recordings.hint') }}</p>
+
+        <div v-if="mod.recordingsLoading.value" class="mt-4 h-24 animate-pulse rounded-2xl bg-stone-950/40" aria-busy="true" />
+        <UiAlert v-else-if="mod.recordingsError.value" class="mt-4">
+          <p>{{ mod.recordingsError.value }}</p>
+          <UiButton variant="danger" size="sm" class="mt-3" @click="mod.loadRecordings">{{ at('common.retry') }}</UiButton>
+        </UiAlert>
+        <p v-else-if="!mod.recordings.value.length" class="mt-4 text-sm text-stone-400">{{ at('userModeration.recordings.empty') }}</p>
+        <ul v-else class="mt-4 space-y-3">
+          <li v-for="rec in mod.recordings.value" :key="rec.id" class="rounded-2xl border border-stone-700/40 bg-stone-950/30 p-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="truncate text-sm font-medium text-stone-100">{{ rec.name || '—' }}</p>
+                <p class="mt-0.5 text-xs text-stone-400">
+                  {{ rec.createdAt ? dateTime(rec.createdAt) : '—' }} · {{ at('userModeration.recordings.seconds', { n: seconds(rec.durationMs) }) }} · {{ at('userModeration.recordings.notes', { count: num(rec.noteCount) }) }}
+                </p>
+              </div>
+              <div class="flex gap-2">
+                <UiButton v-if="rec.hasAudio" size="sm" :disabled="mod.playing.loading" @click="mod.play(rec)">
+                  {{ mod.playing.loading && mod.playing.id === rec.id ? at('userModeration.recordings.loading') : at('userModeration.recordings.play') }}
+                </UiButton>
+                <span v-else class="self-center text-xs text-stone-500">{{ at('userModeration.recordings.noAudio') }}</span>
+                <UiButton size="sm" variant="danger" :disabled="mod.busy.value" @click="recordingTarget = rec">{{ at('common.delete') }}</UiButton>
+              </div>
+            </div>
+            <audio v-if="mod.playing.id === rec.id && mod.playing.url" :src="mod.playing.url" class="mt-3 w-full" controls autoplay />
+          </li>
+        </ul>
+      </UiCard>
 
       <UiConfirmDialog
         v-model:open="revokeOpen"
@@ -191,6 +334,38 @@ const dash = (v: string | number | null | undefined) => (v === null || v === und
         :cancel-label="at('common.cancel')"
         :confirm-label="at('users.detail.avatar.remove')"
         @confirm="removeAvatar"
+      />
+      <UiConfirmDialog
+        v-model:open="blockOpen"
+        :title="at('userModeration.moderation.blockTitle')"
+        :message="at('userModeration.moderation.blockMessage', { name: displayName })"
+        :cancel-label="at('common.cancel')"
+        :confirm-label="at('userModeration.moderation.block')"
+        @confirm="mod.block(blockReason).then((ok) => ok && (blockReason = ''))"
+      />
+      <UiConfirmDialog
+        v-model:open="logoutOpen"
+        :title="at('userModeration.moderation.logoutTitle')"
+        :message="at('userModeration.moderation.logoutMessage', { name: displayName })"
+        :cancel-label="at('common.cancel')"
+        :confirm-label="at('userModeration.moderation.logout')"
+        @confirm="mod.logoutEverywhere"
+      />
+      <UiConfirmDialog
+        v-model:open="resetOpen"
+        :title="at('userModeration.moderation.resetTitle')"
+        :message="at('userModeration.moderation.resetMessage', { name: displayName })"
+        :cancel-label="at('common.cancel')"
+        :confirm-label="at('userModeration.moderation.reset')"
+        @confirm="doReset"
+      />
+      <UiConfirmDialog
+        v-model:open="recordingDeleteOpen"
+        :title="at('userModeration.recordings.deleteTitle')"
+        :message="at('userModeration.recordings.deleteMessage', { name: recordingTarget?.name || '—' })"
+        :cancel-label="at('common.cancel')"
+        :confirm-label="at('common.delete')"
+        @confirm="recordingTarget && mod.deleteRecording(recordingTarget)"
       />
       <UiConfirmDialog
         v-model:open="deleteOpen"

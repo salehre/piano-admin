@@ -19,12 +19,15 @@ const planOptions = computed<{ value: '' | 'premium' | 'free'; label: string }[]
   { value: 'premium', label: at('users.plan.premium') },
   { value: 'free', label: at('users.plan.free') },
 ])
-const hasFilters = computed(() => !!(filters.q || filters.status || filters.plan))
+const hasFilters = computed(() => !!(filters.q || filters.status || filters.plan || filters.blocked))
+// تیک «فقط مسدودشده‌ها» به مقدار '1' فیلتر وصله
+const onlyBlocked = computed({ get: () => filters.blocked === '1', set: (on: boolean) => (filters.blocked = on ? '1' : '') })
 
 function clearFilters() {
   filters.q = ''
   filters.status = ''
   filters.plan = ''
+  filters.blocked = ''
 }
 
 const initial = (name: string, phone: string) => (name.trim() || phone).charAt(0)
@@ -53,6 +56,7 @@ const initial = (name: string, phone: string) => (name.trim() || phone).charAt(0
         </div>
         <UiButton v-if="hasFilters" @click="clearFilters">{{ at('users.filters.clear') }}</UiButton>
       </div>
+      <UiCheckbox v-model="onlyBlocked" class="mt-4" :label="at('users.filters.onlyBlocked')" />
     </UiCard>
 
     <UiAlert v-if="error">
@@ -103,7 +107,10 @@ const initial = (name: string, phone: string) => (name.trim() || phone).charAt(0
                 </NuxtLink>
               </td>
               <td class="px-4 py-3 text-stone-200"><span dir="ltr">{{ u.phone }}</span></td>
-              <td class="px-4 py-3"><UsersStatusBadge :status="u.status" /></td>
+              <td class="px-4 py-3">
+                <UsersStatusBadge :status="u.status" />
+                <UiBadge v-if="u.blocked" tone="danger" class="ms-1.5">{{ at('users.blockedBadge') }}</UiBadge>
+              </td>
               <td class="px-4 py-3"><UsersPlanBadge :subscription="u.subscription" /></td>
               <td class="px-4 py-3 text-xs text-stone-300">{{ dateTime(u.createdAt) }}</td>
             </tr>

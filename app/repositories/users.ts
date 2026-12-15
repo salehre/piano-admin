@@ -21,6 +21,8 @@ export interface AdminUserRow {
   hasAvatar: boolean
   /** نسخه‌ی عکس برای کش مرورگر؛ بدون عکس null */
   avatarVersion: string | null
+  /** حساب مسدوده؟ */
+  blocked: boolean
 }
 
 export interface AdminUserDetail extends AdminUserRow {
@@ -30,6 +32,9 @@ export interface AdminUserDetail extends AdminUserRow {
   /** کد ملی و آدرس فقط برای ادمین پر می‌شن (پشتیبان خالی می‌بینه) */
   nationalId: string
   address: string
+  /** زمان مسدود شدن (ISO) و دلیلش (دلیل فقط برای ادمین)؛ بدون مسدودیت null */
+  blockedAt: string | null
+  blockedReason: string | null
 }
 
 export interface ListMeta {
@@ -45,6 +50,8 @@ export interface UserListQuery {
   q?: string
   status?: '' | UserStatus
   plan?: '' | 'premium' | 'free'
+  /** '1' = فقط حساب‌های مسدودشده */
+  blocked?: '' | '1'
   sort?: UserSort
   dir?: 'asc' | 'desc'
   page?: number

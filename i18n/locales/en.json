@@ -179,6 +179,13 @@
       "blogComments": {
         "notFound": "This comment does not exist."
       },
+      "moderation": {
+        "cannotBlockSelf": "You can't block your own account.",
+        "cannotBlockAdmin": "Admin accounts can't be blocked. Change the role first.",
+        "reasonTooLong": "The reason can be at most {max} characters.",
+        "scopes": "Choose at least one thing to reset.",
+        "recordingNotFound": "This recording does not exist."
+      },
       "analytics": {
         "invalid": "Invalid settings.",
         "websiteId": "The website ID must look like xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.",
@@ -312,7 +319,8 @@
       "plan": "Plan",
       "allStatuses": "All roles",
       "allPlans": "All plans",
-      "clear": "Clear filters"
+      "clear": "Clear filters",
+      "onlyBlocked": "Only blocked accounts"
     },
     "plan": {
       "premium": "Premium",
@@ -329,6 +337,7 @@
       "joined": "Joined"
     },
     "empty": "No users match your search.",
+    "blockedBadge": "Blocked",
     "detail": {
       "back": "Back to users",
       "joined": "Joined {date}",
@@ -1259,6 +1268,78 @@
       "approved": "Comment approved.",
       "rejected": "Comment rejected.",
       "deleted": "Comment deleted."
+    }
+  },
+  "userModeration": {
+    "blockedBanner": "This account has been blocked since {date}. The user can't log in or use the site.",
+    "reasonLine": "Reason: {reason}",
+    "activity": {
+      "title": "Activity",
+      "hint": "A summary of what this user has done on the site. Numbers only.",
+      "practiceDays": "Practice days",
+      "practiceMinutes": "Practice time (minutes)",
+      "lastPractice": "Last practice day",
+      "xp": "XP",
+      "lessons": "Lessons completed",
+      "earRounds": "Ear-training rounds",
+      "earAnswers": "Ear answers (correct / total)",
+      "songScores": "Songs with a score",
+      "favorites": "Favorite songs",
+      "imported": "Imported songs",
+      "recordings": "Recordings",
+      "sessions": "Open sessions",
+      "lastSeen": "Last seen"
+    },
+    "moderation": {
+      "title": "Account control",
+      "accessTitle": "Access",
+      "blockedText": "This account is blocked. Unblock it to let the user log in again.",
+      "reason": "Reason (only admins see it)",
+      "reasonHint": "Optional. For example: spam in blog comments.",
+      "block": "Block account",
+      "unblock": "Unblock",
+      "blockTitle": "Block this account?",
+      "blockMessage": "{name} will be logged out everywhere right away and won't be able to log in until you unblock the account.",
+      "blocked": "Account blocked.",
+      "unblocked": "Account unblocked.",
+      "logoutTitle": "Log out of all devices",
+      "logoutHint": "Closes every open session of this user. They can log in again.",
+      "logout": "Log out everywhere",
+      "logoutMessage": "Every open session of {name} will be closed.",
+      "loggedOut": "Logged out everywhere ({count} sessions closed).",
+      "resetTitle": "Reset progress",
+      "resetHint": "Permanently deletes the chosen data. Favorites, imported songs and recordings are not touched.",
+      "reset": "Reset",
+      "resetMessage": "The chosen progress of {name} will be deleted for good. This can't be undone.",
+      "resetDone": "Progress reset.",
+      "scopes": {
+        "learning": {
+          "label": "Lessons and ear training",
+          "hint": "Completed lessons and ear-training stats."
+        },
+        "practice": {
+          "label": "Daily practice",
+          "hint": "Practice days, XP, badges, goal and reminder settings."
+        },
+        "scores": {
+          "label": "Song scores",
+          "hint": "Stars and accuracy of played songs."
+        }
+      }
+    },
+    "recordings": {
+      "title": "Recordings",
+      "hint": "Listen to the user's saved recordings, for example to review reported content.",
+      "empty": "This user has no recordings.",
+      "play": "Play",
+      "loading": "Loading…",
+      "noAudio": "No audio",
+      "seconds": "{n} s",
+      "notes": "{count} notes",
+      "deleteTitle": "Delete this recording?",
+      "deleteMessage": "The recording \"{name}\" and its audio will be deleted for good.",
+      "deleted": "Recording deleted.",
+      "loadFailed": "The audio couldn't be loaded."
     }
   },
   "api": {

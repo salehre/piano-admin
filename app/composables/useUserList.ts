@@ -24,6 +24,7 @@ export function useUserList() {
     q: str(route.query.q),
     status: oneOf<'' | 'user' | 'support' | 'admin'>(route.query.status, STATUSES, ''),
     plan: oneOf<'' | 'premium' | 'free'>(route.query.plan, PLANS, ''),
+    blocked: oneOf<'' | '1'>(route.query.blocked, ['', '1'], ''),
     sort: oneOf<UserSort>(route.query.sort, SORTS, 'createdAt'),
     dir: oneOf<'asc' | 'desc'>(route.query.dir, ['asc', 'desc'], 'desc'),
     page: Math.max(1, Number.parseInt(str(route.query.page), 10) || 1),
@@ -45,6 +46,7 @@ export function useUserList() {
     if (filters.q) query.q = filters.q
     if (filters.status) query.status = filters.status
     if (filters.plan) query.plan = filters.plan
+    if (filters.blocked) query.blocked = filters.blocked
     if (filters.sort !== 'createdAt') query.sort = filters.sort
     if (filters.dir !== 'desc') query.dir = filters.dir
     if (filters.page > 1) query.page = String(filters.page)

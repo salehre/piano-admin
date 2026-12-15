@@ -87,5 +87,5 @@ export function useUserDetail(id: string) {
     if (ok) await navigateTo('/users')
   }
 
-  return { user, loading, error, notFound, form, busy, isSelf, load, save, grant, revoke, removeAvatar, remove }
+  return { user, loading, error, notFound, form, busy, isSelf, apply, load, save, grant, revoke, removeAvatar, remove }
 }
