@@ -143,6 +143,18 @@ export const ADMIN_NAV: readonly AdminNavItem[] = [
     label: 'nav.logs',
     icon: '<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>',
     roles: ['admin'],
+  },
+  {
+    path: '/staff',
+    label: 'nav.staff',
+    icon: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/>',
+    roles: ['admin'],
+  },
+  {
+    path: '/system',
+    label: 'nav.system',
+    icon: '<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>',
+    roles: ['admin'],
   }
 ]
 

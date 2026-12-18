@@ -28,6 +28,8 @@
     "siteAnnouncement": "Announcement banner",
     "siteMaintenance": "Maintenance mode",
     "logs": "Activity log",
+    "staff": "Staff",
+    "system": "System",
     "blogPosts": "Posts",
     "blogCategories": "Categories",
     "blogTags": "Tags",
@@ -199,6 +201,15 @@
       },
       "maintenance": {
         "textTooLong": "A message can be at most {max} characters."
+      },
+      "staff": {
+        "phone": "Enter a valid mobile number.",
+        "role": "Choose a role: support or admin.",
+        "userNotFound": "No user with this number. They need to sign up on the site first.",
+        "blocked": "This account is blocked. Unblock it first."
+      },
+      "system": {
+        "jobNotFound": "This job does not exist (it may already be gone)."
       },
       "analytics": {
         "invalid": "Invalid settings.",
@@ -1479,7 +1490,99 @@
       "put_lessons_order": "Reordered lessons",
       "post_lessons": "Created a lesson",
       "put_lessons": "Edited a lesson",
-      "delete_lessons": "Deleted a lesson"
+      "delete_lessons": "Deleted a lesson",
+      "post_staff": "Gave or changed a staff role",
+      "delete_staff": "Removed a staff role",
+      "post_system_clear_cache": "Cleared the cache",
+      "post_system_failed_jobs_retry": "Retried a failed job",
+      "post_system_failed_jobs_retry_all": "Retried all failed jobs",
+      "delete_system_failed_jobs": "Deleted failed jobs"
+    }
+  },
+  "staff": {
+    "title": "Staff",
+    "hint": "Admins and support staff. Give a role to someone who already signed up on the site, using their mobile number.",
+    "columns": {
+      "user": "Person",
+      "role": "Role",
+      "lastSeen": "Last seen",
+      "actions": "Actions (30 days)"
+    },
+    "you": "you",
+    "roles": {
+      "support": "Support",
+      "admin": "Admin"
+    },
+    "makeSupport": "Make support",
+    "makeAdmin": "Make admin",
+    "remove": "Remove role",
+    "empty": "No staff yet.",
+    "addTitle": "Add a staff member",
+    "addHint": "They must already have an account. If someone hasn't signed up yet, ask them to register on the site first.",
+    "phone": "Mobile number",
+    "role": "Role",
+    "roleHints": {
+      "support": "Support staff can read users and messages and handle contact messages, but can't change settings, payments or content.",
+      "admin": "Admins have full access to everything in this panel, including payments and settings."
+    },
+    "add": "Give role",
+    "saved": "Role saved.",
+    "removed": "Role removed. The person is a regular user again.",
+    "roleConfirmTitle": "Change this role?",
+    "roleConfirm": {
+      "support": "{name} will lose admin access and become support staff.",
+      "admin": "{name} will get full admin access to the whole panel, including payments and settings."
+    },
+    "confirm": "Change role",
+    "removeConfirmTitle": "Remove this role?",
+    "removeConfirm": "{name} will lose access to the panel and become a regular user."
+  },
+  "system": {
+    "title": "System",
+    "hint": "Server status and maintenance tools.",
+    "debugWarning": "Debug mode is ON in production. Errors can reveal sensitive details to visitors. Set APP_DEBUG=false in the server's .env file.",
+    "status": {
+      "title": "Server status",
+      "env": "Environment",
+      "debug": "Debug mode",
+      "timezone": "Timezone",
+      "url": "Site URL",
+      "php": "PHP",
+      "laravel": "Laravel",
+      "database": "Database",
+      "cache": "Cache driver",
+      "queue": "Queue driver",
+      "session": "Session driver",
+      "mail": "Mail driver",
+      "diskFree": "Free disk space",
+      "diskTotal": "Total disk space",
+      "on": "On",
+      "off": "Off"
+    },
+    "cache": {
+      "title": "Cache",
+      "hint": "Clears the application cache. Settings are re-read from the database right after. Use it when a changed setting doesn't seem to apply.",
+      "clear": "Clear cache",
+      "confirm": "Clear the whole application cache? It refills by itself; the site may be a little slower for a moment.",
+      "done": "Cache cleared."
+    },
+    "queue": {
+      "title": "Queue",
+      "hint": "Background jobs, like sending club campaign emails.",
+      "pending": "Waiting jobs",
+      "failed": "Failed jobs",
+      "workerNote": "A queue worker (php artisan queue:work) must be running on the server, otherwise waiting jobs are never sent.",
+      "noFailed": "No failed jobs.",
+      "retryAll": "Retry all",
+      "deleteAll": "Delete all failed jobs",
+      "deleteAllConfirm": "Delete every failed job for good? Their emails or tasks won't be retried.",
+      "retry": "Retry",
+      "retried": "Sent back to the queue.",
+      "deleted": "Deleted.",
+      "deleteTitle": "Delete this failed job?",
+      "deleteConfirm": "The job is deleted for good and won't be retried.",
+      "queueName": "Queue: {name}",
+      "more": "Showing {shown} of {total} failed jobs."
     }
   },
   "api": {
