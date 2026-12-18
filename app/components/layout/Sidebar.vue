@@ -76,7 +76,7 @@ async function logout() {
                   v-for="(child, i) in item.children"
                   :key="child.path"
                   :to="child.path"
-                  class="block rounded-xl px-3 py-2.5 text-sm transition-[color,background-color,transform,opacity] duration-300 motion-reduce:transition-none"
+                  class="block rounded-s-none rounded-e-4xl px-3 py-2.5 text-sm transition-[color,background-color,transform,opacity] duration-300 motion-reduce:transition-none"
                   :class="[
                     isChildActive(item.children, child.path) ? 'bg-stone-800/70 text-key-active' : 'text-stone-300 hover:bg-stone-800/50 hover:text-stone-50',
                     isOpen(item.path) ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0',
