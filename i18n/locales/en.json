@@ -28,6 +28,7 @@
     "siteAnnouncement": "Announcement banner",
     "siteMaintenance": "Maintenance mode",
     "logs": "Activity log",
+    "gameplay": "Practice and scoring",
     "staff": "Staff",
     "system": "System",
     "blogPosts": "Posts",
@@ -210,6 +211,12 @@
       },
       "system": {
         "jobNotFound": "This job does not exist (it may already be gone)."
+      },
+      "gameplay": {
+        "range": "The value of “{field}” must be between {min} and {max}.",
+        "windowsOrder": "The hit windows must grow: perfect < good < okay.",
+        "starsOrder": "The star thresholds must grow: 1 star < 2 stars < 3 stars.",
+        "pointsOrder": "A better hit can't earn fewer points: perfect ≥ good ≥ early and late."
       },
       "analytics": {
         "invalid": "Invalid settings.",
@@ -1496,7 +1503,8 @@
       "post_system_clear_cache": "Cleared the cache",
       "post_system_failed_jobs_retry": "Retried a failed job",
       "post_system_failed_jobs_retry_all": "Retried all failed jobs",
-      "delete_system_failed_jobs": "Deleted failed jobs"
+      "delete_system_failed_jobs": "Deleted failed jobs",
+      "put_settings_gameplay": "Changed practice and scoring settings"
     }
   },
   "staff": {
@@ -1583,6 +1591,74 @@
       "deleteConfirm": "The job is deleted for good and won't be retried.",
       "queueName": "Queue: {name}",
       "more": "Showing {shown} of {total} failed jobs."
+    }
+  },
+  "gameplay": {
+    "title": "Practice and scoring",
+    "intro": "The numbers behind song scoring, stars, ear training, practice time and XP. Each field shows its default and the allowed range.",
+    "defaultAndRange": "Default {default} · allowed {min} to {max}",
+    "rangeError": "Enter a number from {min} to {max}.",
+    "reset": "Restore defaults",
+    "saved": "Settings saved.",
+    "note": "Changes apply the next time a visitor loads the site. Scores and XP people already earned are kept; only how new ones are calculated changes.",
+    "groups": {
+      "scoring": {
+        "title": "Hit scoring",
+        "hint": "How timing is judged and how many points each hit earns. Smaller windows make songs harder."
+      },
+      "stars": {
+        "title": "Stars",
+        "hint": "The minimum accuracy needed for 1, 2 and 3 stars after a song (0.9 means 90%)."
+      },
+      "ear": {
+        "title": "Ear training",
+        "hint": "How many questions are in each round."
+      },
+      "practice": {
+        "title": "Practice time",
+        "hint": "What counts as a practice day (for streaks) and how time is credited."
+      },
+      "xp": {
+        "title": "XP and levels",
+        "hint": "XP rewards for practice, lessons, songs and ear training. Changing the level curve changes everyone's level from now on, while their XP stays the same."
+      }
+    },
+    "fields": {
+      "hitWindows": {
+        "perfect": "Perfect hit window (ms)",
+        "good": "Good hit window (ms)",
+        "ok": "Okay hit window (ms)"
+      },
+      "hitPoints": {
+        "perfect": "Points: perfect hit",
+        "good": "Points: good hit",
+        "early": "Points: early hit",
+        "late": "Points: late hit"
+      },
+      "wrongPenalty": "Penalty for a wrong note (points)",
+      "waitArmMs": "Learn mode: accept a key this long before the note (ms)",
+      "stars": {
+        "three": "Accuracy for 3 stars",
+        "two": "Accuracy for 2 stars",
+        "one": "Accuracy for 1 star"
+      },
+      "earRoundSize": "Questions per ear-training round",
+      "practice": {
+        "activeDaySeconds": "Seconds of practice for an active day",
+        "idleGapMs": "A pause longer than this counts as a break (ms)",
+        "firstNoteMs": "Time credited for a single note (ms)",
+        "lessonCreditMin": "Minutes credited per lesson",
+        "earRoundCreditSec": "Seconds credited per ear-training round"
+      },
+      "xp": {
+        "perMinute": "XP per minute of practice",
+        "lesson": "XP per lesson",
+        "starsBase": "XP per song: base",
+        "starsEach": "XP per song: per star",
+        "earBase": "XP per ear round: base",
+        "earPerCorrect": "XP per ear round: per correct answer",
+        "levelBase": "Level curve: XP needed for level 2"
+      }
     }
   },
   "api": {

@@ -145,6 +145,12 @@ export const ADMIN_NAV: readonly AdminNavItem[] = [
     roles: ['admin'],
   },
   {
+    path: '/gameplay',
+    label: 'nav.gameplay',
+    icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    roles: ['admin'],
+  },
+  {
     path: '/staff',
     label: 'nav.staff',
     icon: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/>',
