@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { navFor } from '~/utils/adminAccess'
+import { navFor, type AdminNavItem } from '~/utils/adminAccess'
 
 // منوی کناری. توی موبایل کشویی‌ست و با v-model:open باز و بسته می‌شه.
 const open = defineModel<boolean>('open', { default: false })
@@ -15,10 +15,22 @@ const isActive = (path: string) => (path === '/' ? route.path === '/' : route.pa
 const isChildActive = (siblings: readonly { path: string }[], path: string) => isActive(path) && !siblings.some((s) => s.path.length > path.length && isActive(s.path))
 const logoutConfirmOpen = ref(false)
 
-// گروه‌های بازشونده (مثل «درگاه‌ها»): تا کاربر دستی عوض نکرده، وقتی یکی از زیرصفحه‌ها بازه خودش باز می‌شه
-const expanded = ref<Record<string, boolean>>({})
-const isOpen = (path: string) => expanded.value[path] ?? isActive(path)
-const toggle = (path: string) => (expanded.value[path] = !isOpen(path))
+// گروه‌های بازشونده: هر لحظه فقط یکی بازه تا منو شلوغ نشه؛ با عوض شدن صفحه، گروه همون صفحه باز می‌شه
+const isGroupActive = (item: AdminNavItem) => !!item.children?.some((child) => isActive(child.path))
+const activeGroup = computed(() => nav.value.find(isGroupActive)?.path ?? null)
+const openGroup = ref<string | null>(null)
+watch([() => route.path, activeGroup], () => (openGroup.value = activeGroup.value), { immediate: true })
+const isOpen = (path: string) => openGroup.value === path
+const toggle = (path: string) => (openGroup.value = isOpen(path) ? null : path)
+
+// گروه‌های پایین منو (مثل «تنظیمات») ممکنه بیرون از دید باشن؛ منو خودش تا اون‌جا اسکرول می‌شه
+const navEl = ref<HTMLElement | null>(null)
+onMounted(() => navEl.value?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' }))
+function revealGroup(event: TransitionEvent, path: string) {
+  if (event.target === event.currentTarget && event.propertyName === 'grid-template-rows' && isOpen(path)) {
+    ;(event.currentTarget as HTMLElement).parentElement?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }
+}
 
 async function logout() {
   await auth.logout()
@@ -42,15 +54,16 @@ async function logout() {
       </div>
     </div>
 
-    <nav class="min-h-0 flex-1 px-2 -mx-2 space-y-1 overflow-y-auto overscroll-contain [scrollbar-color:var(--color-stone-700)_transparent] scrollbar-thin" :aria-label="at('nav.menu')">
-      <template v-for="item in nav" :key="item.path">
+    <nav ref="navEl" class="min-h-0 flex-1 px-2 -mx-2 space-y-1 overflow-y-auto overscroll-contain [scrollbar-color:var(--color-stone-700)_transparent] scrollbar-thin" :aria-label="at('nav.menu')">
+      <template v-for="(item, index) in nav" :key="item.path">
+       
         <div v-if="item.children">
           <button
             type="button"
             class="flex w-full items-center gap-3 border-s px-3 py-3 text-sm transition-colors"
             :class="
-              isActive(item.path)
-                ? 'border-key-active rounded-s-none rounded-e-4xl bg-stone-800/70 text-key-active'
+              isGroupActive(item)
+                ? 'border-key-active rounded-s-none rounded-e-4xl text-key-active hover:bg-stone-800/50'
                 : 'border-transparent rounded-s-none rounded-e-4xl text-stone-300 hover:bg-stone-800/50 hover:text-stone-50'
             "
             :aria-expanded="isOpen(item.path)"
@@ -69,6 +82,7 @@ async function logout() {
             class="grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none"
             :class="isOpen(item.path) ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'"
             :inert="!isOpen(item.path)"
+            @transitionend="revealGroup($event, item.path)"
           >
             <div class="overflow-hidden">
               <div class="mt-1 space-y-1 ps-8">

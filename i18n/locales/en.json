@@ -3,13 +3,16 @@
     "name": "Piano admin"
   },
   "nav": {
+    "groupUsers": "Users",
+    "groupSales": "Sales and subscriptions",
+    "appearance": "Appearance",
     "dashboard": "Dashboard",
     "menu": "Menu",
     "backToSite": "Back to site",
     "logout": "Log out",
     "language": "Language",
     "theme": "Theme",
-    "users": "Users",
+    "users": "User management",
     "subscriptions": "Subscriptions",
     "orders": "Orders",
     "gateways": "Gateways",
@@ -29,7 +32,7 @@
     "siteMaintenance": "Maintenance mode",
     "logs": "Activity log",
     "gameplay": "Practice and scoring",
-    "staff": "Staff",
+    "staff": "Staff management",
     "system": "System",
     "blogPosts": "Posts",
     "blogCategories": "Categories",
@@ -42,7 +45,7 @@
     "settings": "Settings"
   },
   "settings": {
-    "title": "Settings",
+    "title": "Appearance",
     "hint": "Panel appearance and language. Changes apply immediately and are saved in this browser.",
     "theme": { "title": "Panel theme", "hint": "Choose the panel's color scheme." },
     "language": { "title": "Panel language", "hint": "Choose the panel's language and text direction." }
@@ -342,7 +345,7 @@
     "server": "The server ran into a problem. Please try again in a moment."
   },
   "users": {
-    "title": "Users",
+    "title": "User management",
     "total": "{count} users in total",
     "searchLabel": "Search",
     "searchPlaceholder": "Name, phone or email",
@@ -1402,6 +1405,11 @@
     "saved": "Banner saved."
   },
   "maintenance": {
+    "headerOn": "Maintenance: on",
+    "headerOff": "Maintenance: off",
+    "disableTitle": "Reopen the site?",
+    "disableMessage": "Maintenance mode will be turned off and visitors will see the site again.",
+    "disableButton": "Turn off maintenance",
     "title": "Maintenance mode",
     "intro": "Closes the site for visitors while you work on it. Admins and support staff can still use the site and this panel.",
     "enabled": "Maintenance mode is on",
@@ -1508,7 +1516,7 @@
     }
   },
   "staff": {
-    "title": "Staff",
+    "title": "Staff management",
     "hint": "Admins and support staff. Give a role to someone who already signed up on the site, using their mobile number.",
     "columns": {
       "user": "Person",
