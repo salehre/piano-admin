@@ -13,6 +13,7 @@ const LANGS: readonly { value: AdminLang; label: string; code: string }[] = [
   { value: 'fa', label: 'فارسی', code: 'FA' },
   { value: 'en', label: 'English', code: 'EN' },
   { value: 'ar', label: 'العربية', code: 'AR' },
+  { value: 'tr', label: 'Türkçe', code: 'TR' },
 ]
 
 const themes = computed(() => THEMES.map((value) => ({ value, label: at(`themes.${value}`), swatch: THEME_SWATCH[value] })))
@@ -51,7 +52,7 @@ const themes = computed(() => THEMES.map((value) => ({ value, label: at(`themes.
     <UiCard surface="panel" radius="1.25rem" class="p-5">
       <h2 id="settings-lang" class="text-base font-semibold text-stone-50">{{ at('settings.language.title') }}</h2>
       <p class="mt-1 text-sm text-stone-400">{{ at('settings.language.hint') }}</p>
-      <div role="radiogroup" aria-labelledby="settings-lang" class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div role="radiogroup" aria-labelledby="settings-lang" class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <button
           v-for="l in LANGS"
           :key="l.value"

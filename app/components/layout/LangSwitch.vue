@@ -9,6 +9,7 @@ const options = [
   { value: 'fa', label: 'فارسی' },
   { value: 'en', label: 'English' },
   { value: 'ar', label: 'العربية' },
+  { value: 'tr', label: 'Türkçe' },
 ] as const
 
 const selected = computed<AdminLang>({ get: () => lang.value, set: (value) => void setLang(value) })

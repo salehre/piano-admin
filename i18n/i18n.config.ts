@@ -19,11 +19,12 @@ export default defineI18nConfig(() => ({
   fallbackLocale: 'en',
   datetimeFormats: {
     en: { long: dateLong, short: dateTimeShort },
+    tr: { long: dateLong, short: dateTimeShort },
     ar: { long: { ...dateLong, ...latn }, short: { ...dateTimeShort, ...latn } },
     fa: {
       long: { ...dateLong, calendar: 'persian' },
       short: { ...dateTimeShort, calendar: 'persian' },
     },
   },
-  numberFormats: { en: numbers, fa: numbers, ar: arNumbers },
+  numberFormats: { en: numbers, fa: numbers, ar: arNumbers, tr: numbers },
 }))

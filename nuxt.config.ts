@@ -19,6 +19,7 @@ export default defineNuxtConfig({
       { code: 'fa', language: 'fa-IR', file: 'fa.json' },
       { code: 'en', language: 'en-US', file: 'en.json' },
       { code: 'ar', language: 'ar', file: 'ar.json' },
+      { code: 'tr', language: 'tr-TR', file: 'tr.json' },
     ],
     vueI18n: './i18n.config.ts',
     detectBrowserLanguage: {

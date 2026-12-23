@@ -21,13 +21,14 @@ const id = useId()
 const { lang } = useAdminT()
 
 const isFa = computed(() => lang.value === 'fa')
-const isRtl = computed(() => lang.value !== 'en')
+const isRtl = computed(() => lang.value === 'fa' || lang.value === 'ar')
 
 // متن دکمه‌ها و عنوان ستون‌ها (اگه خواستی بذارشون توی فایل ترجمه‌ی پنل)
 const texts = {
   fa: { year: 'سال', month: 'ماه', day: 'روز', today: 'امروز', cancel: 'انصراف', confirm: 'تأیید' },
   en: { year: 'Year', month: 'Month', day: 'Day', today: 'Today', cancel: 'Cancel', confirm: 'Confirm' },
   ar: { year: 'السنة', month: 'الشهر', day: 'اليوم', today: 'اليوم', cancel: 'إلغاء', confirm: 'تأكيد' },
+  tr: { year: 'Yıl', month: 'Ay', day: 'Gün', today: 'Bugün', cancel: 'İptal', confirm: 'Onayla' },
 } as const
 const t = computed(() => texts[lang.value as keyof typeof texts] ?? texts.en)
 

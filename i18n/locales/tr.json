@@ -1,0 +1,1676 @@
+{
+  "app": {
+    "name": "Piano yönetim paneli"
+  },
+  "nav": {
+    "groupUsers": "Kullanıcılar",
+    "groupSales": "Satışlar ve abonelikler",
+    "appearance": "Görünüm",
+    "dashboard": "Kontrol paneli",
+    "menu": "Menü",
+    "backToSite": "Siteye dön",
+    "logout": "Çıkış yap",
+    "language": "Dil",
+    "theme": "Tema",
+    "users": "Kullanıcı yönetimi",
+    "subscriptions": "Abonelikler",
+    "orders": "Siparişler",
+    "gateways": "Ödeme ağ geçitleri",
+    "gatewayPayment": "Ödeme ağ geçidi",
+    "gatewaySms": "SMS ağ geçidi",
+    "messages": "Mesajlar",
+    "club": "Kulüp",
+    "blog": "Blog",
+    "faq": "SSS",
+    "site": "Site içeriği",
+    "siteContact": "İletişim bilgileri",
+    "pageTerms": "Şartlar",
+    "pagePrivacy": "Gizlilik politikası",
+    "pageAbout": "Hakkımızda",
+    "siteMessages": "E-postalar ve mesajlar",
+    "siteAnnouncement": "Duyuru bandı",
+    "siteMaintenance": "Bakım modu",
+    "logs": "İşlem kaydı",
+    "gameplay": "Çalışma ve puanlama",
+    "staff": "Personel yönetimi",
+    "system": "Sistem",
+    "blogPosts": "Yazılar",
+    "blogCategories": "Kategoriler",
+    "blogTags": "Etiketler",
+    "blogComments": "Yorumlar",
+    "coupons": "İndirim kodları",
+    "songs": "Çalışma parçaları",
+    "lessons": "Dersler",
+    "analytics": "Trafik istatistikleri",
+    "settings": "Ayarlar"
+  },
+  "settings": {
+    "title": "Görünüm",
+    "hint": "Panel görünümü ve dili. Değişiklikler anında uygulanır ve bu tarayıcıya kaydedilir.",
+    "theme": { "title": "Panel teması", "hint": "Panelin renk düzenini seçin." },
+    "language": { "title": "Panel dili", "hint": "Panel dilini ve metin yönünü seçin." }
+  },
+  "themes": {
+    "navy": "Lacivert",
+    "dark": "Kahverengi",
+    "wine": "Şarap kırmızısı",
+    "light": "Açık"
+  },
+  "status": {
+    "user": "Kullanıcı",
+    "support": "Destek",
+    "admin": "Yönetici"
+  },
+  "login": {
+    "title": "Yönetim panelinde oturum açın",
+    "subtitle": "Hesabınızın telefon numarası ve şifresini kullanın.",
+    "phone": "Telefon numarası",
+    "phonePlaceholder": "09123456789",
+    "password": "Şifre",
+    "showPassword": "Şifreyi göster",
+    "hidePassword": "Şifreyi gizle",
+    "submit": "Giriş yap",
+    "submitting": "Giriş yapılıyor…"
+  },
+  "forbidden": {
+    "title": "Panele erişim yok",
+    "text": "Bu hesap yönetici veya destek hesabı değil. Çıkış yapın ve başka bir hesapla oturum açın."
+  },
+  "logout": {
+    "confirmTitle": "Emin misiniz?",
+    "confirmMessage": "Yönetim panelinden çıkış yapmak istiyor musunuz?"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "updatedAt": "Updated {time}",
+    "refresh": "Refresh",
+    "stats": {
+      "users": "Total users",
+      "newUsers": "New users (7 days)",
+      "premium": "Active premium",
+      "staff": "Staff accounts",
+      "contact": "Contact messages",
+      "club": "Club members",
+      "clubConfirmed": "{count} confirmed",
+      "contactUnread": "{count} unread"
+    }
+  },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "save": "Save changes",
+    "saving": "Saving…",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {last}",
+    "clearFilters": "Clear filters",
+    "delete": "Delete",
+    "close": "Close",
+    "id": "ID"
+  },
+  "admin": {
+    "errors": {
+      "forbidden": "You do not have access to this section.",
+      "unauthenticated": "Please sign in again.",
+      "userNotFound": "This user does not exist.",
+      "invalid": "The submitted data is not valid.",
+      "cannotChangeOwnStatus": "You cannot change your own role.",
+      "cannotDeleteAdmin": "Admin accounts cannot be deleted. Change the role first.",
+      "invalidDays": "Enter a whole number of days between {min} and {max}.",
+      "conflict": "Another change was made at the same time. Please try again.",
+      "messageNotFound": "This message does not exist.",
+      "memberNotFound": "This member does not exist.",
+      "blog": {
+        "notFound": "This post does not exist.",
+        "slugInvalid": "The address must use lowercase English letters, numbers and hyphens only.",
+        "slugTaken": "Another post already uses this address.",
+        "tagInvalid": "Choose a category.",
+        "tagsInvalid": "Choose up to {max} existing tags.",
+        "readMinutesInvalid": "Reading time must be a whole number between {min} and {max}.",
+        "dateInvalid": "Enter a valid publish date.",
+        "translationInvalid": "The {locale} text is incomplete: it needs a title, a short summary and some text.",
+        "noTranslation": "Fill in at least one language.",
+        "imageInvalid": "Choose a JPG, PNG or WebP image.",
+        "imageTooLarge": "The image must be 2 MB or smaller."
+      },
+      "faq": {
+        "notFound": "This question does not exist.",
+        "translationInvalid": "The {locale} text is incomplete: it needs both a question and an answer (or leave both empty).",
+        "noTranslation": "Fill in at least one language.",
+        "invalidOrder": "The new order is not valid. Refresh the page and try again.",
+        "tooMany": "You can have at most {max} questions."
+      },
+      "site": {
+        "email": "Enter a valid email address (up to {max} characters) or leave it empty.",
+        "phone": "Enter a valid phone number (digits, spaces, dashes, and an optional + at the start) or leave it empty.",
+        "map": "Enter the latitude (-90 to 90) and the longitude (-180 to 180) as numbers.",
+        "socialUrl": "The {name} link must be a full address starting with https:// (up to {max} characters), or empty."
+      },
+      "pages": {
+        "notFound": "This page does not exist.",
+        "invalid": "The submitted data is not valid.",
+        "date": "Enter a valid last-updated date.",
+        "localeIncomplete": "The {locale} text is incomplete: fill in every field, or clear that whole language to use the site's default text.",
+        "tooLong": "A text in the {locale} version is too long (at most {max} characters).",
+        "tooManySections": "A page can have at most {max} sections.",
+        "tooManyItems": "A section can have at most {max} bullet points."
+      },
+      "coupons": {
+        "notFound": "This discount code does not exist.",
+        "code": "The code must be {min} to {max} characters: English letters, digits, - or _.",
+        "type": "Choose the discount type.",
+        "valuePercent": "Enter the discount percent as a whole number from {min} to {max}.",
+        "valueFixed": "Enter the discount amount in Toman, from {min} to {max}.",
+        "period": "Choose which billing period the code works for.",
+        "maxUses": "Enter the total number of uses as a whole number up to {max}, or leave it empty for no limit.",
+        "perUser": "Enter how many times one user can use the code (1 to {max}).",
+        "dates": "The dates are not valid. The end date cannot be before the start date.",
+        "invalid": "The submitted data is not valid.",
+        "note": "The note can be at most {max} characters.",
+        "codeTaken": "Another discount code already uses this code.",
+        "codeLocked": "This code has already been used in a payment, so its code can't be changed. You can still change everything else."
+      },
+      "messages": {
+        "invalid": "The submitted texts are not valid.",
+        "tooLong": "A text is too long (at most {max} characters).",
+        "subjectLine": "The email subject must be a single line."
+      },
+      "blogTerms": {
+        "slug": "The slug must be lowercase English letters, digits and single dashes, up to {max} characters (like ear-training).",
+        "order": "The order must be a whole number from 0 to {max}.",
+        "nameTooLong": "A name can be at most {max} characters.",
+        "noName": "Write the name in at least one language.",
+        "slugTaken": "This slug is already used.",
+        "notFound": "This item does not exist.",
+        "inUse": "{count} posts use this category. Move them to another category first."
+      },
+      "blogComments": {
+        "notFound": "This comment does not exist."
+      },
+      "moderation": {
+        "cannotBlockSelf": "You can't block your own account.",
+        "cannotBlockAdmin": "Admin accounts can't be blocked. Change the role first.",
+        "reasonTooLong": "The reason can be at most {max} characters.",
+        "scopes": "Choose at least one thing to reset.",
+        "recordingNotFound": "This recording does not exist."
+      },
+      "announcement": {
+        "kind": "Choose the banner type.",
+        "dates": "The dates are not valid. The end date cannot be before the start date.",
+        "link": "The link must be a full address starting with https:// (up to {max} characters), or empty.",
+        "textTooLong": "A banner text can be at most {max} characters.",
+        "singleLine": "A banner text must be a single line.",
+        "noText": "Write the banner text in at least one language before turning it on."
+      },
+      "maintenance": {
+        "textTooLong": "A message can be at most {max} characters."
+      },
+      "staff": {
+        "phone": "Enter a valid mobile number.",
+        "role": "Choose a role: support or admin.",
+        "userNotFound": "No user with this number. They need to sign up on the site first.",
+        "blocked": "This account is blocked. Unblock it first."
+      },
+      "system": {
+        "jobNotFound": "This job does not exist (it may already be gone)."
+      },
+      "gameplay": {
+        "range": "The value of “{field}” must be between {min} and {max}.",
+        "windowsOrder": "The hit windows must grow: perfect < good < okay.",
+        "starsOrder": "The star thresholds must grow: 1 star < 2 stars < 3 stars.",
+        "pointsOrder": "A better hit can't earn fewer points: perfect ≥ good ≥ early and late."
+      },
+      "analytics": {
+        "invalid": "Invalid settings.",
+        "websiteId": "The website ID must look like xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.",
+        "baseUrl": "The server URL must start with http:// or https:// (e.g. https://analytics.example.com).",
+        "username": "Enter the username.",
+        "password": "Enter the password.",
+        "apiKey": "The API key is not valid.",
+        "notConfigured": "Set up the Umami connection in settings first.",
+        "authFailed": "Couldn't sign in to Umami. Check the username, password or API key.",
+        "upstream": "Umami didn't respond. Check the server URL and website ID."
+      },
+      "settings": {
+        "trialDays": "Enter the trial length as a whole number of days from {min} to {max}.",
+        "recordings": "Enter the recordings limit as a whole number from {min} to {max}.",
+        "recordingsOrder": "The premium limit cannot be lower than the free limit.",
+        "freeInvalid": "The free plan features are not valid.",
+        "freeLessons": "Enter the number of free lessons as a whole number from {min} to {max}.",
+        "freeEarModes": "Choose ear-training modes from the list.",
+        "freeInstruments": "Choose instruments from the list. The grand piano always stays free."
+      },
+      "campaign": {
+        "notFound": "This email does not exist.",
+        "subject": "Enter a subject (one line, up to {max} characters).",
+        "body": "Enter the message (up to {max} characters).",
+        "noRecipients": "There are no confirmed members to send to.",
+        "duplicate": "This same email was just submitted. Wait a few minutes.",
+        "noAdminEmail": "To send a test, first add your own email in your account profile.",
+        "sendFailed": "The email could not be sent. Check the server mail settings."
+      },
+      "gateways": {
+        "invalid": "The submitted data is not valid.",
+        "prices": "Enter the prices as whole numbers from {min} to {max} Toman, with the yearly price not lower than the monthly one.",
+        "merchant": "The Zarinpal merchant ID must look like xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.",
+        "idpayKey": "The IDPay API key is not valid.",
+        "needsCredentials": "To enable purchases, enter the key of the selected provider.",
+        "smsKey": "The SMS API key is not valid.",
+        "smsTemplate": "The template ID must be a whole number.",
+        "smsParameter": "The parameter name must start with a Latin letter and contain only letters, digits and _ (up to 30 characters).",
+        "smsNeedsConfig": "For sms.ir, enter the API key and the template ID.",
+        "smsNotConfigured": "First save the API key and choose sms.ir.",
+        "smsCreditFailed": "Could not read the credit; check the API key and the server connection.",
+        "smsPhone": "Enter a valid mobile number.",
+        "smsFailed": "The SMS could not be sent. Check the sms.ir settings (key and template ID)."
+      },
+      "payments": {
+        "notFound": "This order was not found.",
+        "alreadyPaid": "This order has already been paid and confirmed.",
+        "notPending": "Only a pending order can be rejected."
+      },
+      "songs": {
+        "notFound": "This song does not exist.",
+        "noTitle": "Enter a title for at least one language.",
+        "title": "The title can be at most {max} characters.",
+        "composer": "The composer can be at most {max} characters.",
+        "level": "The level must be 1 to 3.",
+        "category": "The category is not valid.",
+        "bpm": "Enter the tempo (BPM) as a whole number from {min} to {max}.",
+        "beatsPerBar": "Beats per bar must be a whole number from 1 to {max}.",
+        "pickup": "The pickup must be a number from 0 to {max}.",
+        "track": "The notes are not written correctly. Each token must look like \"note:beats\" (e.g. C4:1, a chord with + like C4+E4:2, a rest r:1).",
+        "trackLong": "Each hand can be at most {max} characters.",
+        "noNotes": "The song needs at least one note.",
+        "tooManyNotes": "The song can have at most {max} notes in total.",
+        "tooMany": "You can have at most {max} songs.",
+        "invalidOrder": "The new order is not valid. Refresh the page and try again."
+      },
+      "lessons": {
+        "notFound": "This lesson does not exist.",
+        "noTitle": "Enter a title for at least one language.",
+        "title": "The title can be at most {max} characters.",
+        "desc": "The short description can be at most {max} characters.",
+        "noSteps": "A lesson needs at least one step.",
+        "tooManySteps": "A lesson can have at most {max} steps.",
+        "tooMany": "You can have at most {max} lessons.",
+        "invalidOrder": "The new order is not valid. Refresh the page and try again.",
+        "kind": "The type of step {step} is not valid.",
+        "text": "The text of step {step} can be at most {max} characters.",
+        "noText": "Write the text of step {step} in at least one language.",
+        "noteCount": "Step {step} needs between {min} and {max} notes.",
+        "note": "The notes of step {step} are not written correctly (like C4 or F#3).",
+        "noteRange": "Notes the user has to play must be between C3 and C5 (step {step}).",
+        "clef": "Choose a clef for step {step}.",
+        "staffNotes": "The staff notes of step {step} are not valid.",
+        "beats": "The note lengths of step {step} are not valid; each note needs a number between 0 and {max}.",
+        "optionCount": "The quiz in step {step} needs {min} to {max} options.",
+        "emptyOption": "One of the quiz options in step {step} is empty.",
+        "option": "Each quiz option can be at most {max} characters (step {step}).",
+        "noTextShort": "Write the text in at least one language.",
+        "noteShort": "Write notes separated by spaces, like C4 or F#3.",
+        "noteCountShort": "The number of notes must be between {min} and {max}.",
+        "noteRangeShort": "Notes the user has to play must be between C3 and C5.",
+        "staffNotesNeeded": "To show a staff, write the staff notes.",
+        "beatsShort": "Write note lengths as positive numbers separated by spaces (like 1 1 2 0.5).",
+        "beatsCount": "You need {count} lengths (one per note).",
+        "optionsShort": "Fill in all options (at least two)."
+      }
+    }
+  },
+  "auth": {
+    "errors": {
+      "incorrectPassword": "Phone number or password is incorrect.",
+      "login": "Sign-in failed. Please try again."
+    },
+    "validation": {
+      "phoneRequired": "Enter your phone number.",
+      "phoneInvalid": "Enter a valid phone number (like 09123456789).",
+      "passwordRequired": "Enter your password.",
+      "nameRequired": "Enter a name.",
+      "nameMin": "The name needs at least {min} letters.",
+      "nameMax": "The name can be at most {max} characters.",
+      "emailMax": "The email can be at most {max} characters.",
+      "emailInvalid": "Enter a valid email address."
+    }
+  },
+  "errors": {
+    "network": "Could not reach the server. Check your connection and try again.",
+    "tooMany": "Too many requests. Please wait a moment.",
+    "generic": "Something went wrong. Please try again.",
+    "notFound": "We couldn't find what you asked for.",
+    "tooLarge": "The file or request is too large.",
+    "sessionExpired": "Your session has expired. Refresh the page and try again.",
+    "server": "The server ran into a problem. Please try again in a moment."
+  },
+  "users": {
+    "title": "User management",
+    "total": "{count} users in total",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Name, phone or email",
+    "filters": {
+      "status": "Role",
+      "plan": "Plan",
+      "allStatuses": "All roles",
+      "allPlans": "All plans",
+      "clear": "Clear filters",
+      "onlyBlocked": "Only blocked accounts"
+    },
+    "plan": {
+      "premium": "Premium",
+      "free": "Free",
+      "until": "Until {date}",
+      "trial": "Free trial",
+      "purchase": "Purchased"
+    },
+    "columns": {
+      "user": "User",
+      "phone": "Phone",
+      "status": "Role",
+      "plan": "Plan",
+      "joined": "Joined"
+    },
+    "empty": "No users match your search.",
+    "blockedBadge": "Blocked",
+    "detail": {
+      "back": "Back to users",
+      "joined": "Joined {date}",
+      "phoneVerified": "Phone verified",
+      "phoneUnverified": "Phone not verified",
+      "recordings": "Saved recordings",
+      "profile": {
+        "title": "Profile",
+        "displayName": "Name",
+        "email": "Email",
+        "country": "Country",
+        "yearsPlaying": "Years playing",
+        "nationalId": "National ID",
+        "address": "Address",
+        "adminOnly": "Admins only",
+        "status": "Role",
+        "ownStatusHint": "You cannot change your own role.",
+        "readOnly": "You can view this profile but not edit it.",
+        "saved": "Changes saved."
+      },
+      "avatar": {
+        "title": "Profile photo",
+        "has": "The user uploaded this photo to their profile.",
+        "none": "The user has not uploaded a profile photo.",
+        "remove": "Remove photo",
+        "removeTitle": "Remove profile photo",
+        "removeMessage": "This user's profile photo will be deleted and will no longer show on the site. This can't be undone.",
+        "removed": "Profile photo removed."
+      },
+      "subscription": {
+        "title": "Subscription",
+        "source": "Source: {source}",
+        "trialUsed": "Free trial already used",
+        "trialNotUsed": "Free trial not used yet",
+        "quickAdd": "Add premium time",
+        "preset": "+{days} days",
+        "daysLabel": "Number of days",
+        "add": "Add days",
+        "revoke": "End premium",
+        "revokeTitle": "End premium?",
+        "revokeMessage": "This user goes back to the free plan right away.",
+        "granted": "Premium updated.",
+        "revoked": "Premium ended."
+      },
+      "danger": {
+        "title": "Delete account",
+        "text": "Deleting removes the account together with its recordings, progress and favorites. This cannot be undone.",
+        "button": "Delete user",
+        "confirmTitle": "Delete this user?",
+        "confirmMessage": "{name} and all their data will be permanently deleted.",
+        "adminBlocked": "Admin accounts cannot be deleted. Change the role first.",
+        "deleted": "User deleted."
+      }
+    }
+  },
+  "subscriptions": {
+    "title": "Subscriptions",
+    "total": "{count} subscriptions",
+    "settingsLink": "Plan settings",
+    "summary": {
+      "total": "All subscriptions",
+      "active": "Active",
+      "activeTrial": "Active trials",
+      "activePurchase": "Active purchases",
+      "expiring": "Expiring soon",
+      "expiringHint": "Less than {days} days left"
+    },
+    "searchLabel": "Search",
+    "searchPlaceholder": "User name, phone or email",
+    "filters": {
+      "state": "Status",
+      "source": "Type",
+      "sort": "Sort by",
+      "allStates": "All statuses",
+      "allSources": "All types"
+    },
+    "state": {
+      "active": "Active",
+      "expiring": "Expiring soon",
+      "expired": "Expired"
+    },
+    "source": {
+      "trial": "Free trial",
+      "purchase": "Purchased"
+    },
+    "sort": {
+      "updatedDesc": "Last changed",
+      "expiresAsc": "Ending soonest",
+      "expiresDesc": "Ending latest"
+    },
+    "columns": {
+      "user": "User",
+      "source": "Type",
+      "state": "Status",
+      "expires": "Ends",
+      "updated": "Last changed"
+    },
+    "daysLeft": "{count} days left",
+    "empty": "No subscriptions found.",
+    "settings": {
+      "title": "Plan settings",
+      "back": "Back to subscriptions",
+      "intro": "These values are enforced on the server and also shown on the site's pricing page and recording limits.",
+      "trialTitle": "Free trial",
+      "trialDays": "Trial length (days)",
+      "trialDaysHint": "A whole number from {min} to {max}. Applies to new trials only; trials already running are not changed.",
+      "recordingsTitle": "Saved recordings limit",
+      "recordingsFree": "Free users",
+      "recordingsPremium": "Premium users",
+      "recordingsHint": "A whole number from {min} to {max}. Existing recordings are never deleted; once the limit is reached, saving a new recording is blocked.",
+      "defaultValue": "Default: {value}",
+      "defaultValues": "Default: free {free}, premium {premium}",
+      "resetDefaults": "Restore defaults",
+      "saved": "Settings saved.",
+      "freeTitle": "Free plan features",
+      "freeIntro": "What the site unlocks for free users. These locks are applied on the site itself and shown on the pricing page. Premium users always get everything.",
+      "freeLessons": "Free lessons",
+      "freeLessonsHint": "How many lessons, counted from the first, are open for free. 0 locks every lesson.",
+      "freeEarModes": "Free ear-training modes",
+      "freeEarModesHint": "Leave all unticked to make ear training premium-only.",
+      "freeInstruments": "Free instruments",
+      "freeInstrumentsHint": "The grand piano is the default sound of the site, so it always stays free.",
+      "freeSoundTools": "Free sound tools",
+      "freeReverb": "Reverb",
+      "freeTranspose": "Transpose",
+      "freeNote": "Changes appear the next time a visitor loads the site.",
+      "earModes": {
+        "interval": "Intervals",
+        "chord": "Chords",
+        "scale": "Scales",
+        "note": "Note names",
+        "progression": "Chord progressions"
+      },
+      "instruments": {
+        "grand": "Grand piano",
+        "electric": "Electric piano",
+        "organ": "Organ",
+        "pad": "Synth pad",
+        "musicbox": "Music box"
+      }
+    }
+  },
+  "analytics": {
+    "title": "Traffic stats",
+    "intro": "Site traffic from Umami: visitors, top pages, referrers and devices.",
+    "range": "Time range",
+    "ranges": { "24h": "Last 24 hours", "7d": "Last 7 days", "30d": "Last 30 days", "90d": "Last 90 days" },
+    "settingsLink": "Connection settings",
+    "notConfigured": "The Umami connection isn't set up yet. Enter your server address and login in settings.",
+    "goSettings": "Go to settings",
+    "active": "{count} visitors online",
+    "updatedAt": "Last updated: {time}",
+    "stats": { "visitors": "Visitors", "pageviews": "Pageviews", "visits": "Visits", "bounceRate": "Bounce rate", "avgTime": "Avg. visit time" },
+    "traffic": "Traffic over time",
+    "empty": "No data yet.",
+    "direct": "Direct",
+    "unknown": "Unknown",
+    "duration": { "s": "{s}s", "ms": "{m}m {s}s" },
+    "top": { "pages": "Top pages", "referrers": "Referrers", "countries": "Countries", "browsers": "Browsers", "devices": "Devices", "os": "Operating systems" },
+    "devices": { "desktop": "Desktop", "laptop": "Laptop", "mobile": "Mobile", "tablet": "Tablet" },
+    "settings": {
+      "back": "Back to traffic stats",
+      "title": "Umami settings",
+      "intro": "Connect the panel to Umami to show stats. Credentials are stored encrypted and never sent back to the browser.",
+      "connection": "Connection",
+      "connected": "Connected",
+      "notConnected": "Not configured",
+      "mode": "Umami type",
+      "modes": { "selfhosted": "My own server", "cloud": "Umami Cloud" },
+      "baseUrl": "Umami server URL",
+      "websiteId": "Website ID",
+      "websiteIdHint": "In Umami: Settings → Websites → your site → Edit; it's the same ID used in the site's tracking script.",
+      "username": "Username",
+      "password": "Password",
+      "passwordHint": "Enter the username and password of an Umami user (a view-only user is best).",
+      "apiKey": "API key",
+      "saved": "Umami settings saved.",
+      "test": "Test connection",
+      "testing": "Testing…",
+      "testOk": "Connected to Umami.",
+      "saveBeforeTest": "Save your changes first to test the connection."
+    }
+  },
+  "gateways": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "keyKeepHint": "A key is saved. Type a new key only to replace it; leave it empty to keep the current one.",
+    "keyMissing": "No key has been saved yet.",
+    "payment": {
+      "title": "Payment gateway",
+      "intro": "Premium subscriptions are paid through this gateway. After the bank confirms, the subscription is activated or extended automatically.",
+      "connection": "Gateway connection",
+      "enabled": "Enable online purchases",
+      "enabledHint": "Until you turn this on, the site's buy button says the gateway is not active.",
+      "provider": "Provider",
+      "providers": {
+        "zarinpal": "Zarinpal",
+        "idpay": "IDPay"
+      },
+      "merchantId": "Zarinpal merchant ID",
+      "apiKey": "IDPay API key",
+      "sandbox": "Test mode (sandbox)",
+      "sandboxHint": "Payments are not real and only test the purchase flow; turn it off before going live.",
+      "callbackUrl": "Callback URL",
+      "callbackHint": "If the gateway panel asks for a callback URL or domain, register this address.",
+      "pricesTitle": "Subscription prices",
+      "priceMonthly": "Monthly plan price (Toman)",
+      "priceYearly": "Yearly plan price (Toman)",
+      "pricesHint": "A whole number from {min} to {max} Toman; the yearly price must not be lower than the monthly one. These prices appear on the site's pricing page, and the server decides the amount charged.",
+      "pricesDefault": "Default: monthly {monthly}, yearly {yearly}.",
+      "resetPrices": "Reset prices to default",
+      "saved": "Gateway settings saved.",
+      "toman": "Toman"
+    },
+    "sms": {
+      "title": "SMS gateway",
+      "intro": "Verification and password-reset codes are sent through this gateway.",
+      "connection": "SMS service connection",
+      "provider": "Provider",
+      "providers": {
+        "smsir": "sms.ir",
+        "log": "Test mode (log only)"
+      },
+      "logWarning": "In test mode no SMS is sent and the code is only written to the server log; do not use it on the live site.",
+      "apiKey": "API key",
+      "templateId": "Template ID",
+      "parameterName": "Template parameter name",
+      "templateHint": "In your sms.ir panel create a \"quick send\" template with a single code parameter (for example #{name}#), and enter its ID here once the template is approved. The parameter name must match the template exactly (default {name}).",
+      "fromEnv": "SMS settings have not been saved from the panel yet, so sending follows the server .env setting ({driver}). Saving this page makes the panel settings take over.",
+      "saved": "SMS settings saved.",
+      "tools": "Check the connection",
+      "toolsHint": "These tools use the saved settings.",
+      "saveFirst": "Save your changes first; the tools use the saved settings.",
+      "checkCredit": "Check panel credit",
+      "checking": "Checking…",
+      "credit": "Remaining credit: {credit}",
+      "testPhone": "Mobile number for a test",
+      "sendTest": "Send test code",
+      "testing": "Sending…",
+      "testSent": "A test code was sent to {phone}."
+    }
+  },
+  "orders": {
+    "title": "Orders",
+    "intro": "Every subscription payment is recorded here. If a user paid but their subscription was not activated, confirm the order to activate or extend their plan.",
+    "pendingHint": "Pending orders are either unfinished payments or ones where the bank's return never reached the server. Check the payment in the bank panel before confirming.",
+    "toman": "Toman",
+    "coupon": "Code {code} · was {original}",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Name, phone or reference code",
+    "filters": {
+      "status": "Status",
+      "all": "All statuses"
+    },
+    "status": {
+      "paid": "Paid",
+      "pending": "Pending",
+      "failed": "Failed"
+    },
+    "periods": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "summary": {
+      "pending": "Awaiting review",
+      "paidCount": "Successful payments",
+      "paidTotal": "Total paid",
+      "failed": "Failed"
+    },
+    "columns": {
+      "user": "User",
+      "plan": "Plan and gateway",
+      "amount": "Amount",
+      "status": "Status",
+      "ref": "Reference",
+      "date": "Date",
+      "actions": "Actions"
+    },
+    "confirm": "Confirm and activate",
+    "reject": "Reject",
+    "empty": "No orders found.",
+    "reviewedBy": "Reviewed by {name}",
+    "confirmTitle": "Confirm order",
+    "confirmMessage": "The {plan} order of {name} for {amount} will be confirmed and the user's subscription activated or extended. Continue?",
+    "rejectTitle": "Reject order",
+    "rejectMessage": "The order of {name} will be rejected and no subscription will be activated. Continue?",
+    "confirmed": "The order of {name} was confirmed and the subscription activated.",
+    "rejected": "The order of {name} was rejected."
+  },
+  "songs": {
+    "title": "Practice songs",
+    "hint": "Songs you publish here appear in the practice section alongside the site's built-in songs.",
+    "new": "New song",
+    "empty": "You have not created any songs yet.",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "columns": {
+      "order": "#",
+      "title": "Title",
+      "category": "Category",
+      "level": "Level",
+      "notes": "Notes and tempo",
+      "status": "Status",
+      "move": "Order"
+    },
+    "categories": {
+      "kids": "Kids",
+      "classical": "Classical",
+      "holiday": "Holiday"
+    },
+    "levels": {
+      "1": "Easy",
+      "2": "Medium",
+      "3": "Hard"
+    },
+    "status": {
+      "published": "Published",
+      "draft": "Draft"
+    },
+    "form": {
+      "back": "Back to songs",
+      "newTitle": "New song",
+      "editTitle": "Edit song",
+      "sectionInfo": "Song details",
+      "titles": "Song title",
+      "titlesHint": "Write the title of each language in its own tab; a language left empty shows another language's title.",
+      "langFilled": "Filled",
+      "composer": "Composer",
+      "status": "Status",
+      "statusHint": "A draft is not shown on the site.",
+      "category": "Category",
+      "level": "Level",
+      "sectionTempo": "Tempo and meter",
+      "bpm": "Tempo (BPM)",
+      "beatsPerBar": "Beats per bar",
+      "pickup": "Pickup (beats)",
+      "tempoHint": "The pickup is the number of beats before the first full bar; use 0 if there is none.",
+      "sectionNotes": "Notes",
+      "notesHelp": "Write each hand separately. Each token is \"note:beats\"; chords use + and rests use r. The | sign is only for readability. Keep notes between C3 and C5 so they can be played on the site's smallest piano. Example:",
+      "right": "Right hand",
+      "left": "Left hand (optional)",
+      "noteCount": "{count} notes",
+      "created": "Song created.",
+      "saved": "Song saved.",
+      "deleted": "Song deleted.",
+      "confirmTitle": "Delete song",
+      "confirmMessage": "The song \"{title}\" will be deleted permanently and removed from the site. Continue?"
+    }
+  },
+  "lessons": {
+    "title": "Lessons",
+    "hint": "The order of this list is the order of the lessons in the learning path: each lesson opens after the previous one is finished, and the number of free lessons is counted from this order. A draft lesson is not shown on the site.",
+    "new": "New lesson",
+    "empty": "You have not created any lessons yet.",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "columns": {
+      "order": "#",
+      "title": "Title",
+      "steps": "Steps",
+      "languages": "Languages",
+      "status": "Status",
+      "move": "Order"
+    },
+    "status": {
+      "published": "Published",
+      "draft": "Draft"
+    },
+    "kinds": {
+      "info": "Explanation",
+      "seq": "Play in order",
+      "chord": "Chord",
+      "read": "Note reading",
+      "pedal": "Pedal",
+      "quiz": "Quiz"
+    },
+    "kindHints": {
+      "info": "Text the user reads and moves past with the \"Next\" button.",
+      "seq": "The user plays the notes in order; the next key lights up on the piano.",
+      "chord": "The user plays all the notes together (a chord).",
+      "read": "The notes are shown on a staff and the user plays them without any hint.",
+      "pedal": "Like playing in order, but the user has to hold the sustain pedal down.",
+      "quiz": "A multiple-choice question. The first option is the correct one; the site shuffles the order."
+    },
+    "clefs": {
+      "treble": "Treble clef (right hand)",
+      "bass": "Bass clef (left hand)"
+    },
+    "form": {
+      "back": "Back to lessons",
+      "newTitle": "New lesson",
+      "editTitle": "Edit lesson",
+      "langHint": "Pick a language; the title and the text of every step are written in it. A language left empty shows another language's text.",
+      "language": "Language",
+      "missing": "{count} empty",
+      "sectionInfo": "Lesson details",
+      "lessonTitle": "Lesson title",
+      "lessonDesc": "Short description (under the title in the lesson list)",
+      "status": "Status",
+      "statusHint": "A draft is not shown on the site.",
+      "sectionSteps": "Steps",
+      "stepsHint": "A lesson is made of steps the user goes through in order. A lesson usually starts with an explanation, has a few playing exercises and ends with a quiz.",
+      "addStep": "Add a step",
+      "stepKind": "Step type",
+      "stepUp": "Move step up",
+      "stepDown": "Move step down",
+      "stepCopy": "Copy step",
+      "stepDelete": "Delete step",
+      "stepText": "Step text",
+      "question": "Question",
+      "notes": "Notes",
+      "notesHint": "Write notes separated by spaces, like C4 E4 G4 (sharps with #, like F#3). Notes must be between C3 and C5.",
+      "sameAll": "Options are the same in every language",
+      "sameAllHint": "Turn on for notes, numbers and chords (like C E G) so you write them only once.",
+      "correct": "Correct answer",
+      "wrong": "Wrong answer {n}",
+      "removeOption": "Remove option",
+      "addOption": "Add a wrong option",
+      "optionsHint": "Users see the options shuffled; the correct one is always the first you write here.",
+      "showStaff": "Show on a staff (music notation)",
+      "showStaffHint": "The notes are shown on a music staff next to the text.",
+      "staffTitle": "Staff (note reading)",
+      "clef": "Clef",
+      "staffNotes": "Staff notes",
+      "staffNotesOptional": "Staff notes (optional)",
+      "beats": "Note lengths (beats, optional)",
+      "staffHint": "If you leave the staff notes empty, the step's own notes are shown. Note lengths: 1 = quarter, 2 = half, 0.5 = eighth; one per note.",
+      "created": "Lesson created.",
+      "saved": "Lesson saved.",
+      "deleted": "Lesson deleted.",
+      "confirmTitle": "Delete lesson",
+      "confirmMessage": "The lesson \"{title}\" will be deleted permanently and removed from the site's learning path. Continue?"
+    }
+  },
+  "messages": {
+    "title": "Contact messages",
+    "total": "{count} messages",
+    "unreadCount": "{count} unread",
+    "unread": "Unread",
+    "markAllRead": "Mark all as read",
+    "allMarked": "All messages marked as read.",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Name, email, subject or text",
+    "filters": {
+      "status": "Status",
+      "all": "All messages",
+      "unread": "Unread",
+      "read": "Read"
+    },
+    "columns": {
+      "sender": "Sender",
+      "subject": "Subject",
+      "date": "Date"
+    },
+    "empty": "No messages found.",
+    "detail": {
+      "back": "Back to messages",
+      "from": "From",
+      "email": "Email",
+      "date": "Received",
+      "read": "Read",
+      "reply": "Reply by email",
+      "replyPrefix": "Re: {subject}",
+      "markRead": "Mark as read",
+      "markUnread": "Mark as unread",
+      "confirmTitle": "Delete this message?",
+      "confirmMessage": "The message will be permanently deleted.",
+      "markedRead": "Marked as read.",
+      "markedUnread": "Marked as unread.",
+      "deleted": "Message deleted."
+    }
+  },
+  "club": {
+    "title": "Club members",
+    "summary": {
+      "total": "All emails",
+      "confirmed": "Confirmed",
+      "pending": "Waiting for confirmation"
+    },
+    "searchLabel": "Search",
+    "searchPlaceholder": "Email address",
+    "filters": {
+      "status": "Status",
+      "all": "All members"
+    },
+    "status": {
+      "confirmed": "Confirmed",
+      "pending": "Pending"
+    },
+    "columns": {
+      "email": "Email",
+      "status": "Status",
+      "joined": "Signed up",
+      "confirmed": "Confirmed on",
+      "actions": "Actions"
+    },
+    "empty": "No members found.",
+    "export": "Export CSV",
+    "exporting": "Preparing…",
+    "exportFailed": "The file could not be downloaded. Please try again.",
+    "confirmTitle": "Remove this member?",
+    "confirmMessage": "{email} will be removed from the club list.",
+    "deleted": "Member removed.",
+    "campaigns": {
+      "open": "Email members",
+      "title": "Club emails",
+      "back": "Back",
+      "hint": "Emails go only to confirmed members, and every email ends with an unsubscribe link.",
+      "new": "New email",
+      "columns": {
+        "subject": "Subject",
+        "status": "Status",
+        "recipients": "Recipients",
+        "sent": "Sent",
+        "failed": "Failed",
+        "created": "Created"
+      },
+      "empty": "You have not emailed the members yet.",
+      "status": {
+        "queued": "Queued",
+        "sending": "Sending",
+        "sent": "Sent",
+        "failed": "Failed"
+      },
+      "form": {
+        "title": "New email",
+        "back": "Back to emails",
+        "subject": "Subject",
+        "body": "Message",
+        "bodyHint": "Plain text. Line breaks are kept and http and https addresses become links automatically.",
+        "counter": "{count} of {max} characters",
+        "subjectLimit": "The subject must be one line, up to {max} characters.",
+        "recipients": "Recipients: {count} confirmed members",
+        "noRecipients": "There are no confirmed members yet.",
+        "unsubscribeNote": "An unsubscribe link is added to the end of every email automatically. Send yourself a test first (your email must be set in your profile).",
+        "test": "Send a test to my email",
+        "testing": "Sending…",
+        "testSent": "Test email sent to {email}.",
+        "send": "Send to all members",
+        "sending": "Saving…",
+        "confirmTitle": "Send this email to everyone?",
+        "confirmMessage": "\"{subject}\" will be sent to {count} confirmed members. This cannot be undone.",
+        "queued": "The email is queued for sending."
+      },
+      "detail": {
+        "progress": "{done} of {total} recipients processed",
+        "startedAt": "Sending started",
+        "finishedAt": "Sending finished",
+        "body": "Message",
+        "queueHint": "If it has been \"Queued\" for a while, the server queue worker (php artisan queue:work) is not running and nothing is sent until it is.",
+        "failedHint": "Sending stopped because of an unexpected error. The \"Sent\" count shows how far it got; creating a new email would send to the earlier members again."
+      }
+    }
+  },
+  "blog": {
+    "title": "Blog posts",
+    "total": "{count} posts",
+    "new": "New post",
+    "untitled": "(No title)",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Title or address",
+    "filters": {
+      "status": "Status",
+      "all": "All posts"
+    },
+    "status": {
+      "published": "Published",
+      "scheduled": "Scheduled",
+      "draft": "Draft"
+    },
+    "tags": {
+      "beginners": "Beginners",
+      "guides": "Guides",
+      "tips": "Tips",
+      "practice": "Practice"
+    },
+    "columns": {
+      "title": "Title",
+      "slug": "Slug",
+      "tag": "Category",
+      "status": "Status",
+      "publishedAt": "Published",
+      "readMinutes": "Reading time",
+      "languages": "Languages",
+      "updated": "Updated"
+    },
+    "minutes": "{count} min",
+    "empty": "No posts yet.",
+    "form": {
+      "newTitle": "New post",
+      "editTitle": "Edit post",
+      "back": "Back to posts",
+      "sectionDetails": "Post details",
+      "slug": "Address (slug)",
+      "slugHint": "Lowercase English letters, numbers and hyphens, like my-first-post. It becomes the post's web address.",
+      "tag": "Category",
+      "tags": "Tags",
+      "tagsEmpty": "No tags yet. Create them in Blog → Tags.",
+      "tagsHint": "Up to {max} tags. They show on the post and let readers find similar posts.",
+      "commentsEnabled": "Allow comments",
+      "commentsEnabledHint": "Logged-in readers can comment; you approve each comment before it shows.",
+      "readMinutes": "Reading time (minutes)",
+      "status": "Status",
+      "publishedAt": "Publish date",
+      "publishedAtHint": "Pick a future date to schedule the post.",
+      "imageTitle": "Cover image",
+      "imageNone": "No image",
+      "imageLegacy": "Uses the image built into the site",
+      "imageHint": "JPG, PNG or WebP, up to 2 MB. If you leave it empty, a default image is shown.",
+      "imageChoose": "Choose file",
+      "imageRemove": "Remove image",
+      "contentTitle": "Content by language",
+      "contentHint": "Fill in at least one language. A language left empty will not appear on the site.",
+      "fieldTitle": "Title",
+      "fieldExcerpt": "Short summary",
+      "fieldContent": "Text",
+      "contentHelp": "Separate paragraphs with a blank line. Start a line with ## for a heading, and with - for a list item.",
+      "langFilled": "Has content",
+      "viewOnSite": "View on site",
+      "confirmTitle": "Delete this post?",
+      "confirmMessage": "“{title}” and all its translations will be permanently deleted.",
+      "created": "Post created.",
+      "saved": "Post saved.",
+      "imageRemoved": "Image removed.",
+      "deleted": "Post deleted."
+    },
+    "notFound": "This post does not exist."
+  },
+  "faq": {
+    "title": "FAQ",
+    "hint": "Questions appear on the site in this order. Use the arrows to change it.",
+    "new": "New question",
+    "untitled": "(No question)",
+    "empty": "No questions yet.",
+    "columns": {
+      "order": "#",
+      "question": "Question",
+      "languages": "Languages",
+      "status": "Status",
+      "move": "Order"
+    },
+    "status": {
+      "published": "Shown",
+      "hidden": "Hidden"
+    },
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "form": {
+      "newTitle": "New question",
+      "editTitle": "Edit question",
+      "back": "Back to questions",
+      "sectionSettings": "Settings",
+      "status": "Status",
+      "statusHint": "A hidden question is saved but does not appear on the site.",
+      "contentTitle": "Content by language",
+      "contentHint": "Fill in at least one language. A language left empty will not appear on the site.",
+      "question": "Question",
+      "answer": "Answer",
+      "answerHint": "Plain text. Line breaks are not kept on the site.",
+      "langFilled": "Has content",
+      "confirmTitle": "Delete this question?",
+      "confirmMessage": "“{question}” and all its translations will be permanently deleted.",
+      "created": "Question created.",
+      "saved": "Question saved.",
+      "deleted": "Question deleted."
+    }
+  },
+  "site": {
+    "contact": {
+      "title": "Contact info",
+      "intro": "The email, phone, map location and social links shown on the site's contact page and footer.",
+      "detailsTitle": "Email and phone",
+      "detailsHint": "Leave a field empty to hide it from the site.",
+      "email": "Email",
+      "phone": "Phone",
+      "mapTitle": "Map location",
+      "mapHint": "The point shown on the contact page map (decimal degrees, e.g. 36.4525 and 52.3490).",
+      "lat": "Latitude",
+      "lng": "Longitude",
+      "mapPreview": "Preview on the map",
+      "socialsTitle": "Social links",
+      "socialsHint": "Full addresses starting with https://. A link left empty is not shown in the site footer.",
+      "socials": {
+        "telegram": "Telegram",
+        "instagram": "Instagram",
+        "github": "GitHub",
+        "reddit": "Reddit",
+        "x": "X (Twitter)",
+        "youtube": "YouTube",
+        "linkedin": "LinkedIn"
+      },
+      "saved": "Contact info saved."
+    },
+    "pages": {
+      "names": {
+        "terms": "Terms and conditions",
+        "privacy": "Privacy policy",
+        "about": "About us"
+      },
+      "intros": {
+        "terms": "The text of the site's terms page, in each language.",
+        "privacy": "The text of the site's privacy page, in each language.",
+        "about": "The text of the site's About page, in each language. The layout and icons are fixed; only the texts change."
+      },
+      "dateTitle": "Last updated",
+      "date": "Last updated date",
+      "dateHint": "Shown at the top of the page. Change it when you make a real change to the terms.",
+      "contentTitle": "Content by language",
+      "contentHint": "A language you leave completely empty is not saved: the site shows its built-in text for it.",
+      "langFilled": "Has content",
+      "clearLocale": "Use default text",
+      "clearTitle": "Use the default text?",
+      "clearMessage": "The {language} text will be cleared. After you save, the site shows its built-in text for this language.",
+      "clearConfirm": "Clear",
+      "title": "Title",
+      "subtitle": "Subtitle",
+      "intro": "Introduction",
+      "introHint": "Shown under the title.",
+      "sections": "Sections",
+      "section": "Section {n}",
+      "sectionTitle": "Section title",
+      "sectionText": "Text",
+      "sectionItems": "Bullet points (optional)",
+      "sectionItemsHint": "One point per line. They appear as a list under the text.",
+      "addSection": "Add section",
+      "noSections": "No sections yet.",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "paragraph": "Paragraph {n}",
+      "feature": "Feature {n}",
+      "value": "Value {n}",
+      "itemTitle": "Title",
+      "itemText": "Text",
+      "aboutGroups": {
+        "header": "Page header",
+        "story": "Our story",
+        "features": "Features",
+        "values": "Values",
+        "creator": "About the creator",
+        "cta": "Call to action"
+      },
+      "saved": "Page saved."
+    }
+  },
+  "coupons": {
+    "title": "Discount codes",
+    "hint": "Codes users can enter on the pricing page to pay less for a Premium subscription.",
+    "new": "New code",
+    "empty": "No discount codes yet.",
+    "percentOff": "{value}% off",
+    "fixedOff": "{value} off",
+    "noRange": "No time limit",
+    "until": "Until {date}",
+    "from": "From {date}",
+    "columns": {
+      "code": "Code",
+      "discount": "Discount",
+      "validity": "Valid",
+      "uses": "Uses",
+      "saved": "Discount given",
+      "status": "Status"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Disabled",
+      "scheduled": "Scheduled",
+      "expired": "Expired",
+      "exhausted": "Used up"
+    },
+    "types": {
+      "percent": "Percent",
+      "fixed": "Fixed amount"
+    },
+    "periods": {
+      "any": "Monthly and yearly",
+      "monthly": "Monthly only",
+      "yearly": "Yearly only"
+    },
+    "form": {
+      "back": "Back to discount codes",
+      "newTitle": "New discount code",
+      "editTitle": "Edit discount code",
+      "usage": "Used in {used} successful payments, {saved} Toman of discount given.",
+      "codeSection": "Code",
+      "code": "Code",
+      "codeHint": "{min} to {max} characters: English letters, digits, - and _. Users can type it in any letter case.",
+      "generate": "Random code",
+      "note": "Note (only you see it)",
+      "noteHint": "For example the campaign name.",
+      "discountSection": "Discount",
+      "type": "Discount type",
+      "valuePercent": "Percent",
+      "valueFixed": "Amount (Toman)",
+      "valuePercentHint": "A whole number from {min} to {max}.",
+      "valueFixedHint": "At least {min} Toman.",
+      "period": "Works for",
+      "periodHint": "The code is refused for the other billing period.",
+      "minimumNote": "The final price never goes below {min} Toman, because the bank gateway doesn't accept less.",
+      "limitsSection": "Limits",
+      "maxUses": "Total uses",
+      "maxUsesHint": "Empty means unlimited.",
+      "perUser": "Uses per user",
+      "perUserHint": "How many times one user can use this code.",
+      "startsOn": "Starts on",
+      "startsOnHint": "Empty means it works from now.",
+      "expiresOn": "Ends on",
+      "expiresOnHint": "Empty means it never expires. The code works through the end of this day.",
+      "clearDate": "Clear the date",
+      "isActive": "Code is active",
+      "created": "Discount code created.",
+      "saved": "Discount code saved.",
+      "deleted": "Discount code deleted.",
+      "deleteTitle": "Delete this code?",
+      "deleteMessage": "The code {code} will stop working. Past payments keep it in their record."
+    }
+  },
+  "messages": {
+    "title": "Emails and messages",
+    "intro": "The texts of the emails and pages the Web Piano Club sends. They are plain text (no HTML). A field you leave empty uses the built-in text.",
+    "smsNote": "SMS texts (verification and password-reset codes) are not edited here: they are templates registered with your SMS provider (sms.ir or Kavenegar). Choose the template in the SMS gateway settings.",
+    "reset": "Restore defaults",
+    "saved": "Texts saved.",
+    "sendTest": "Send a test email to me",
+    "sending": "Sending…",
+    "sendTestHint": "Sends the confirmation email to your own email address, using the texts above (unsaved changes are saved first). The links inside it are not real.",
+    "testSent": "Test email sent to {email}.",
+    "templates": {
+      "clubConfirm": {
+        "title": "Club confirmation email",
+        "hint": "Sent when someone joins the club with their email. The first half is Persian and the second half English. The confirm and unsubscribe links are added automatically."
+      },
+      "clubCampaign": {
+        "title": "Footer of club emails",
+        "hint": "Shown at the bottom of every email you send to club members. Each email's own subject and text are written when you send it."
+      },
+      "clubResult": {
+        "title": "Confirmation and unsubscribe pages",
+        "hint": "The page that opens after a member clicks the link in an email. Each message is shown in Persian and English."
+      }
+    },
+    "fields": {
+      "clubConfirm": {
+        "subject": "Email subject",
+        "heading": "Heading",
+        "introFa": "Intro (Persian)",
+        "buttonFa": "Button (Persian)",
+        "ignoreFa": "If they didn't ask (Persian)",
+        "introEn": "Intro (English)",
+        "buttonEn": "Button (English)",
+        "ignoreEn": "If they didn't ask (English)",
+        "unsubscribeLabel": "Unsubscribe line label"
+      },
+      "clubCampaign": {
+        "brand": "Club name line",
+        "unsubscribeLabel": "Unsubscribe line label"
+      },
+      "clubResult": {
+        "confirmedFa": "Confirmed (Persian)",
+        "confirmedEn": "Confirmed (English)",
+        "unsubscribedFa": "Unsubscribed (Persian)",
+        "unsubscribedEn": "Unsubscribed (English)",
+        "invalidFa": "Invalid link (Persian)",
+        "invalidEn": "Invalid link (English)"
+      }
+    }
+  },
+  "blogTerms": {
+    "edit": "Edit",
+    "created": "Created.",
+    "saved": "Saved.",
+    "deleted": "Deleted.",
+    "deleteTitle": "Delete this item?",
+    "newTitle": "New item",
+    "editTitle": "Edit item",
+    "cancelEdit": "Cancel editing",
+    "slug": "Slug",
+    "slugHint": "Used in the address and saved with the post. English letters, digits and dashes, up to {max} characters.",
+    "slugMoveHint": "If you change the slug, the posts in this category move to the new slug automatically.",
+    "order": "Order",
+    "orderHint": "Smaller numbers show first.",
+    "nameIn": "Name ({language})",
+    "namesHint": "Write the name in at least one language. A language left empty shows another language's name.",
+    "columns": {
+      "name": "Name",
+      "slug": "Slug",
+      "posts": "Posts",
+      "order": "Order"
+    },
+    "category": {
+      "title": "Blog categories",
+      "hint": "Every post has one category. It shows on the post card and lets readers filter the blog.",
+      "empty": "No categories yet.",
+      "deleteMessage": "The category {name} will be deleted. A category that still has posts can't be deleted."
+    },
+    "tag": {
+      "title": "Blog tags",
+      "hint": "A post can have several tags. They show on the post page and let readers find similar posts.",
+      "empty": "No tags yet.",
+      "deleteMessage": "The tag {name} will be deleted and removed from every post that has it."
+    }
+  },
+  "blogComments": {
+    "title": "Blog comments",
+    "hint": "Comments from logged-in readers wait here until you approve them. Staff comments are published right away.",
+    "tabs": {
+      "pending": "Awaiting approval",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "all": "All"
+    },
+    "status": {
+      "pending": "Awaiting approval",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "searchLabel": "Search comments",
+    "searchPlaceholder": "Part of the comment text",
+    "noName": "Member",
+    "actions": {
+      "approve": "Approve",
+      "reject": "Reject"
+    },
+    "empty": "No comments here.",
+    "deleteTitle": "Delete this comment?",
+    "deleteMessage": "The comment is deleted for good.",
+    "done": {
+      "pending": "Moved back to the queue.",
+      "approved": "Comment approved.",
+      "rejected": "Comment rejected.",
+      "deleted": "Comment deleted."
+    }
+  },
+  "userModeration": {
+    "blockedBanner": "This account has been blocked since {date}. The user can't log in or use the site.",
+    "reasonLine": "Reason: {reason}",
+    "activity": {
+      "title": "Activity",
+      "hint": "A summary of what this user has done on the site. Numbers only.",
+      "practiceDays": "Practice days",
+      "practiceMinutes": "Practice time (minutes)",
+      "lastPractice": "Last practice day",
+      "xp": "XP",
+      "lessons": "Lessons completed",
+      "earRounds": "Ear-training rounds",
+      "earAnswers": "Ear answers (correct / total)",
+      "songScores": "Songs with a score",
+      "favorites": "Favorite songs",
+      "imported": "Imported songs",
+      "recordings": "Recordings",
+      "sessions": "Open sessions",
+      "lastSeen": "Last seen"
+    },
+    "moderation": {
+      "title": "Account control",
+      "accessTitle": "Access",
+      "blockedText": "This account is blocked. Unblock it to let the user log in again.",
+      "reason": "Reason (only admins see it)",
+      "reasonHint": "Optional. For example: spam in blog comments.",
+      "block": "Block account",
+      "unblock": "Unblock",
+      "blockTitle": "Block this account?",
+      "blockMessage": "{name} will be logged out everywhere right away and won't be able to log in until you unblock the account.",
+      "blocked": "Account blocked.",
+      "unblocked": "Account unblocked.",
+      "logoutTitle": "Log out of all devices",
+      "logoutHint": "Closes every open session of this user. They can log in again.",
+      "logout": "Log out everywhere",
+      "logoutMessage": "Every open session of {name} will be closed.",
+      "loggedOut": "Logged out everywhere ({count} sessions closed).",
+      "resetTitle": "Reset progress",
+      "resetHint": "Permanently deletes the chosen data. Favorites, imported songs and recordings are not touched.",
+      "reset": "Reset",
+      "resetMessage": "The chosen progress of {name} will be deleted for good. This can't be undone.",
+      "resetDone": "Progress reset.",
+      "scopes": {
+        "learning": {
+          "label": "Lessons and ear training",
+          "hint": "Completed lessons and ear-training stats."
+        },
+        "practice": {
+          "label": "Daily practice",
+          "hint": "Practice days, XP, badges, goal and reminder settings."
+        },
+        "scores": {
+          "label": "Song scores",
+          "hint": "Stars and accuracy of played songs."
+        }
+      }
+    },
+    "recordings": {
+      "title": "Recordings",
+      "hint": "Listen to the user's saved recordings, for example to review reported content.",
+      "empty": "This user has no recordings.",
+      "play": "Play",
+      "loading": "Loading…",
+      "noAudio": "No audio",
+      "seconds": "{n} s",
+      "notes": "{count} notes",
+      "deleteTitle": "Delete this recording?",
+      "deleteMessage": "The recording \"{name}\" and its audio will be deleted for good.",
+      "deleted": "Recording deleted.",
+      "loadFailed": "The audio couldn't be loaded."
+    }
+  },
+  "announcement": {
+    "title": "Announcement banner",
+    "intro": "A thin bar at the top of every site page, for news like a planned update. Visitors can close it (if you allow) and it comes back when you change it.",
+    "enabled": "Show the banner",
+    "enabledHint": "Turn it off to hide it without losing the text.",
+    "kind": "Type",
+    "kinds": {
+      "info": "Information (blue)",
+      "success": "Good news (green)",
+      "warning": "Warning (amber)"
+    },
+    "dismissible": "Visitors can close it",
+    "dismissibleHint": "A closed banner stays closed until you change its content.",
+    "link": "Link (optional)",
+    "linkHint": "A \"Learn more\" link added after the text. Must start with https://.",
+    "startsOn": "Show from",
+    "startsOnHint": "Empty means from now.",
+    "endsOn": "Show until",
+    "endsOnHint": "Empty means until you turn it off. The banner stays through the end of this day.",
+    "clearDate": "Clear the date",
+    "textsTitle": "Text by language",
+    "textsHint": "One line per language. A language left empty shows another language's text.",
+    "textIn": "Text ({language})",
+    "previewTitle": "Preview",
+    "previewEmpty": "Write a text to see the preview.",
+    "saved": "Banner saved."
+  },
+  "maintenance": {
+    "headerOn": "Maintenance: on",
+    "headerOff": "Maintenance: off",
+    "disableTitle": "Reopen the site?",
+    "disableMessage": "Maintenance mode will be turned off and visitors will see the site again.",
+    "disableButton": "Turn off maintenance",
+    "title": "Maintenance mode",
+    "intro": "Closes the site for visitors while you work on it. Admins and support staff can still use the site and this panel.",
+    "enabled": "Maintenance mode is on",
+    "enabledHint": "Visitors see a \"back soon\" page and can't use the site.",
+    "statusOn": "Maintenance mode is ON: the site is closed for visitors.",
+    "statusOff": "Maintenance mode is off: the site is open.",
+    "textsTitle": "Message for visitors (optional)",
+    "textsHint": "Shown on the maintenance page. Left empty, the site shows its own default message.",
+    "textIn": "Message ({language})",
+    "confirmTitle": "Close the site for visitors?",
+    "confirmMessage": "Everyone except admins and support staff will see the maintenance page until you turn it off. Payments already in progress can still finish.",
+    "confirmButton": "Turn on maintenance",
+    "saved": "Maintenance settings saved.",
+    "note": "The maintenance page appears when a visitor loads the site, so someone already browsing sees it on their next page load."
+  },
+  "adminLog": {
+    "title": "Activity log",
+    "hint": "What admins changed, who did it and when. Request contents are never stored, only the action and the item's id. Entries older than {days} days are deleted automatically.",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Action, admin name or phone",
+    "method": "Type",
+    "allMethods": "All types",
+    "empty": "No activity recorded yet.",
+    "columns": {
+      "time": "Time",
+      "admin": "Admin",
+      "action": "Action",
+      "target": "Item",
+      "ip": "IP address"
+    },
+    "methods": {
+      "POST": "Create / run",
+      "PUT": "Update",
+      "PATCH": "Edit",
+      "DELETE": "Delete",
+      "GET": "Sensitive read"
+    },
+    "unknownAdmin": "Deleted account",
+    "actions": {
+      "post_contact_messages_mark_all_read": "Marked all contact messages as read",
+      "patch_contact_messages": "Updated a contact message",
+      "patch_users": "Edited a user",
+      "delete_users": "Deleted a user",
+      "delete_users_avatar": "Removed a user's photo",
+      "post_users_block": "Blocked a user",
+      "post_users_unblock": "Unblocked a user",
+      "post_users_logout": "Logged a user out of all devices",
+      "post_users_reset_progress": "Reset a user's progress",
+      "delete_users_recordings": "Deleted a user's recording",
+      "get_users_recordings_audio": "Listened to a user's recording",
+      "put_users_subscription": "Granted a subscription",
+      "delete_users_subscription": "Revoked a subscription",
+      "put_analytics_settings": "Changed analytics settings",
+      "post_analytics_test": "Tested the analytics connection",
+      "put_settings_plan": "Changed plan settings",
+      "put_messages": "Edited email and message texts",
+      "post_messages_test": "Sent a test confirmation email",
+      "put_settings_announcement": "Changed the announcement banner",
+      "put_settings_maintenance": "Changed maintenance mode",
+      "put_settings_site": "Changed contact info",
+      "put_site_pages": "Edited a site page text",
+      "put_gateways_payment": "Changed payment gateway settings",
+      "post_payments_confirm": "Confirmed a payment",
+      "post_payments_reject": "Rejected a payment",
+      "post_coupons": "Created a discount code",
+      "put_coupons": "Edited a discount code",
+      "delete_coupons": "Deleted a discount code",
+      "put_gateways_sms": "Changed SMS gateway settings",
+      "post_gateways_sms_credit": "Checked SMS credit",
+      "post_gateways_sms_test": "Sent a test SMS",
+      "delete_contact_messages": "Deleted a contact message",
+      "delete_club_members": "Removed a club member",
+      "post_club_campaigns": "Sent a club campaign",
+      "post_club_campaigns_test": "Sent a test campaign email",
+      "post_blog_posts": "Created a blog post",
+      "put_blog_posts": "Edited a blog post",
+      "delete_blog_posts": "Deleted a blog post",
+      "post_blog_posts_image": "Uploaded a blog post image",
+      "delete_blog_posts_image": "Removed a blog post image",
+      "post_blog_terms": "Created a blog category or tag",
+      "put_blog_terms": "Edited a blog category or tag",
+      "delete_blog_terms": "Deleted a blog category or tag",
+      "patch_blog_comments": "Moderated a blog comment",
+      "delete_blog_comments": "Deleted a blog comment",
+      "put_faq_items_order": "Reordered the FAQ",
+      "post_faq_items": "Created a FAQ item",
+      "put_faq_items": "Edited a FAQ item",
+      "delete_faq_items": "Deleted a FAQ item",
+      "put_songs_order": "Reordered songs",
+      "post_songs": "Created a song",
+      "put_songs": "Edited a song",
+      "delete_songs": "Deleted a song",
+      "put_lessons_order": "Reordered lessons",
+      "post_lessons": "Created a lesson",
+      "put_lessons": "Edited a lesson",
+      "delete_lessons": "Deleted a lesson",
+      "post_staff": "Gave or changed a staff role",
+      "delete_staff": "Removed a staff role",
+      "post_system_clear_cache": "Cleared the cache",
+      "post_system_failed_jobs_retry": "Retried a failed job",
+      "post_system_failed_jobs_retry_all": "Retried all failed jobs",
+      "delete_system_failed_jobs": "Deleted failed jobs",
+      "put_settings_gameplay": "Changed practice and scoring settings"
+    }
+  },
+  "staff": {
+    "title": "Staff management",
+    "hint": "Admins and support staff. Give a role to someone who already signed up on the site, using their mobile number.",
+    "columns": {
+      "user": "Person",
+      "role": "Role",
+      "lastSeen": "Last seen",
+      "actions": "Actions (30 days)"
+    },
+    "you": "you",
+    "roles": {
+      "support": "Support",
+      "admin": "Admin"
+    },
+    "makeSupport": "Make support",
+    "makeAdmin": "Make admin",
+    "remove": "Remove role",
+    "empty": "No staff yet.",
+    "addTitle": "Add a staff member",
+    "addHint": "They must already have an account. If someone hasn't signed up yet, ask them to register on the site first.",
+    "phone": "Mobile number",
+    "role": "Role",
+    "roleHints": {
+      "support": "Support staff can read users and messages and handle contact messages, but can't change settings, payments or content.",
+      "admin": "Admins have full access to everything in this panel, including payments and settings."
+    },
+    "add": "Give role",
+    "saved": "Role saved.",
+    "removed": "Role removed. The person is a regular user again.",
+    "roleConfirmTitle": "Change this role?",
+    "roleConfirm": {
+      "support": "{name} will lose admin access and become support staff.",
+      "admin": "{name} will get full admin access to the whole panel, including payments and settings."
+    },
+    "confirm": "Change role",
+    "removeConfirmTitle": "Remove this role?",
+    "removeConfirm": "{name} will lose access to the panel and become a regular user."
+  },
+  "system": {
+    "title": "System",
+    "hint": "Server status and maintenance tools.",
+    "debugWarning": "Debug mode is ON in production. Errors can reveal sensitive details to visitors. Set APP_DEBUG=false in the server's .env file.",
+    "status": {
+      "title": "Server status",
+      "env": "Environment",
+      "debug": "Debug mode",
+      "timezone": "Timezone",
+      "url": "Site URL",
+      "php": "PHP",
+      "laravel": "Laravel",
+      "database": "Database",
+      "cache": "Cache driver",
+      "queue": "Queue driver",
+      "session": "Session driver",
+      "mail": "Mail driver",
+      "diskFree": "Free disk space",
+      "diskTotal": "Total disk space",
+      "on": "On",
+      "off": "Off"
+    },
+    "cache": {
+      "title": "Cache",
+      "hint": "Clears the application cache. Settings are re-read from the database right after. Use it when a changed setting doesn't seem to apply.",
+      "clear": "Clear cache",
+      "confirm": "Clear the whole application cache? It refills by itself; the site may be a little slower for a moment.",
+      "done": "Cache cleared."
+    },
+    "queue": {
+      "title": "Queue",
+      "hint": "Background jobs, like sending club campaign emails.",
+      "pending": "Waiting jobs",
+      "failed": "Failed jobs",
+      "workerNote": "A queue worker (php artisan queue:work) must be running on the server, otherwise waiting jobs are never sent.",
+      "noFailed": "No failed jobs.",
+      "retryAll": "Retry all",
+      "deleteAll": "Delete all failed jobs",
+      "deleteAllConfirm": "Delete every failed job for good? Their emails or tasks won't be retried.",
+      "retry": "Retry",
+      "retried": "Sent back to the queue.",
+      "deleted": "Deleted.",
+      "deleteTitle": "Delete this failed job?",
+      "deleteConfirm": "The job is deleted for good and won't be retried.",
+      "queueName": "Queue: {name}",
+      "more": "Showing {shown} of {total} failed jobs."
+    }
+  },
+  "gameplay": {
+    "title": "Practice and scoring",
+    "intro": "The numbers behind song scoring, stars, ear training, practice time and XP. Each field shows its default and the allowed range.",
+    "defaultAndRange": "Default {default} · allowed {min} to {max}",
+    "rangeError": "Enter a number from {min} to {max}.",
+    "reset": "Restore defaults",
+    "saved": "Settings saved.",
+    "note": "Changes apply the next time a visitor loads the site. Scores and XP people already earned are kept; only how new ones are calculated changes.",
+    "groups": {
+      "scoring": {
+        "title": "Hit scoring",
+        "hint": "How timing is judged and how many points each hit earns. Smaller windows make songs harder."
+      },
+      "stars": {
+        "title": "Stars",
+        "hint": "The minimum accuracy needed for 1, 2 and 3 stars after a song (0.9 means 90%)."
+      },
+      "ear": {
+        "title": "Ear training",
+        "hint": "How many questions are in each round."
+      },
+      "practice": {
+        "title": "Practice time",
+        "hint": "What counts as a practice day (for streaks) and how time is credited."
+      },
+      "xp": {
+        "title": "XP and levels",
+        "hint": "XP rewards for practice, lessons, songs and ear training. Changing the level curve changes everyone's level from now on, while their XP stays the same."
+      }
+    },
+    "fields": {
+      "hitWindows": {
+        "perfect": "Perfect hit window (ms)",
+        "good": "Good hit window (ms)",
+        "ok": "Okay hit window (ms)"
+      },
+      "hitPoints": {
+        "perfect": "Points: perfect hit",
+        "good": "Points: good hit",
+        "early": "Points: early hit",
+        "late": "Points: late hit"
+      },
+      "wrongPenalty": "Penalty for a wrong note (points)",
+      "waitArmMs": "Learn mode: accept a key this long before the note (ms)",
+      "stars": {
+        "three": "Accuracy for 3 stars",
+        "two": "Accuracy for 2 stars",
+        "one": "Accuracy for 1 star"
+      },
+      "earRoundSize": "Questions per ear-training round",
+      "practice": {
+        "activeDaySeconds": "Seconds of practice for an active day",
+        "idleGapMs": "A pause longer than this counts as a break (ms)",
+        "firstNoteMs": "Time credited for a single note (ms)",
+        "lessonCreditMin": "Minutes credited per lesson",
+        "earRoundCreditSec": "Seconds credited per ear-training round"
+      },
+      "xp": {
+        "perMinute": "XP per minute of practice",
+        "lesson": "XP per lesson",
+        "starsBase": "XP per song: base",
+        "starsEach": "XP per song: per star",
+        "earBase": "XP per ear round: base",
+        "earPerCorrect": "XP per ear round: per correct answer",
+        "levelBase": "Level curve: XP needed for level 2"
+      }
+    }
+  },
+  "api": {
+    "invalid": "The submitted data is not valid.",
+    "notFound": "Not found."
+  }
+}
